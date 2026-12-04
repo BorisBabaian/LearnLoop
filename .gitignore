@@ -1,0 +1,11 @@
+.DS_Store
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Local datasets and evaluation outputs
+/data/raw/
+/data/local/
+/runs/
