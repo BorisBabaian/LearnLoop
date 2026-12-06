@@ -31,3 +31,16 @@ dist/
 /artifacts/*
 !/artifacts/.gitkeep
 /reports/local/
+
+# Local tool settings (may contain machine-specific paths)
+/.claude/
+.idea/
+
+# Model packs, weights, embeddings and DB side files must never be committed
+*.zip
+*.pkl
+*.npy
+*.safetensors
+*.migration.lock
+backups/
+node_modules/
