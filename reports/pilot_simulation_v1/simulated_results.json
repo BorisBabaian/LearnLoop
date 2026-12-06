@@ -1,0 +1,308 @@
+{
+  "label": "SIMULATED PILOT - not a field study, no real participants",
+  "provenance": "simulated",
+  "version": "pilot-simulation-v1",
+  "protocol_sha256": "235307a02d86565603d3475d15d82f5a67036e5342e741f7bfc03b28183f1736",
+  "config_sha256": "4d10fbd180181326e9da315506fa0630152228bb0887ff32f41655df08a282c0",
+  "seed": 1729,
+  "replications": 2000,
+  "pilot": {
+    "instructors": 6,
+    "essays": 600,
+    "period": "one course (AN-like), 4 weeks",
+    "allocation": "within-instructor crossover: each essay randomly assigned to manual or assisted with p = 0.5 (comparable manual baseline)"
+  },
+  "assumptions": {
+    "manual_mean_minutes": 19,
+    "essay_noise_sigma_log": 0.35,
+    "instructor_speed_sigma_log": 0.2,
+    "assisted_base_minutes": 8,
+    "check_minutes_per_criterion": 0.5,
+    "correction_minutes_per_wrong_criterion": 1.5,
+    "fallback_overhead_minutes": 1
+  },
+  "target_minutes_saved": 9,
+  "modes": {
+    "local_ml": {
+      "model_inputs": {
+        "criterion_accuracy": 0.5035460992907801,
+        "failure_rate": 0.0,
+        "criteria_per_essay": 3.953271028037383,
+        "source": "reports/evaluation/test-local-ml-v3/metrics.json (frozen test, run once)"
+      },
+      "manual_minutes": {
+        "median": 18.887139531837427,
+        "p05": 16.550702515338536,
+        "p95": 21.701532051826188
+      },
+      "assisted_minutes": {
+        "median": 12.850495132172675,
+        "p05": 11.253993354665653,
+        "p95": 14.807816451034697
+      },
+      "minutes_saved": {
+        "median": 6.0458399930948685,
+        "p05": 4.9530217243380585,
+        "p95": 7.342472764094193
+      },
+      "share_of_target": {
+        "median": 0.6717599992327632,
+        "p05": 0.5503357471486733,
+        "p95": 0.8158303071215771
+      },
+      "released_hours_per_month_at_scale": {
+        "median": 2519.099997122862,
+        "p05": 2063.7590518075244,
+        "p95": 3059.3636517059135
+      },
+      "criteria_corrected_share": {
+        "median": 0.49601346550206743,
+        "p05": 0.4733656971347597,
+        "p95": 0.5209833803341971
+      },
+      "replications_reaching_target": 0
+    },
+    "local_llm": {
+      "model_inputs": {
+        "criterion_accuracy": 0.5,
+        "failure_rate": 0.04166666666666663,
+        "criteria_per_essay": 3.953271028037383,
+        "source": "reports/llm_quality_v3/tuning_metrics.json (24 previously seen dev works; not independent)"
+      },
+      "manual_minutes": {
+        "median": 18.93037260845731,
+        "p05": 16.347880685946954,
+        "p95": 21.84173290978987
+      },
+      "assisted_minutes": {
+        "median": 13.188219781309517,
+        "p05": 11.457866250011152,
+        "p95": 15.215480141271335
+      },
+      "minutes_saved": {
+        "median": 5.70681700083948,
+        "p05": 4.570942873741545,
+        "p95": 7.005336580759831
+      },
+      "share_of_target": {
+        "median": 0.6340907778710533,
+        "p05": 0.5078825415268384,
+        "p95": 0.7783707311955368
+      },
+      "released_hours_per_month_at_scale": {
+        "median": 2377.84041701645,
+        "p05": 1904.559530725644,
+        "p95": 2918.890241983263
+      },
+      "criteria_corrected_share": {
+        "median": 0.5,
+        "p05": 0.47618414387031405,
+        "p95": 0.523521656753364
+      },
+      "replications_reaching_target": 0
+    }
+  },
+  "sensitivity": [
+    {
+      "mode": "local_ml",
+      "assisted_base_minutes": 6,
+      "correction_minutes": 1,
+      "minutes_saved_median": 9.004634360804644,
+      "minutes_saved_p05": 7.61240824500936,
+      "minutes_saved_p95": 10.636250861414487
+    },
+    {
+      "mode": "local_ml",
+      "assisted_base_minutes": 6,
+      "correction_minutes": 1.5,
+      "minutes_saved_median": 8.06143414260727,
+      "minutes_saved_p05": 6.699648831117855,
+      "minutes_saved_p95": 9.588688810819631
+    },
+    {
+      "mode": "local_ml",
+      "assisted_base_minutes": 6,
+      "correction_minutes": 3,
+      "minutes_saved_median": 5.121324306952239,
+      "minutes_saved_p05": 4.005449648079904,
+      "minutes_saved_p95": 6.403187362259138
+    },
+    {
+      "mode": "local_ml",
+      "assisted_base_minutes": 8,
+      "correction_minutes": 1,
+      "minutes_saved_median": 6.958083485323157,
+      "minutes_saved_p05": 5.827003085257303,
+      "minutes_saved_p95": 8.40729974350326
+    },
+    {
+      "mode": "local_ml",
+      "assisted_base_minutes": 8,
+      "correction_minutes": 1.5,
+      "minutes_saved_median": 6.041162989135159,
+      "minutes_saved_p05": 4.929015810427,
+      "minutes_saved_p95": 7.283702034077519
+    },
+    {
+      "mode": "local_ml",
+      "assisted_base_minutes": 8,
+      "correction_minutes": 3,
+      "minutes_saved_median": 3.1302746492346216,
+      "minutes_saved_p05": 2.1082037217023015,
+      "minutes_saved_p95": 4.312221628616925
+    },
+    {
+      "mode": "local_ml",
+      "assisted_base_minutes": 10,
+      "correction_minutes": 1,
+      "minutes_saved_median": 5.039250766882863,
+      "minutes_saved_p05": 3.9741436749678707,
+      "minutes_saved_p95": 6.365989934979636
+    },
+    {
+      "mode": "local_ml",
+      "assisted_base_minutes": 10,
+      "correction_minutes": 1.5,
+      "minutes_saved_median": 4.01315671287375,
+      "minutes_saved_p05": 3.0052440821322643,
+      "minutes_saved_p95": 5.225346816004129
+    },
+    {
+      "mode": "local_ml",
+      "assisted_base_minutes": 10,
+      "correction_minutes": 3,
+      "minutes_saved_median": 1.1874251330913435,
+      "minutes_saved_p05": 0.1663742994751873,
+      "minutes_saved_p95": 2.171128653338835
+    },
+    {
+      "mode": "local_ml",
+      "assisted_base_minutes": 12,
+      "correction_minutes": 1,
+      "minutes_saved_median": 3.0462544153328235,
+      "minutes_saved_p05": 2.037876313213243,
+      "minutes_saved_p95": 4.124633367138935
+    },
+    {
+      "mode": "local_ml",
+      "assisted_base_minutes": 12,
+      "correction_minutes": 1.5,
+      "minutes_saved_median": 2.031142583859393,
+      "minutes_saved_p05": 1.0483467228428036,
+      "minutes_saved_p95": 3.2483254675576383
+    },
+    {
+      "mode": "local_ml",
+      "assisted_base_minutes": 12,
+      "correction_minutes": 3,
+      "minutes_saved_median": -0.8404774295965751,
+      "minutes_saved_p05": -2.099821950271253,
+      "minutes_saved_p95": 0.22992864533834215
+    },
+    {
+      "mode": "local_llm",
+      "assisted_base_minutes": 6,
+      "correction_minutes": 1,
+      "minutes_saved_median": 8.472348211192271,
+      "minutes_saved_p05": 7.218606221970162,
+      "minutes_saved_p95": 10.12778396461039
+    },
+    {
+      "mode": "local_llm",
+      "assisted_base_minutes": 6,
+      "correction_minutes": 1.5,
+      "minutes_saved_median": 7.649522710900435,
+      "minutes_saved_p05": 6.34919813720635,
+      "minutes_saved_p95": 9.254982346427399
+    },
+    {
+      "mode": "local_llm",
+      "assisted_base_minutes": 6,
+      "correction_minutes": 3,
+      "minutes_saved_median": 4.752636604478801,
+      "minutes_saved_p05": 3.7026174818686117,
+      "minutes_saved_p95": 5.930889275477864
+    },
+    {
+      "mode": "local_llm",
+      "assisted_base_minutes": 8,
+      "correction_minutes": 1,
+      "minutes_saved_median": 6.597955623543243,
+      "minutes_saved_p05": 5.412466965757116,
+      "minutes_saved_p95": 8.082218038424589
+    },
+    {
+      "mode": "local_llm",
+      "assisted_base_minutes": 8,
+      "correction_minutes": 1.5,
+      "minutes_saved_median": 5.7781144256154,
+      "minutes_saved_p05": 4.5997191051516815,
+      "minutes_saved_p95": 7.011699582150322
+    },
+    {
+      "mode": "local_llm",
+      "assisted_base_minutes": 8,
+      "correction_minutes": 3,
+      "minutes_saved_median": 2.885740379541451,
+      "minutes_saved_p05": 1.8325313061938584,
+      "minutes_saved_p95": 3.9662533163948623
+    },
+    {
+      "mode": "local_llm",
+      "assisted_base_minutes": 10,
+      "correction_minutes": 1,
+      "minutes_saved_median": 4.733435902176558,
+      "minutes_saved_p05": 3.7679300727469762,
+      "minutes_saved_p95": 5.881382321487417
+    },
+    {
+      "mode": "local_llm",
+      "assisted_base_minutes": 10,
+      "correction_minutes": 1.5,
+      "minutes_saved_median": 3.776711829742144,
+      "minutes_saved_p05": 2.7927867095826375,
+      "minutes_saved_p95": 4.873943865537243
+    },
+    {
+      "mode": "local_llm",
+      "assisted_base_minutes": 10,
+      "correction_minutes": 3,
+      "minutes_saved_median": 0.9829975336252783,
+      "minutes_saved_p05": -0.11812557565620031,
+      "minutes_saved_p95": 2.0709861999565464
+    },
+    {
+      "mode": "local_llm",
+      "assisted_base_minutes": 12,
+      "correction_minutes": 1,
+      "minutes_saved_median": 2.8812099472434634,
+      "minutes_saved_p05": 1.87023701912204,
+      "minutes_saved_p95": 3.937254473278437
+    },
+    {
+      "mode": "local_llm",
+      "assisted_base_minutes": 12,
+      "correction_minutes": 1.5,
+      "minutes_saved_median": 1.8741667485210982,
+      "minutes_saved_p05": 0.9857815463217102,
+      "minutes_saved_p95": 2.9617007558102575
+    },
+    {
+      "mode": "local_llm",
+      "assisted_base_minutes": 12,
+      "correction_minutes": 3,
+      "minutes_saved_median": -0.8901406148300737,
+      "minutes_saved_p05": -2.095639547346933,
+      "minutes_saved_p95": 0.2008822770756912
+    }
+  ],
+  "not_simulated": [
+    "usability ratings and testimonials (would be fabricated user evidence)",
+    "turnaround days and course completion",
+    "anchoring of teachers on model suggestions",
+    "teacher-model agreement beyond the measured model accuracy"
+  ],
+  "real_participants": 0,
+  "ratings_generated": false,
+  "testimonials_generated": false
+}

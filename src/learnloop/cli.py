@@ -77,6 +77,11 @@ def main(argv: list[str] | None = None) -> int:
     evaluate.add_argument("--dry-run", action="store_true", help="Preflight only: no writes, no inputs or targets read")
     evaluate.add_argument("--resume", action="store_true", help="Continue missing outcomes of an identical frozen spec")
     evaluate.add_argument("--test-registration", type=Path, help="Pre-registered test campaign file (dataset=test only)")
+    simulate = commands.add_parser("simulate-pilot", help="SIMULATED pilot under measured accuracy + registered assumptions (no real participants)")
+    simulate.add_argument("--out", type=Path, default=Path("reports/pilot_simulation_v1"))
+    economics = commands.add_parser("economics", help="Recompute the cost model and numbers registry from config + committed reports")
+    economics.add_argument("--config", type=Path, default=Path("configs/economics_v1.json"))
+    economics.add_argument("--out", type=Path, default=Path("reports/economics"))
     args = parser.parse_args(argv)
     if args.command in ('provider-doctor', 'provider-pin'):
         from learnloop.providers.base import load_config, ProviderError
@@ -132,6 +137,35 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(GradingResponse(review_id=review_id, outcome=outcome).model_dump_json())
         return 2 if outcome.validation_status == 'rejected' else 0
+    if args.command == "simulate-pilot":
+        from learnloop.runtime_pack import ROOT
+        from learnloop.simulation import run as run_simulation
+        try:
+            result = run_simulation(ROOT, ROOT / "configs/pilot_simulation_v1.json", ROOT / "docs/pilot_simulation_protocol.md",
+                                    args.out if args.out.is_absolute() else ROOT / args.out)
+        except (OSError, ValueError, KeyError) as exc:
+            print(f"SIMULATION REFUSED: {type(exc).__name__}: {exc}", file=sys.stderr)
+            return 2
+        for mode, m in result["modes"].items():
+            s = m["minutes_saved"]
+            print(f"SIMULATED {mode}: minutes saved/essay median {s['median']:.1f} [{s['p05']:.1f}-{s['p95']:.1f}]; "
+                  f"{m['share_of_target']['median']:.0%} of the 9-min target")
+        print(f"Written to {args.out} (label: SIMULATED; real participants: 0)")
+        return 0
+    if args.command == "economics":
+        from learnloop.economics import run as run_economics
+        from learnloop.runtime_pack import ROOT
+        try:
+            result = run_economics(ROOT, ROOT / args.config if not args.config.is_absolute() else args.config,
+                                   ROOT / args.out if not args.out.is_absolute() else args.out)
+        except (OSError, ValueError, KeyError) as exc:
+            print(f"ECONOMICS FAILED: {type(exc).__name__}: {exc}", file=sys.stderr)
+            return 1
+        b = result["base"]
+        print(f"Base (local LLM hybrid, 25k/month): ${b['monthly_low']:,.0f}-{b['monthly_high']:,.0f}/month; "
+              f"${b['per_essay_low']:.2f}-{b['per_essay_high']:.2f}/essay. Registry rows: {len(result['registry'])}. "
+              f"Written to {args.out}")
+        return 0
     if args.command == "train":
         from learnloop.models.training import train_experiment
 

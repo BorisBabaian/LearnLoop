@@ -1,3 +1,46 @@
+# P9: simulated pilot, UX protocol and semantic-audit protocol — 2026-12-06
+
+The team chose simulation (no real instructors available). Registered before the first run:
+docs/pilot_simulation_protocol.md + configs/pilot_simulation_v1.json (SHA-256 enforced in
+`learnloop.simulation`). `python -m learnloop simulate-pilot` → reports/pilot_simulation_v1/
+(simulated_results.json, SIMULATED_summary.md). Seed 1729, 2,000 replications.
+
+- Design: 6 simulated instructors × 100 essays, within-instructor crossover vs manual baseline;
+  model behaviour read from measured reports (local ML test criterion accuracy 50.4%, 0 failures;
+  LLM seen-dev 50.0%, 1/24 needs review); review-time components are assumptions.
+- SIMULATED result (local ML inputs): 6.0 min saved/essay [90%: 5.0–7.3] = 67% of the 9-min
+  target; teacher corrects ~50% of criteria. Sensitivity: 9.0 min if the base is 6 min with
+  1-min corrections; about −0.8 min if the base is 12 min with 3-min corrections → driven
+  by assumptions; not evidence of time saved.
+- Not simulated on purpose: ratings/testimonials, turnaround/completion, anchoring.
+- Real UX protocol + empty forms: docs/ux/ (0 participants). Semantic audit protocol:
+  docs/semantic_audit_protocol.md (0 reviewers; existing form/API reused).
+- Registry now 35 rows: pilot.* = simulated, ux.rating = pending. Tests: 334 Python.
+
+---
+
+# P10: economics model and shared numbers registry — 2026-12-06
+
+`python -m learnloop economics` recomputes everything from `configs/economics_v1.json`
+(each input tagged source_fact / pitch_estimate / official_price / assumption / target) and
+committed reports (measured tokens, attempts, latency, quality). Outputs: reports/economics/
+(summary.md, scenarios.csv, economics.json, numbers_registry.md/.csv). No totals typed by hand.
+
+- Base (human review + local Qwen LLM + ML, 25k/month): see `cost.run_base` in the registry;
+  labour (maintenance + quality checks) dominates; model fee is negligible at measured tokens.
+- Pitch formula reproduced exactly ($0.23–0.51/essay from pitch inputs).
+- Scenarios: no AI, local ML, local LLM hybrid, hosted Claude Haiku/Sonnet 5.5 **price** scenarios
+  (official list prices retrieved 2026-12-06; quality not measured), ×3 volume, ×2 external
+  prices, minutes-saved sensitivity 0/2/5/9. Local Qwen fee stays null (not zero).
+- Registry: 32 rows with numerator/denominator, provenance and limitations; test numbers come
+  from the test campaign record; LLM 15/24 is marked seen-dev, not test; semantic audit, measured
+  review time and the simulated pilot are explicitly pending.
+- Not measured: review time, turnaround/completion, hosted-model quality. Hardware/hosting
+  figures are assumptions. Local pitch PDF hash differs from sources.md (noted in docs/economics.md).
+- Tests: 326 Python (+10 economics). Docs: docs/economics.md.
+
+---
+
 # P3: cabinet UI, recovery and live integration — 2026-12-06
 
 Real-browser pass (Claude desktop browser pane, Chromium 152) on a separate synthetic
