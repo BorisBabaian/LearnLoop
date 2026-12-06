@@ -1,0 +1,126 @@
+{
+  "campaign": "dev-local-ml-v2",
+  "spec_sha256": "47bb779691d7ff91f8f2dfd5f6cd12272c8eb3c1042a1a234983d2a6f1f25c1b",
+  "dataset": "dev",
+  "dataset_name": "split-v1/dev",
+  "N": 114,
+  "test_data_used": false,
+  "targets_read_after_all_predictions": true,
+  "target_hashes": {
+    "dev.json": "0bf4830e5f5d4025166ceca6499357f2c74614e926e48d06daae6be982205a08",
+    "dev.targets.jsonl": "6a888d1dfbddd7ce929c38b854d83cd1d75a13b014410c28545f0c0ca4000596"
+  },
+  "outcomes_sha256": "1a49817e349b43b8bccfb4db2dc5170ba3cecdd85d7727163a4c5ea2c9fd0b76",
+  "scored_at": "2026-12-06T12:24:59.183500+00:00",
+  "modes": {
+    "local_ml": {
+      "mode": "local_ml",
+      "N": 114,
+      "V": 114,
+      "C": 67,
+      "primary_agreement_C_over_N": 0.5877192982456141,
+      "valid_only_agreement_C_over_V": 0.5877192982456141,
+      "coverage_V_over_N": 1.0,
+      "gate": {
+        "threshold": 0.66,
+        "required_matches": 76,
+        "achieved": false
+      },
+      "effective_modes": {
+        "local_ml": 114
+      },
+      "matches_by_effective_mode": {
+        "local_ml": 67
+      },
+      "states": {
+        "succeeded": 114
+      },
+      "failure_taxonomy": {},
+      "valid_parts_without_primary": 0,
+      "criteria": {
+        "evidence": {
+          "opportunities": 114,
+          "valid_pairs": 114,
+          "matches": 56,
+          "absolute_error_sum": 64,
+          "accuracy_all": 0.49122807017543857,
+          "coverage": 1.0,
+          "mae_valid": 0.5614035087719298
+        },
+        "independent_thinking": {
+          "opportunities": 21,
+          "valid_pairs": 21,
+          "matches": 12,
+          "absolute_error_sum": 9,
+          "accuracy_all": 0.5714285714285714,
+          "coverage": 1.0,
+          "mae_valid": 0.42857142857142855
+        },
+        "language": {
+          "opportunities": 31,
+          "valid_pairs": 31,
+          "matches": 14,
+          "absolute_error_sum": 17,
+          "accuracy_all": 0.45161290322580644,
+          "coverage": 1.0,
+          "mae_valid": 0.5483870967741935
+        },
+        "position": {
+          "opportunities": 98,
+          "valid_pairs": 98,
+          "matches": 62,
+          "absolute_error_sum": 37,
+          "accuracy_all": 0.6326530612244898,
+          "coverage": 1.0,
+          "mae_valid": 0.37755102040816324
+        },
+        "reasoning": {
+          "opportunities": 114,
+          "valid_pairs": 114,
+          "matches": 67,
+          "absolute_error_sum": 47,
+          "accuracy_all": 0.5877192982456141,
+          "coverage": 1.0,
+          "mae_valid": 0.41228070175438597
+        },
+        "structure": {
+          "opportunities": 50,
+          "valid_pairs": 50,
+          "matches": 22,
+          "absolute_error_sum": 29,
+          "accuracy_all": 0.44,
+          "coverage": 1.0,
+          "mae_valid": 0.58
+        }
+      },
+      "criterion_accuracy_all": 0.544392523364486,
+      "criterion_opportunities": 428,
+      "latency_ms_all_outcomes": {
+        "n": 114,
+        "median": 15.017,
+        "p95_nearest_rank": 19.243
+      },
+      "llm_attempts": {
+        "total": 0,
+        "retries": 0,
+        "without_accepted_result": 0,
+        "error_codes": {}
+      },
+      "tokens_sent_attempts": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "model_fee_usd": {
+        "applicable": false,
+        "attempts": 0,
+        "known_attempts": 0,
+        "unknown_attempts": 0,
+        "known_subtotal": null,
+        "total": null,
+        "per_work": null,
+        "note": "External model fee only, failed/retried attempts included; null = unknown or not applicable (no provider attempt), never zero. Local compute, hosting and teacher time are separate."
+      },
+      "evidence_audit": "not_applicable_local_ml"
+    }
+  }
+}

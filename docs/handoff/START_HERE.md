@@ -10,7 +10,8 @@ final HW6 submission. Yana explicitly requested publication to `main`; existing 
 
    `git clone --branch main https://github.com/BorisBabaian/LearnLoop.git`
 
-2. Ask the team for `LearnLoop-local-ml-v1.zip` (about 1 MB). Its SHA-256 and every
+2. Ask the team for `LearnLoop-local-ml-v3.zip` (about 4.7 MB; the default model local-ml-v3,
+   test 65/107 = 60.7%). Its SHA-256 and every
    file's SHA-256 are in `runtime_model_manifest.json`; the demo command verifies them.
 
 3. Create `.venv` on **CPython 3.12.0 exactly** — the trusted model rejects any other
@@ -24,7 +25,7 @@ final HW6 submission. Yana explicitly requested publication to `main`; existing 
 
    `python -m pip install --no-build-isolation --no-deps -e .`
 
-4. `python -m learnloop demo --runtime-pack /path/to/LearnLoop-local-ml-v1.zip --open`
+4. `python -m learnloop demo --runtime-pack /path/to/LearnLoop-local-ml-v3.zip --open`
 
    It installs only missing files into the ignored `artifacts/` folder, verifies the
    model, uses a separate demo database and opens http://127.0.0.1:8000/. The catalog

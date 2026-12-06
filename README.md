@@ -13,8 +13,12 @@ The teacher cabinet, persistent reviews and director analytics API are implement
 **Current status: local grading API plus installed Ollama; LLM grades require teacher review.** Working: package/doctor,
 shared data and grade functions, frozen splits, trained baseline, trusted loading,
 grading API and SQLite review history with teacher-authored decisions.
-Selected ML matches 61/114 dev bands (53.51%); Dummy 36/114 (31.58%). Dev was used for
-selection; test quality is still unknown. The teacher cabinet is available at the local API root. No completed HW5 architecture was supplied with the attachments.
+**Frozen-test result (single pre-registered campaign, 2026-12-06):** default model
+**local-ml-v3 matches 65/107 test bands = 60.7%** (95% interval 51–70%); secondary v2
+67/107 = 62.6% (difference not significant). The ≥66% target (71/107) is **not met**.
+See [test summary](reports/evaluation/test-campaign-v1/summary.md). Development history:
+v1 dev 53.5% → v2 dev 58.8% ([v2](reports/local_ml_v2/report.md)) → v3 CV 60.4%
+([v3](reports/local_ml_v3/report.md)); embeddings gave no gain ([v4](reports/local_ml_v4/report.md)). The teacher cabinet is available at the local API root. No completed HW5 architecture was supplied with the attachments.
 No pilot, cost saving or user benefit has been measured here.
 
 Unified `GradingService` now supports **local_ml / llm / hybrid** through `POST /v1/runs`.
@@ -67,8 +71,9 @@ The provider TOML is enabled, while `/v1/grade` continues to use local_ml.
 
 ## Quick start: local demo in one command
 
-The trusted local ML model is delivered separately as `LearnLoop-local-ml-v1.zip`
-(about 1 MB; ask the team). Its SHA-256 and every file's SHA-256 are committed in
+The trusted local ML model is delivered separately as `LearnLoop-local-ml-v3.zip`
+(about 4.7 MB, the default local-ml-v3 only; ask the team). The older `LearnLoop-local-ml-v1.zip`
+is still accepted (v1 only; run it with `--model-id local-ml-v1`). Its SHA-256 and every file's SHA-256 are committed in
 [runtime_model_manifest.json](docs/handoff/runtime_model_manifest.json). The model
 checks exact runtime versions, including **CPython 3.12.0** — another 3.12.x patch
 release is rejected. On macOS (verified arm64) or Linux (untested):
@@ -79,7 +84,7 @@ uv python install 3.12.0 --no-bin          # isolated interpreter, PATH unchange
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 python -m pip install --no-build-isolation --no-deps -e .
-python -m learnloop demo --runtime-pack /path/to/LearnLoop-local-ml-v1.zip --open
+python -m learnloop demo --runtime-pack /path/to/LearnLoop-local-ml-v3.zip --open
 ```
 
 Without `uv`, install CPython 3.12.0 from python.org and create `.venv` with it.

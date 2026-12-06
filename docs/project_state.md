@@ -1,3 +1,82 @@
+# Final test campaign v1 done (local ML) — 2026-12-06
+
+The user explicitly authorized one test run of v2 and v3 with v3 as primary. Registered
+before any test read in configs/test_campaign_v1.json (model metadata/model hashes, N 107,
+threshold 66% = 71); the registration hash is committed in code and is the only door to
+test (`load_registration`; `split --restore-exports test --test-registration`).
+
+- Test exports restored and hash-verified against freeze.json; dry-runs passed.
+- **local-ml-v3 (primary): 65/107 = 60.7%** (Wilson 95% 51.3–69.5%); local-ml-v2
+  (secondary): 67/107 = 62.6%; V/N 107/107; gate not achieved. Paired: 58 both, 7 only
+  v3, 9 only v2, McNemar p = 0.80 — no difference. v3 stays primary as registered.
+- Reruns refused. Test closed for tuning; LLM/hybrid not evaluated on test.
+- Default model is now local-ml-v3. Team pack `dist/LearnLoop-local-ml-v3.zip` contains v3
+  only (4.7 MB); manifest accepts it and the original v1 pack. v2 artifact kept locally.
+- Embedding environment, encoder and text copies deleted (user request). 315 tests passed.
+
+Summary: reports/evaluation/test-campaign-v1/summary.md (+ record.json).
+
+---
+
+# Embedding experiment (baseline-policy-4) — no gain, stopped — 2026-12-06
+
+User approved downloading sentence-transformers + torch (isolated, git-ignored
+`data/local/embeddings/venv`, 1.1 GB) and one encoder, BAAI/bge-small-en-v1.5 rev 5c38ec7,
+weights SHA-256 3c9f3166…, 133 MB. Protocol docs/training_protocol_v4.md hashed before any
+embedding. Encoded only AN train+dev + screened auxiliary texts (2,259; no truncation).
+
+- Same grouped CV over 432 as policy-3; reference reproduced 261/432 exactly.
+- Embeddings alone 236/432 (α=1) and 205/432 (α=10); TF-IDF‖embedding 262/432 (+1);
+  means 246 and 234. Bar +10 not met → stopped; nothing promoted or integrated.
+- Product `.venv`, requirements and models v1–v3 unchanged. 313 Python tests passed.
+- Conclusion: local text-only models plateau near 60–61% CV here. Report: reports/local_ml_v4.
+
+---
+
+# Local ML refinement round: local-ml-v3 (baseline-policy-3) — 2026-12-06
+
+User asked for a further attempt toward 70% with honest downsides. Pre-registered
+docs/training_protocol_v3.md + configs/baseline-v3.toml (hashes enforced in code).
+Because dev was already used twice, all 9 candidates were estimated by grouped 5-fold CV
+over AN train+dev (432) with the same screened auxiliary works. No test/challenge reads.
+
+- Results 255–264/432 (59.0–61.1%); best `r5_char25` +3 over the v2 recipe (bar 10) →
+  v2 recipe kept. TF-IDF tuning, weighting and a Ridge/LogReg mean are within noise.
+- `local-ml-v3` = v2 recipe refitted on AN train+dev + 1,827 auxiliary works; CV estimate
+  261/432 = 60.4%; no dev score (dev is training data). v2 remains the default; v1–v3 kept.
+- `dist/LearnLoop-local-ml-v3.zip` (v1+v2+v3, 10.3 MB, deterministic) added to the manifest;
+  fresh install and upgrade over the v2 pack verified. 311 Python tests passed.
+- 70% was not reached. Next real levers need sentence embeddings (downloads/heavy deps,
+  not approved) or the LLM path on a machine with Ollama. Report: reports/local_ml_v3.
+
+---
+
+# Local ML improved and promoted: local-ml-v2 (bounded P6 experiment) — 2026-12-06
+
+User asked to improve the model. One pre-registered experiment, baseline-policy-2
+(docs/training_protocol_v2.md + configs/baseline-v2.toml, hashed before any fit).
+No test/challenge reads, no seed search, no added candidates after results.
+
+- Auxiliary training data: 1,827 validated main-candidate works of FN/MK/PL/PM/UX from
+  the same archive (same six criteria), screened by the split-v1 connected components:
+  none linked to AN dev/test/challenge; grouping reproduced frozen train group ids.
+- 8 fixed candidates (word12 vs word12+char35 × LogReg C=4 vs Ridge α=1 rounded ×
+  AN vs AN+aux) selected by grouped 5-fold CV on AN train only: v1 reference 176/318,
+  winner `word12_char35-ridge-an_aux` 206/318 (64.8%); aux helped in all four pairs.
+- One dev confirmation (pre-set bar 66/114): **67/114 = 58.8%** vs v1 61/114; MAE lower on
+  all six criteria. Evaluator via GradingService reproduces 67/114
+  (reports/evaluation/dev-local-ml-v2). 66% target still not reached; dev is not test.
+- `local-ml-v2` artifact registered (selected.pkl 14 MB; ~15 ms/work) and is now the
+  default (`DEFAULT_MODEL_ID`) for API, demo, doctor and evaluate; v1 stays loadable.
+  Manifest now lists accepted packs; new deterministic `LearnLoop-local-ml-v2.zip`
+  (v1+v2, 5.6 MB, in ignored dist/) installs cleanly over a v1 install.
+- Train/dev exports restored with `split --restore-exports train dev` (hash-verified).
+- 300 Python + 12 Node tests passed. Report: reports/local_ml_v2/report.md.
+- Team action: distribute dist/LearnLoop-local-ml-v2.zip like the v1 pack. P7 decides
+  on a train+dev refit before the single test campaign.
+
+---
+
 # Evaluator without test (P4) — 2026-12-06
 
 Branch `codex/teammate-onboarding`. No test inputs/targets opened, no training, no

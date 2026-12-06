@@ -228,3 +228,29 @@ def test_campaign_name_and_modes_are_validated(tmp_path):
         Campaign(name='ok', dataset='fixture', modes=['replay'])
     with pytest.raises(CampaignError):
         Campaign(name='ok', dataset='fixture', modes=['llm', 'llm'])
+
+
+REGISTRATION = Path(__file__).resolve().parents[1] / 'configs/test_campaign_v1.json'
+
+
+def test_test_door_requires_the_exact_preregistered_file(tmp_path):
+    with pytest.raises(sets.EvaluationSetError, match='closed'):
+        sets.load_registration(None)
+    tampered = tmp_path / 'reg.json'
+    tampered.write_text(REGISTRATION.read_text().replace('"threshold": 0.66', '"threshold": 0.5'))
+    with pytest.raises(sets.EvaluationSetError, match='not one of the authorized'):
+        sets.load_registration(tampered)
+    registration = sets.load_registration(REGISTRATION)
+    assert registration['N'] == 107 and registration['required_matches'] == 71
+    assert registration['campaigns']['test-local-ml-v3']['role'] == 'primary'
+
+
+def test_test_campaign_must_match_registration(tmp_path):
+    base = dict(dataset='test', test_registration=REGISTRATION, work_dir=tmp_path / 'w', report_dir=tmp_path / 'r')
+    for name, modes, model in (('other-name', ['local_ml'], 'local-ml-v3'), ('test-local-ml-v3', ['llm'], 'local-ml-v3'),
+                               ('test-local-ml-v3', ['local_ml'], 'local-ml-v2')):
+        with pytest.raises(CampaignError, match='match the test registration'):
+            run(Campaign(name=name, modes=modes, model_id=model, **base), dry_run=True)
+    with pytest.raises(sets.EvaluationSetError, match='no subset'):
+        run(Campaign(name='test-local-ml-v3', modes=['local_ml'], model_id='local-ml-v3', limit=5, **base), dry_run=True)
+    assert not (tmp_path / 'w').exists()

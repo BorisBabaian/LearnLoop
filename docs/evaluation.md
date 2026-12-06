@@ -88,3 +88,15 @@ dev works through `GradingService`: C/N = 61/114 (53.5%), V/N = 114/114, gate no
 (76 needed). Band and all six criterion counts equal the training report
 `reports/baseline/local-ml-v1.json`, which validates the evaluator path end to end. LLM and
 hybrid dev runs need a machine with Ollama and the pinned Qwen 7B.
+
+## Final test campaign v1 (2026-12-06)
+
+Authorized by the user in the working session and pre-registered in
+`configs/test_campaign_v1.json` (hash committed in `learnloop.data.evaluation_sets`): local_ml,
+`local-ml-v3` primary, `local-ml-v2` secondary, model hashes fixed, all 107 works, threshold
+66% (71 matches). Test exports were restored only with this registration
+(`split --restore-exports test --test-registration ...`). Results:
+v3 **65/107 = 60.7%**, v2 67/107 = 62.6%, V/N 107/107 for both; gate not achieved; paired
+difference not significant. See `reports/evaluation/test-campaign-v1/summary.md`. Each
+campaign ran once and refuses reruns; the test set is closed for tuning. LLM/hybrid were not
+evaluated on test.

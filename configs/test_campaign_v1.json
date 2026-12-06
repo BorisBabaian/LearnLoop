@@ -1,0 +1,38 @@
+{
+  "registration": "test-campaign-v1",
+  "registered_at": "2026-12-06T13:21:45.701721+00:00",
+  "authorization": "Explicit user instruction in the working session on 2026-12-06: run local-ml-v2 and local-ml-v3 once on the frozen split-v1 test; v3 is the primary model.",
+  "dataset": "split-v1/test",
+  "test_manifest_sha256": "cebd9238cd62e284a65041cd5400712c0291db510542951a3b171e070cf3b725",
+  "N": 107,
+  "mode": "local_ml",
+  "campaigns": {
+    "test-local-ml-v3": {
+      "model_id": "local-ml-v3",
+      "metadata_sha256": "c7c46718ef9cbcf6fa22e74d06d6e0d8a4785f6c4137c2eaed9847db965e86a1",
+      "selected_sha256": "60711821a690f3aa14a57fa3aa50e919e7cad1666974b90578abf85d892313c5",
+      "recipe": "r0_v2_recipe",
+      "role": "primary"
+    },
+    "test-local-ml-v2": {
+      "model_id": "local-ml-v2",
+      "metadata_sha256": "e4c2a29fc58b1d2f484f21f01a0a22ed52fe32540689460d9a37e0a28fae445b",
+      "selected_sha256": "d79300d43485747ff4f053a68a42d74760dcebe7aad3388e369ee787082b2f79",
+      "recipe": "word12_char35-ridge-an_aux",
+      "role": "secondary"
+    }
+  },
+  "primary_metric": "C/N over all 107 test works; failures are nonmatches",
+  "threshold": 0.66,
+  "required_matches": 71,
+  "rules": [
+    "Primary model fixed before results: local-ml-v3 stays primary whatever local-ml-v2 scores.",
+    "Each campaign runs once; reports are never overwritten; no seed, threshold, label, split or subset change.",
+    "No tuning, retraining or model selection on these test results; later work needs a new question and data.",
+    "llm/hybrid are not part of this campaign (no Ollama on this machine); any later test use for them must be separately registered and disclosed."
+  ],
+  "development_estimates_before_test": {
+    "local-ml-v2": "dev 67/114 = 58.8% (dev used in development)",
+    "local-ml-v3": "grouped CV 261/432 = 60.4% over AN train+dev"
+  }
+}

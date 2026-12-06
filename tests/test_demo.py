@@ -26,8 +26,8 @@ def make_pack(tmp_path, files=FILES, manifest_files=None):
         for name, data in files.items():
             archive.writestr(name, data)
     blob = pack.read_bytes()
-    manifest = {'sha256': digest(blob), 'bytes': len(blob),
-                'files': manifest_files or {n: {'sha256': digest(d), 'bytes': len(d)} for n, d in files.items()}}
+    manifest = {'packs': [{'sha256': digest(blob), 'bytes': len(blob),
+                'files': manifest_files or {n: {'sha256': digest(d), 'bytes': len(d)} for n, d in files.items()}}]}
     path = tmp_path / 'manifest.json'
     path.write_text(json.dumps(manifest))
     root = tmp_path / 'checkout'; root.mkdir()
@@ -64,7 +64,8 @@ def test_member_checksum_and_unsafe_paths_rejected(tmp_path):
     assert not (other / 'evil.py').exists()
     with pytest.raises(PackError, match='not a readable ZIP'):
         broken = tmp_path / 'broken.zip'; broken.write_bytes(b'not a zip')
-        manifest_data = json.loads(manifest.read_text()) | {'sha256': digest(b'not a zip'), 'bytes': 9}
+        manifest_data = json.loads(manifest.read_text())
+        manifest_data['packs'][0] |= {'sha256': digest(b'not a zip'), 'bytes': 9}
         manifest.write_text(json.dumps(manifest_data))
         install_runtime_pack(broken, root, manifest)
 
@@ -154,3 +155,12 @@ def test_demo_rejects_untrusted_pack_and_unsupported_windows(tmp_path, ready, mo
     monkeypatch.setattr(demo.os, 'name', 'nt')
     assert main(['demo', '--check', '--db', str(tmp_path / 'e.sqlite3')]) == 2
     assert 'Windows is not supported' in capsys.readouterr().err
+
+
+def test_committed_manifest_accepts_team_packs_and_defaults_to_v3():
+    from learnloop.runtime_pack import load_manifest
+    from learnloop.models.artifacts import DEFAULT_MODEL_ID
+    manifest = load_manifest()
+    names = {p['filename']: p['models'] for p in manifest['packs']}
+    assert names == {'LearnLoop-local-ml-v1.zip': ['local-ml-v1'], 'LearnLoop-local-ml-v3.zip': ['local-ml-v3']}
+    assert manifest['default_model'] == DEFAULT_MODEL_ID == 'local-ml-v3'

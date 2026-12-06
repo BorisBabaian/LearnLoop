@@ -32,8 +32,9 @@ def sha256(data: bytes) -> str:
 
 def load_manifest(path: Path = MANIFEST) -> dict:
     manifest = json.loads(path.read_text())
-    if not isinstance(manifest.get('files'), dict) or not manifest['files']:
-        raise PackError('Runtime manifest has no per-file checksums.')
+    packs = manifest.get('packs')
+    if not isinstance(packs, list) or not packs or any(not isinstance(p.get('files'), dict) or not p['files'] for p in packs):
+        raise PackError('Runtime manifest has no packs with per-file checksums.')
     return manifest
 
 
@@ -59,10 +60,12 @@ def install_runtime_pack(pack: Path, root: Path = ROOT, manifest_path: Path = MA
     if not pack.is_file():
         raise PackError(f'Runtime pack not found: {pack}')
     blob = pack.read_bytes()
-    if len(blob) != manifest['bytes'] or sha256(blob) != manifest['sha256']:
-        raise PackError('Runtime pack checksum differs from docs/handoff/runtime_model_manifest.json; '
+    digest = sha256(blob)
+    entry = next((p for p in manifest['packs'] if p['sha256'] == digest and p['bytes'] == len(blob)), None)
+    if entry is None:
+        raise PackError('Runtime pack checksum differs from every pack in docs/handoff/runtime_model_manifest.json; '
                         'refusing an untrusted archive.')
-    expected = manifest['files']
+    expected = entry['files']
     try:
         archive = zipfile.ZipFile(pack)
     except zipfile.BadZipFile:
@@ -113,14 +116,15 @@ def _merged_registry(current: bytes, delivered: bytes) -> bytes:
     return (json.dumps(existing, indent=2, sort_keys=True) + '\n').encode()
 
 
-def model_status(run_id: str = 'local-ml-v1', trusted_root: Path | None = None) -> dict:
+def model_status(run_id: str | None = None, trusted_root: Path | None = None) -> dict:
     """Load the trusted artifact exactly as the API does and explain any failure."""
-    from learnloop.models.artifacts import DEFAULT_ROOT, load_trusted, runtime_versions
+    from learnloop.models.artifacts import DEFAULT_MODEL_ID, DEFAULT_ROOT, load_trusted, runtime_versions
+    run_id = run_id or DEFAULT_MODEL_ID
     root = trusted_root or DEFAULT_ROOT
     folder = root / run_id
     if not (root / 'registry.json').exists() or not (folder / 'metadata.json').exists():
         return {'ready': False, 'reason': 'missing',
-                'message': f'Trusted model {run_id} is not installed. Obtain LearnLoop-local-ml-v1.zip from the team '
+                'message': f'Trusted model {run_id} is not installed. Obtain the current runtime pack (see docs/handoff/runtime_model_manifest.json) from the team '
                            'and run: python -m learnloop demo --runtime-pack <path to zip>'}
     try:
         load_trusted(run_id, trusted_root=root)

@@ -226,7 +226,7 @@ RESTORABLE_PARTS = ("train", "dev")
 
 
 def restore_exports(prepared_dir: Path, config: SplitConfig, manifest_root: Path, local_root: Path,
-                    protocol: Path, parts: tuple[str, ...] = ("dev",)) -> dict:
+                    protocol: Path, parts: tuple[str, ...] = ("dev",), *, authorized_test: bool = False) -> dict:
     """Recreate missing development exports of an existing frozen version on a new machine.
 
     The split is rebuilt deterministically from the canonical prepared archive and must
@@ -235,8 +235,10 @@ def restore_exports(prepared_dir: Path, config: SplitConfig, manifest_root: Path
     never written by this path (their content exists only transiently in memory while the
     deterministic partition is rebuilt). Existing files are verified, never overwritten.
     """
-    if not parts or set(parts) - set(RESTORABLE_PARTS):
-        raise ValueError("Only train/dev exports can be restored; held-out test/challenge exports stay closed.")
+    allowed = set(RESTORABLE_PARTS) | ({"test"} if authorized_test else set())
+    if not parts or set(parts) - allowed:
+        raise ValueError("Only train/dev exports can be restored; held-out test/challenge exports stay closed "
+                         "(test only with a pre-registered final-campaign authorization).")
     destination, local_destination = manifest_root / config.version, local_root / config.version
     lock = json.loads((destination / "freeze.json").read_text())
     committed = file_hashes(destination)

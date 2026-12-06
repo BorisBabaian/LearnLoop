@@ -1,8 +1,7 @@
 {
-  "filename": "LearnLoop-local-ml-v1.zip",
-  "sha256": "2d6cfc4164bc411344d98ceb2c2524fbb1ae36ddcabae27662e8902068f85cd2",
-  "bytes": 979088,
-  "contains": "trusted local-ml-v1 selected/Dummy/metadata/config/protocol, scoped registry and Qwen metadata pin only",
+  "trust_rule": "A pack is accepted only if its SHA-256/size and every member SHA-256 equal one entry below.",
+  "default_model": "local-ml-v3",
+  "install": "python -m learnloop demo --runtime-pack <path to a listed ZIP> (verifies this manifest, never overwrites differing files)",
   "excludes": [
     "essays",
     "archive labels",
@@ -11,37 +10,84 @@
     "Ollama executable",
     "LLM weights"
   ],
-  "runtime": "Exact runtime versions checked by artifacts/local_ml/local-ml-v1/metadata.json; originally CPython 3.12.0",
+  "runtime": "Exact runtime versions checked by each model metadata.json; CPython 3.12.0",
   "distribution": "Separate team transfer; do not upload untrusted model archives via web; no default registry overwrite",
-  "files": {
-    "artifacts/local_ml/local-ml-v1/config.toml": {
-      "sha256": "9b6e979cf2943cd41623ce0f508d977a5247f6c856ba3cbf94698de5509645d3",
-      "bytes": 480
+  "packs": [
+    {
+      "filename": "LearnLoop-local-ml-v1.zip",
+      "sha256": "2d6cfc4164bc411344d98ceb2c2524fbb1ae36ddcabae27662e8902068f85cd2",
+      "bytes": 979088,
+      "models": [
+        "local-ml-v1"
+      ],
+      "files": {
+        "artifacts/local_ml/local-ml-v1/config.toml": {
+          "sha256": "9b6e979cf2943cd41623ce0f508d977a5247f6c856ba3cbf94698de5509645d3",
+          "bytes": 480
+        },
+        "artifacts/local_ml/local-ml-v1/dummy.pkl": {
+          "sha256": "ea04deba6e7baaaeba662d93def3b42c26b43bef211e5c4db9d54dd093b689cb",
+          "bytes": 1968
+        },
+        "artifacts/local_ml/local-ml-v1/metadata.json": {
+          "sha256": "b5ca8c8096fbcd17d5c42a963ef79b8999d85e2a3caea443a51bc88e7d06ce24",
+          "bytes": 7022
+        },
+        "artifacts/local_ml/local-ml-v1/selected.pkl": {
+          "sha256": "c4f3e8019630f71b11162c7b4501a3dc6a1697e3ea6c3484e38c4173836130bd",
+          "bytes": 2622695
+        },
+        "artifacts/local_ml/local-ml-v1/training_protocol.md": {
+          "sha256": "5f30b021da9b4c5ad40e0c3aed67cb5d7c2971998e379ea28910320eda1fae60",
+          "bytes": 3942
+        },
+        "artifacts/local_ml/registry.json": {
+          "sha256": "2af9caeded34a66f0b0d2ec1882cd168958aa99491c3d0104542418256c76854",
+          "bytes": 117
+        },
+        "artifacts/ollama/qwen2.5-7b-q4km.pin.json": {
+          "sha256": "023d1cb74df9efc5626a7e03e95a8e7e97878d52dc8f0d263f3a34b5128ca2d1",
+          "bytes": 25516
+        }
+      }
     },
-    "artifacts/local_ml/local-ml-v1/dummy.pkl": {
-      "sha256": "ea04deba6e7baaaeba662d93def3b42c26b43bef211e5c4db9d54dd093b689cb",
-      "bytes": 1968
-    },
-    "artifacts/local_ml/local-ml-v1/metadata.json": {
-      "sha256": "b5ca8c8096fbcd17d5c42a963ef79b8999d85e2a3caea443a51bc88e7d06ce24",
-      "bytes": 7022
-    },
-    "artifacts/local_ml/local-ml-v1/selected.pkl": {
-      "sha256": "c4f3e8019630f71b11162c7b4501a3dc6a1697e3ea6c3484e38c4173836130bd",
-      "bytes": 2622695
-    },
-    "artifacts/local_ml/local-ml-v1/training_protocol.md": {
-      "sha256": "5f30b021da9b4c5ad40e0c3aed67cb5d7c2971998e379ea28910320eda1fae60",
-      "bytes": 3942
-    },
-    "artifacts/local_ml/registry.json": {
-      "sha256": "2af9caeded34a66f0b0d2ec1882cd168958aa99491c3d0104542418256c76854",
-      "bytes": 117
-    },
-    "artifacts/ollama/qwen2.5-7b-q4km.pin.json": {
-      "sha256": "023d1cb74df9efc5626a7e03e95a8e7e97878d52dc8f0d263f3a34b5128ca2d1",
-      "bytes": 25516
+    {
+      "filename": "LearnLoop-local-ml-v3.zip",
+      "sha256": "3745a611cac38220289b1337a60120285b3dfef61764f17a78c4f9e6f490dd77",
+      "bytes": 4665009,
+      "models": [
+        "local-ml-v3"
+      ],
+      "files": {
+        "artifacts/local_ml/local-ml-v3/config.toml": {
+          "sha256": "7b20744fb1b5c05867c31c71efacfcd77074f6b5363c8daf25e1a92cc005e3a1",
+          "bytes": 1477
+        },
+        "artifacts/local_ml/local-ml-v3/dummy.pkl": {
+          "sha256": "62397ada5640eb83ca5df4ba0d708d7c5e258932a85a8c132df2327ebd778314",
+          "bytes": 1968
+        },
+        "artifacts/local_ml/local-ml-v3/metadata.json": {
+          "sha256": "c7c46718ef9cbcf6fa22e74d06d6e0d8a4785f6c4137c2eaed9847db965e86a1",
+          "bytes": 9311
+        },
+        "artifacts/local_ml/local-ml-v3/selected.pkl": {
+          "sha256": "60711821a690f3aa14a57fa3aa50e919e7cad1666974b90578abf85d892313c5",
+          "bytes": 14094358
+        },
+        "artifacts/local_ml/local-ml-v3/training_protocol.md": {
+          "sha256": "695d1d784b497ed22f05a9a29419ea795057228157027b725e070978dbb50111",
+          "bytes": 2761
+        },
+        "artifacts/local_ml/registry.json": {
+          "sha256": "2065db8063a92b38b8f31996bcc0c325ebe5adefc2cbc41d21d72df0ba4e7ca2",
+          "bytes": 117
+        },
+        "artifacts/ollama/qwen2.5-7b-q4km.pin.json": {
+          "sha256": "023d1cb74df9efc5626a7e03e95a8e7e97878d52dc8f0d263f3a34b5128ca2d1",
+          "bytes": 25516
+        }
+      }
     }
-  },
-  "install": "python -m learnloop demo --runtime-pack <path to LearnLoop-local-ml-v1.zip> (verifies this manifest, never overwrites differing files)"
+  ]
 }

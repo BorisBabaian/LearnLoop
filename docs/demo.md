@@ -9,7 +9,7 @@ contacts Ollama during startup, asks for keys or reads datasets.
 | Part | Where it comes from | Trust rule |
 |---|---|---|
 | Code, configs, prompts, schemas, manifests, docs | Git (`main` or a reviewed branch) | Git history |
-| `local-ml-v1` model (selected + Dummy), metadata, config, protocol, registry, Qwen pin | Separate team file `LearnLoop-local-ml-v1.zip` (979 088 bytes) | ZIP SHA-256/size and every member SHA-256 must equal `docs/handoff/runtime_model_manifest.json` |
+| Default `local-ml-v3` (selected + Dummy), metadata, config, protocol, registry, Qwen pin | Separate team file `LearnLoop-local-ml-v3.zip` (4 665 009 bytes; built by `scripts/build_runtime_pack.py` into ignored `dist/`). The older v1-only pack (979 088 bytes) is still accepted | ZIP SHA-256/size and every member SHA-256 must equal one pack in `docs/handoff/runtime_model_manifest.json` |
 | Python | CPython **3.12.0** exactly | `load_trusted` compares exact runtime versions |
 | Packages | `requirements-dev.txt` pins | Installed into the project `.venv` |
 

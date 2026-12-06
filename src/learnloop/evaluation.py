@@ -30,6 +30,7 @@ from learnloop.data.prepared import sha256
 from learnloop.domain.contracts import GradingInput, ModelResponse, text_hash
 from learnloop.domain.runs import DISAGREEMENT_POLICY, RunRequest, TERMINAL
 from learnloop.domain.validation import strict_json
+from learnloop.models.artifacts import DEFAULT_MODEL_ID
 from learnloop.models.metrics import score_predictions
 from learnloop.runtime_pack import ROOT
 
@@ -58,10 +59,11 @@ class Campaign:
     limit: int | None = None
     work_dir: Path | None = None
     report_dir: Path | None = None
-    model_id: str = 'local-ml-v1'
+    model_id: str = DEFAULT_MODEL_ID
     provider_config: Path = field(default_factory=lambda: ROOT / 'configs/provider.toml')
     run_timeout_seconds: float = 100.0
     allow_unavailable_provider: bool = False
+    test_registration: Path | None = None
 
     def __post_init__(self):
         if not self.name or not all(ch.isalnum() or ch in '-_.' for ch in self.name):
@@ -136,15 +138,27 @@ def _provider_spec(path: Path, allow_unavailable: bool, diagnose=None) -> dict:
             'allow_unavailable_provider': allow_unavailable}, server
 
 
+def registration_for(c: Campaign) -> dict | None:
+    if c.dataset != 'test':
+        return None
+    registration = sets.load_registration(c.test_registration)
+    entry = registration['campaigns'].get(c.name)
+    if entry is None or c.modes != [registration['mode']] or c.model_id != entry['model_id']:
+        raise CampaignError('Campaign name, mode and model must match the test registration exactly.')
+    return registration
+
+
 def build_spec(c: Campaign, *, diagnose=None) -> dict:
-    sets.refuse_unregistered(c.dataset)
+    registration = registration_for(c)
+    sets.refuse_unregistered(c.dataset, registration)
     selected = None
     if c.ids_file is not None:
         selected = [line.strip() for line in Path(c.ids_file).read_text().splitlines() if line.strip()]
-    dataset = sets.describe(c.dataset, fixture_dir=c.fixture_dir, selected=selected, limit=c.limit)
+    dataset = sets.describe(c.dataset, fixture_dir=c.fixture_dir, selected=selected, limit=c.limit, registration=registration)
     from learnloop.models.artifacts import runtime_versions
     spec = {'spec_version': SPEC_VERSION, 'campaign': c.name, 'created_at': datetime.now(timezone.utc).isoformat(),
-            'purpose': 'development evaluation (no test data)' if c.dataset == 'dev' else 'software fixture (synthetic, not a quality measurement)',
+            'purpose': {'dev': 'development evaluation (no test data)', 'test': 'registered single final test campaign',
+                        'fixture': 'software fixture (synthetic, not a quality measurement)'}[c.dataset],
             'dataset': dataset, 'N': len(dataset['ids']), 'modes': c.modes,
             'code': {'learnloop': __version__, **_git(), 'source_tree_sha256': _source_tree_hash()},
             'runtime_versions': runtime_versions(),
@@ -161,6 +175,14 @@ def build_spec(c: Campaign, *, diagnose=None) -> dict:
         spec['provider'], spec['provider_server'] = _provider_spec(c.provider_config, c.allow_unavailable_provider, diagnose)
     if spec['N'] == 0:
         raise CampaignError('No works selected.')
+    if registration is not None:
+        entry = registration['campaigns'][c.name]
+        model = spec['local_model'] or {}
+        if model.get('metadata_sha256') != entry['metadata_sha256'] or model.get('selected_sha256') != entry['selected_sha256']:
+            raise CampaignError('Model files differ from the hashes registered before the test campaign.')
+        spec['test_registration'] = {'sha256': sha256(Path(c.test_registration).read_bytes()),
+                                     'registration': registration['registration'], 'role': entry['role'],
+                                     'threshold': registration['threshold'], 'required_matches': registration['required_matches']}
     return spec
 
 
@@ -399,7 +421,8 @@ def write_reports(c: Campaign, spec: dict, outcomes: list[dict], targets: dict, 
         rows.sort(key=lambda r: order[r['submission_id']])
     result = {'campaign': c.name, 'spec_sha256': text_hash(json.dumps(comparable(spec), sort_keys=True)),
               'dataset': spec['dataset']['dataset'], 'dataset_name': spec['dataset']['name'], 'N': spec['N'],
-              'test_data_used': False, 'targets_read_after_all_predictions': True, 'target_hashes': target_hashes,
+              'test_data_used': spec['dataset']['dataset'] == 'test', 'test_registration': spec.get('test_registration'),
+              'targets_read_after_all_predictions': True, 'target_hashes': target_hashes,
               'outcomes_sha256': _file_hash(c.work_dir / 'outcomes.jsonl'),
               'scored_at': datetime.now(timezone.utc).isoformat(),
               'modes': {mode: mode_metrics(mode, rows, targets) for mode, rows in by_mode.items()}}
@@ -433,13 +456,14 @@ def write_reports(c: Campaign, spec: dict, outcomes: list[dict], targets: dict, 
 
 
 def render_report(spec: dict, result: dict) -> str:
-    kind = ('Synthetic software fixture — these numbers are NOT a model-quality measurement.'
-            if spec['dataset']['dataset'] == 'fixture' else
-            'Development data (dev of split-v1). Dev was used during development; this is NOT a held-out test result.')
+    kind = {'fixture': 'Synthetic software fixture — these numbers are NOT a model-quality measurement.',
+            'dev': 'Development data (dev of split-v1). Dev was used during development; this is NOT a held-out test result.',
+            'test': 'FROZEN HELD-OUT TEST (split-v1), single pre-registered campaign '
+                    f"({spec.get('test_registration', {}).get('role', '?')} model). No tuning on these results."}[spec['dataset']['dataset']]
     lines = [f"# Evaluation campaign `{result['campaign']}`", '', f'**{kind}**', '',
              f"Dataset: {result['dataset_name']} · N = {result['N']} selected works · modes: {', '.join(spec['modes'])}",
              f"Code: {spec['code']['commit'] or 'unknown'}{' (dirty tree)' if spec['code']['dirty'] else ''} · "
-             f"spec sha256 {result['spec_sha256'][:16]}… · test data used: no", '',
+             f"spec sha256 {result['spec_sha256'][:16]}… · test data used: {'YES (registered)' if result['test_data_used'] else 'no'}", '',
              '| Mode | C/N (primary) | C/V | V/N | Gate ≥66% | Latency median / p95 (n) |', '|---|---|---|---|---|---|']
     for m in result['modes'].values():
         lat = m['latency_ms_all_outcomes']
@@ -480,7 +504,8 @@ def run(c: Campaign, *, dry_run=False, resume=False, service=None, store=None, d
     if (c.report_dir / 'metrics.json').exists():
         raise CampaignError(f'Campaign {c.name} is already scored; reports are never overwritten.')
     # Inputs only (no target file is opened); verified before anything is frozen or written.
-    inputs = sets.load_inputs(c.dataset, spec['dataset']['ids'], fixture_dir=c.fixture_dir)
+    registration = registration_for(c)
+    inputs = sets.load_inputs(c.dataset, spec['dataset']['ids'], fixture_dir=c.fixture_dir, registration=registration)
     spec_path = c.work_dir / 'campaign_spec.json'
     if spec_path.exists():
         if not resume:
@@ -503,5 +528,6 @@ def run(c: Campaign, *, dry_run=False, resume=False, service=None, store=None, d
     if observed != expected:
         raise CampaignIncomplete(f'{len(observed & expected)}/{len(expected)} outcomes recorded; targets not read. '
                                  'Continue with --resume.')
-    targets, target_hashes = sets.load_targets(c.dataset, spec['dataset']['ids'], fixture_dir=c.fixture_dir)
+    targets, target_hashes = sets.load_targets(c.dataset, spec['dataset']['ids'], fixture_dir=c.fixture_dir,
+                                               registration=registration)
     return write_reports(c, spec, outcomes, targets, target_hashes)

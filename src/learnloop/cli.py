@@ -8,6 +8,7 @@ import sys
 import tomllib
 
 from learnloop.doctor import inspect_environment
+from learnloop.models.artifacts import DEFAULT_MODEL_ID
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -41,8 +42,9 @@ def main(argv: list[str] | None = None) -> int:
     split.add_argument("--protocol", type=Path, default=Path("docs/evaluation_protocol.md"))
     split.add_argument("--new-version", action="store_true")
     split.add_argument("--protocol-note", default="")
-    split.add_argument("--restore-exports", nargs="+", choices=["train", "dev"],
-                       help="Recreate missing train/dev exports of the existing frozen version (test is never written)")
+    split.add_argument("--restore-exports", nargs="+", choices=["train", "dev", "test"],
+                       help="Recreate missing exports of the existing frozen version; test needs --test-registration")
+    split.add_argument("--test-registration", type=Path, help="Pre-registered final test campaign file")
     train = commands.add_parser("train", help="Fit the bounded local baseline on train and select on dev only")
     train.add_argument("--manifest-dir", type=Path, default=Path("data/manifests/split-v1"))
     train.add_argument("--local-dir", type=Path, default=Path("data/local/evaluation/split-v1"))
@@ -52,10 +54,10 @@ def main(argv: list[str] | None = None) -> int:
     train.add_argument("--report-root", type=Path, default=Path("reports/baseline"))
     train.add_argument("--run-id", default="local-ml-v1")
     demo = commands.add_parser("demo", help="Start the local teacher cabinet with the trusted local ML model")
-    demo.add_argument("--runtime-pack", type=Path, help="Team-delivered LearnLoop-local-ml-v1.zip; verified against the committed manifest")
+    demo.add_argument("--runtime-pack", type=Path, help="Team-delivered runtime pack ZIP; verified against the committed manifest")
     demo.add_argument("--port", type=int, default=8000)
     demo.add_argument("--db", type=Path, default=None, help="Separate demo database (default data/local/demo/learnloop-demo.sqlite3)")
-    demo.add_argument("--model-id", default="local-ml-v1")
+    demo.add_argument("--model-id", default=DEFAULT_MODEL_ID)
     demo.add_argument("--open", action="store_true", help="Open the cabinet in the default browser")
     demo.add_argument("--check", action="store_true", help="Run every preflight step without starting the server")
     evaluate = commands.add_parser("evaluate", help="Registered, resumable campaign on dev or synthetic fixtures (test is closed)")
@@ -67,13 +69,14 @@ def main(argv: list[str] | None = None) -> int:
     evaluate.add_argument("--limit", type=int, help="Optional: first K works in manifest order")
     evaluate.add_argument("--work-dir", type=Path, help="Private outputs (default data/local/evaluation/campaigns/<campaign>)")
     evaluate.add_argument("--report-dir", type=Path, help="Shareable aggregates (default reports/evaluation/<campaign>)")
-    evaluate.add_argument("--model-id", default="local-ml-v1")
+    evaluate.add_argument("--model-id", default=DEFAULT_MODEL_ID)
     evaluate.add_argument("--provider-config", type=Path)
     evaluate.add_argument("--run-timeout", type=float, default=100.0)
     evaluate.add_argument("--allow-unavailable-provider", action="store_true",
                           help="Register LLM modes even if the server/pinned model is unavailable; failures are counted")
     evaluate.add_argument("--dry-run", action="store_true", help="Preflight only: no writes, no inputs or targets read")
     evaluate.add_argument("--resume", action="store_true", help="Continue missing outcomes of an identical frozen spec")
+    evaluate.add_argument("--test-registration", type=Path, help="Pre-registered test campaign file (dataset=test only)")
     args = parser.parse_args(argv)
     if args.command in ('provider-doctor', 'provider-pin'):
         from learnloop.providers.base import load_config, ProviderError
@@ -163,10 +166,16 @@ def main(argv: list[str] | None = None) -> int:
                     raise ValueError("Specify --prepared-dir: expected exactly one prepared source version.")
                 prepared = choices[0]
             if args.restore_exports:
+                authorized = False
+                if "test" in args.restore_exports:
+                    from learnloop.data.evaluation_sets import load_registration
+                    load_registration(args.test_registration, args.manifest_root / settings["version"])
+                    authorized = True
                 restored = restore_exports(prepared, SplitConfig(**settings), args.manifest_root, args.local_root,
-                                           args.protocol, parts=tuple(args.restore_exports))
+                                           args.protocol, parts=tuple(args.restore_exports), authorized_test=authorized)
                 print(json.dumps(restored, indent=2))
-                print("Frozen manifests reproduced byte-for-byte; restored files match freeze.json. Test exports not written.")
+                print("Frozen manifests reproduced byte-for-byte; restored files match freeze.json." +
+                      ("" if authorized else " Test exports not written."))
                 return 0
             report, created = freeze_split(prepared, SplitConfig(**settings), args.manifest_root, args.local_root,
                                            args.protocol, new_version=args.new_version, protocol_note=args.protocol_note)
@@ -230,7 +239,7 @@ def run_evaluate(args) -> int:
         campaign = Campaign(name=args.campaign, dataset=args.dataset, modes=[m.strip() for m in args.modes.split(',') if m.strip()],
                             fixture_dir=args.fixture_dir, ids_file=args.ids_file, limit=args.limit, work_dir=args.work_dir,
                             report_dir=args.report_dir, model_id=args.model_id, run_timeout_seconds=args.run_timeout,
-                            allow_unavailable_provider=args.allow_unavailable_provider,
+                            allow_unavailable_provider=args.allow_unavailable_provider, test_registration=args.test_registration,
                             **({'provider_config': args.provider_config} if args.provider_config else {}))
         result = run(campaign, dry_run=args.dry_run, resume=args.resume)
     except (CampaignError, EvaluationSetError) as exc:
@@ -255,5 +264,6 @@ def run_evaluate(args) -> int:
         rate = "n/a" if m["primary_agreement_C_over_N"] is None else f"{m['primary_agreement_C_over_N']:.1%}"
         print(f"{mode}: C/N = {m['C']}/{m['N']} = {rate}; V/N = {m['V']}/{m['N']}; "
               f"gate >=66% {'achieved' if m['gate']['achieved'] else 'not achieved'}")
-    print(f"Reports: {args.report_dir or 'reports/evaluation/' + args.campaign} (no test data used)")
+    print(f"Reports: {args.report_dir or 'reports/evaluation/' + args.campaign} "
+          f"({'registered test campaign' if args.dataset == 'test' else 'no test data used'})")
     return 0

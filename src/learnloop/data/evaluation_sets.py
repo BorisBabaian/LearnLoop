@@ -14,9 +14,10 @@ from pathlib import Path
 from learnloop.data.model_exports import dev_grading_input, load_dev_inputs, load_dev_targets
 from learnloop.data.prepared import sha256
 from learnloop.domain.contracts import GradingInput
-from learnloop.domain.inputs import GradingTarget
+from learnloop.domain.inputs import GradingTarget, InferenceRecord
 
 DATASETS = ('dev', 'fixture')
+TEST_REGISTRATION_SHA256 = {'a5955196b8df84c6a5860a4f70ee76642dc401f67ac3a197a38f370994697b6a'}  # configs/test_campaign_v1.json
 ROOT = Path(__file__).resolve().parents[3]
 DEV_MANIFESTS = ROOT / 'data/manifests/split-v1'
 DEV_LOCAL = ROOT / 'data/local/evaluation/split-v1'
@@ -27,7 +28,43 @@ class EvaluationSetError(ValueError):
     pass
 
 
-def refuse_unregistered(dataset: str) -> None:
+def load_registration(path: Path | None, manifest_dir: Path = DEV_MANIFESTS) -> dict:
+    """The only door to the frozen test: a registration file whose hash is committed in code."""
+    if path is None:
+        raise EvaluationSetError('The frozen test set is closed. A final campaign needs the accepted freeze (P7) '
+                                 'and an explicit team authorization (P8); no test inputs or targets were opened.')
+    blob = Path(path).read_bytes()
+    if sha256(blob) not in TEST_REGISTRATION_SHA256:
+        raise EvaluationSetError('Test registration is not one of the authorized, pre-registered campaigns.')
+    registration = json.loads(blob)
+    lock = json.loads((manifest_dir / 'freeze.json').read_bytes())
+    if registration['test_manifest_sha256'] != lock['test_manifest_sha256']:
+        raise EvaluationSetError('Registration does not match the frozen test manifest.')
+    return registration
+
+
+def _test_part(manifest_dir: Path) -> tuple[list[str], dict]:
+    lock_bytes = (manifest_dir / 'freeze.json').read_bytes()
+    lock = json.loads(lock_bytes)
+    blob = (manifest_dir / 'test.json').read_bytes()
+    if sha256(blob) != lock['test_manifest_sha256'] or sha256(blob) != lock['manifest_sha256']['test.json']:
+        raise EvaluationSetError('Frozen test manifest checksum mismatch.')
+    return [e['submission_id'] for e in json.loads(blob)], lock
+
+
+def _read_test_export(local_dir: Path, lock: dict, name: str) -> bytes:
+    path = local_dir / name
+    if not path.is_file():
+        raise EvaluationSetError(f'Test export {name} not found; restore it with the registered authorization.')
+    blob = path.read_bytes()
+    if sha256(blob) != lock['local_sha256'][name]:
+        raise EvaluationSetError(f'Frozen test export {name} checksum mismatch.')
+    return blob
+
+
+def refuse_unregistered(dataset: str, registration: dict | None = None) -> None:
+    if dataset == 'test' and registration is not None:
+        return
     if dataset == 'test':
         raise EvaluationSetError('The frozen test set is closed. A final campaign needs the accepted freeze (P7) '
                                  'and an explicit team authorization (P8); no test inputs or targets were opened.')
@@ -67,9 +104,19 @@ def _select(ids: list[str], selected: list[str] | None, limit: int | None) -> li
 
 
 def describe(dataset: str, *, fixture_dir: Path | None = None, selected: list[str] | None = None,
-             limit: int | None = None, manifest_dir: Path = DEV_MANIFESTS) -> dict:
+             limit: int | None = None, manifest_dir: Path = DEV_MANIFESTS, registration: dict | None = None) -> dict:
     """Dry-run view: membership and manifest hashes only; reads no inputs or targets."""
-    refuse_unregistered(dataset)
+    refuse_unregistered(dataset, registration)
+    if dataset == 'test':
+        if selected is not None or limit is not None:
+            raise EvaluationSetError('The registered test campaign uses all frozen test works; no subset.')
+        ids, lock = _test_part(manifest_dir)
+        if len(ids) != registration['N']:
+            raise EvaluationSetError('Test size differs from the registration.')
+        return {'dataset': 'test', 'name': registration['dataset'], 'available': len(ids), 'ids': ids,
+                'manifest_hashes': {'test.json': lock['test_manifest_sha256']},
+                'expected_input_hashes': {'test.inputs.jsonl': lock['local_sha256']['test.inputs.jsonl']},
+                'selection': {'ids_file_used': False, 'limit': None, 'order': 'manifest order (all works)'}}
     if dataset == 'fixture':
         manifest, hashes = _fixture_manifest(Path(fixture_dir))
         ids, files = manifest['ids'], manifest['files']
@@ -91,10 +138,18 @@ def describe(dataset: str, *, fixture_dir: Path | None = None, selected: list[st
 
 
 def load_inputs(dataset: str, ids: list[str], *, fixture_dir: Path | None = None,
-                manifest_dir: Path = DEV_MANIFESTS, local_dir: Path = DEV_LOCAL) -> dict[str, GradingInput]:
+                manifest_dir: Path = DEV_MANIFESTS, local_dir: Path = DEV_LOCAL,
+                registration: dict | None = None) -> dict[str, GradingInput]:
     """Model inputs only. Never opens a target file."""
-    refuse_unregistered(dataset)
-    if dataset == 'fixture':
+    refuse_unregistered(dataset, registration)
+    if dataset == 'test':
+        manifest_ids, lock = _test_part(manifest_dir)
+        rows = [InferenceRecord.model_validate_json(line)
+                for line in _read_test_export(local_dir, lock, 'test.inputs.jsonl').splitlines()]
+        table = {r.submission_id: dev_grading_input(r, PLACEHOLDER_REQUEST) for r in rows}
+        if len(table) != len(rows) or set(table) != set(manifest_ids):
+            raise EvaluationSetError('Test input membership mismatch.')
+    elif dataset == 'fixture':
         directory = Path(fixture_dir)
         manifest, _ = _fixture_manifest(directory)
         rows = [GradingInput.model_validate_json(line) for line in _read_verified(directory, manifest, 'inputs.jsonl').splitlines()]
@@ -114,10 +169,19 @@ def load_inputs(dataset: str, ids: list[str], *, fixture_dir: Path | None = None
 
 
 def load_targets(dataset: str, ids: list[str], *, fixture_dir: Path | None = None,
-                 manifest_dir: Path = DEV_MANIFESTS, local_dir: Path = DEV_LOCAL) -> tuple[dict[str, GradingTarget], dict]:
+                 manifest_dir: Path = DEV_MANIFESTS, local_dir: Path = DEV_LOCAL,
+                 registration: dict | None = None) -> tuple[dict[str, GradingTarget], dict]:
     """Evaluator-only. Call strictly after every prediction is recorded."""
-    refuse_unregistered(dataset)
-    if dataset == 'fixture':
+    refuse_unregistered(dataset, registration)
+    if dataset == 'test':
+        manifest_ids, lock = _test_part(manifest_dir)
+        blob = _read_test_export(local_dir, lock, 'test.targets.jsonl')
+        rows = [GradingTarget.model_validate_json(line) for line in blob.splitlines()]
+        table = {row.submission_id: row for row in rows}
+        if len(table) != len(rows) or set(table) != set(manifest_ids):
+            raise EvaluationSetError('Test target membership mismatch.')
+        hashes = {'test.targets.jsonl': sha256(blob), 'test.json': lock['test_manifest_sha256']}
+    elif dataset == 'fixture':
         directory = Path(fixture_dir)
         manifest, hashes = _fixture_manifest(directory)
         blob = _read_verified(directory, manifest, 'targets.jsonl')

@@ -1,0 +1,92 @@
+# baseline-policy-3: fixed before any v3 fit or result (docs/training_protocol_v3.md).
+version = "baseline-policy-3"
+seed = 1729
+folds = 5
+max_iter = 1000
+tol = 0.0001
+min_df = 1
+logreg_C = 4.0
+reference = "r0_v2_recipe"
+min_cv_gain = 10
+auxiliary_courses = ["FN", "MK", "PL", "PM", "UX"]
+
+[[candidates]]
+name = "r0_v2_recipe"
+word = [1, 2]
+char = [3, 5]
+max_features = 30000
+alpha = 1.0
+an_weight = 1.0
+head = "ridge"
+
+[[candidates]]
+name = "r1_alpha05"
+word = [1, 2]
+char = [3, 5]
+max_features = 30000
+alpha = 0.5
+an_weight = 1.0
+head = "ridge"
+
+[[candidates]]
+name = "r2_alpha2"
+word = [1, 2]
+char = [3, 5]
+max_features = 30000
+alpha = 2.0
+an_weight = 1.0
+head = "ridge"
+
+[[candidates]]
+name = "r3_an_weight3"
+word = [1, 2]
+char = [3, 5]
+max_features = 30000
+alpha = 1.0
+an_weight = 3.0
+head = "ridge"
+
+[[candidates]]
+name = "r4_features100k"
+word = [1, 2]
+char = [3, 5]
+max_features = 100000
+alpha = 1.0
+an_weight = 1.0
+head = "ridge"
+
+[[candidates]]
+name = "r5_char25"
+word = [1, 2]
+char = [2, 5]
+max_features = 30000
+alpha = 1.0
+an_weight = 1.0
+head = "ridge"
+
+[[candidates]]
+name = "r6_word13"
+word = [1, 3]
+char = [3, 5]
+max_features = 30000
+alpha = 1.0
+an_weight = 1.0
+head = "ridge"
+
+[[candidates]]
+name = "r7_ridge_logreg_mean"
+word = [1, 2]
+char = [3, 5]
+max_features = 30000
+alpha = 1.0
+an_weight = 1.0
+head = "ridge_logreg_mean"
+
+[[candidates]]
+name = "r8_weight3_100k"
+word = [1, 2]
+char = [3, 5]
+max_features = 100000
+alpha = 1.0
+an_weight = 3.0
+head = "ridge"

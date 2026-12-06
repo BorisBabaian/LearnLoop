@@ -1,0 +1,133 @@
+{
+  "campaign": "test-local-ml-v2",
+  "spec_sha256": "7323574df7cec8ae0ea7c03f614e2ed1847d46f6ba096bd779ae299dee0578e6",
+  "dataset": "test",
+  "dataset_name": "split-v1/test",
+  "N": 107,
+  "test_data_used": true,
+  "test_registration": {
+    "sha256": "a5955196b8df84c6a5860a4f70ee76642dc401f67ac3a197a38f370994697b6a",
+    "registration": "test-campaign-v1",
+    "role": "secondary",
+    "threshold": 0.66,
+    "required_matches": 71
+  },
+  "targets_read_after_all_predictions": true,
+  "target_hashes": {
+    "test.targets.jsonl": "4a5c3390d8d0c95d6922d9e2c76e724eaaf54050dc529c4533e721884b4c3ced",
+    "test.json": "cebd9238cd62e284a65041cd5400712c0291db510542951a3b171e070cf3b725"
+  },
+  "outcomes_sha256": "e38c1a5a27883648442ea4697e3f1a5a312396c2420d4f8b5cd5c5c013c76cdb",
+  "scored_at": "2026-12-06T13:23:41.553951+00:00",
+  "modes": {
+    "local_ml": {
+      "mode": "local_ml",
+      "N": 107,
+      "V": 107,
+      "C": 67,
+      "primary_agreement_C_over_N": 0.6261682242990654,
+      "valid_only_agreement_C_over_V": 0.6261682242990654,
+      "coverage_V_over_N": 1.0,
+      "gate": {
+        "threshold": 0.66,
+        "required_matches": 71,
+        "achieved": false
+      },
+      "effective_modes": {
+        "local_ml": 107
+      },
+      "matches_by_effective_mode": {
+        "local_ml": 67
+      },
+      "states": {
+        "succeeded": 107
+      },
+      "failure_taxonomy": {},
+      "valid_parts_without_primary": 0,
+      "criteria": {
+        "evidence": {
+          "opportunities": 107,
+          "valid_pairs": 107,
+          "matches": 48,
+          "absolute_error_sum": 61,
+          "accuracy_all": 0.4485981308411215,
+          "coverage": 1.0,
+          "mae_valid": 0.5700934579439252
+        },
+        "independent_thinking": {
+          "opportunities": 38,
+          "valid_pairs": 38,
+          "matches": 19,
+          "absolute_error_sum": 19,
+          "accuracy_all": 0.5,
+          "coverage": 1.0,
+          "mae_valid": 0.5
+        },
+        "language": {
+          "opportunities": 28,
+          "valid_pairs": 28,
+          "matches": 11,
+          "absolute_error_sum": 20,
+          "accuracy_all": 0.39285714285714285,
+          "coverage": 1.0,
+          "mae_valid": 0.7142857142857143
+        },
+        "position": {
+          "opportunities": 97,
+          "valid_pairs": 97,
+          "matches": 56,
+          "absolute_error_sum": 41,
+          "accuracy_all": 0.5773195876288659,
+          "coverage": 1.0,
+          "mae_valid": 0.422680412371134
+        },
+        "reasoning": {
+          "opportunities": 107,
+          "valid_pairs": 107,
+          "matches": 59,
+          "absolute_error_sum": 49,
+          "accuracy_all": 0.5514018691588785,
+          "coverage": 1.0,
+          "mae_valid": 0.45794392523364486
+        },
+        "structure": {
+          "opportunities": 46,
+          "valid_pairs": 46,
+          "matches": 25,
+          "absolute_error_sum": 26,
+          "accuracy_all": 0.5434782608695652,
+          "coverage": 1.0,
+          "mae_valid": 0.5652173913043478
+        }
+      },
+      "criterion_accuracy_all": 0.5153664302600472,
+      "criterion_opportunities": 423,
+      "latency_ms_all_outcomes": {
+        "n": 107,
+        "median": 15.367,
+        "p95_nearest_rank": 19.774
+      },
+      "llm_attempts": {
+        "total": 0,
+        "retries": 0,
+        "without_accepted_result": 0,
+        "error_codes": {}
+      },
+      "tokens_sent_attempts": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "model_fee_usd": {
+        "applicable": false,
+        "attempts": 0,
+        "known_attempts": 0,
+        "unknown_attempts": 0,
+        "known_subtotal": null,
+        "total": null,
+        "per_work": null,
+        "note": "External model fee only, failed/retried attempts included; null = unknown or not applicable (no provider attempt), never zero. Local compute, hosting and teacher time are separate."
+      },
+      "evidence_audit": "not_applicable_local_ml"
+    }
+  }
+}

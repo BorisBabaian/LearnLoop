@@ -61,12 +61,14 @@ def load_dev_targets(manifest_dir=Path('data/manifests/split-v1'), local_dir=Pat
     return targets, {name:sha256(data) for name,data in blobs.items()}
 
 
-def load_development_data(manifest_dir: Path, local_dir: Path):
+def load_development_data(manifest_dir: Path, local_dir: Path, parts=("train", "dev")):
     # Deliberately do not use verify_frozen: it reads held-out export bytes as well.
     lock_bytes = (manifest_dir / "freeze.json").read_bytes()
     lock = json.loads(lock_bytes)
     manifests, loaded, hashes = {}, {}, {}
-    for part in ("train", "dev"):
+    if not parts or set(parts) - {"train", "dev"}:
+        raise ValueError("Development data parts are train and/or dev only")
+    for part in parts:
         name = f"{part}.json"
         blob = (manifest_dir / name).read_bytes()
         if sha256(blob) != lock["manifest_sha256"][name]:

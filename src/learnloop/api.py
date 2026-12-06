@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from learnloop import __version__
 from learnloop.domain.inputs import GradingInput, StrictRecord
 from learnloop.grading_service import GradingFailure, GradingService
+from learnloop.models.artifacts import DEFAULT_MODEL_ID
 from learnloop.reviews import DecisionInput, ReviewResponse, ReviewStore, RevisionConflict
 from learnloop.domain.contracts import (
     GradingInput as ContractInput, GradingResponse, SemanticAudit, ValidationRequest, ValidationOutcome, from_legacy,
@@ -59,7 +60,7 @@ def error_response(code, message, status, *, review_id=None, details=None):
 def create_app(*, db_path: Path | None = None, model_id: str | None = None, timeout_seconds: float = 5.0,
                provider_runner=None, run_timeout_seconds=100, max_parallel_runs=1, labels_path: Path | None = None) -> FastAPI:
     store = ReviewStore(db_path or Path(os.environ.get('LEARNLOOP_DATABASE_PATH') or ROOT / 'data/local/reviews.sqlite3'))
-    service = GradingService(model_id or os.environ.get('LEARNLOOP_MODEL_ID') or 'local-ml-v1', timeout_seconds)
+    service = GradingService(model_id or os.environ.get('LEARNLOOP_MODEL_ID') or DEFAULT_MODEL_ID, timeout_seconds)
     def provider_factory():
         provider_config = load_provider_config(Path(os.environ.get('LEARNLOOP_PROVIDER_CONFIG') or ROOT/'configs/provider.toml'))
         return ProviderRunner(make_provider(provider_config), provider_config)
