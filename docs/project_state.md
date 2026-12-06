@@ -1,3 +1,36 @@
+# P3: cabinet UI, recovery and live integration — 2026-12-06
+
+Real-browser pass (Claude desktop browser pane, Chromium 152) on a separate synthetic
+fixture DB and on the real app (`learnloop demo`, separate QA DB). Fourteen defects were
+found and fixed in the frontend only; API paths, bodies and domain semantics are unchanged.
+
+- Fixed: `<main>` centred thousands of px down with a long catalog; no request deadline
+  (now 20 s, writes report an unknown outcome); lost save response looked like a conflict
+  (accepted only for exact next revision + content); polling stopped after one error (now
+  back-off, never blind); `?review=`/`?run=`-only links; silent unanswered start after
+  reload; overlapping quotes split into pieces; unexplained interrupted runs; confirmation
+  cleared before a finalize retry; misleading status when sessionStorage fails; off-screen
+  errors; lost focus; mobile open below the catalog; minor 390/768 layout issues.
+- Verified in the browser: catalog/search/pagination (65 works), triple-click → one run,
+  quotes (emoji ZWJ, Cyrillic, newline, quote marks, repeated, overlapping), rejected
+  fabricated quote with valid parts and no aggregate, typing during polling, reload during
+  a run, two-tab stale conflict, storage full, lost save/finalize/start responses without
+  duplicates, server stop and kill -9 mid-run with in-page recovery, manual path after a
+  provider error, keyboard/focus, WCAG AA contrast (188 elements, 0 failures), actual
+  viewports 390, 768 and desktop.
+- Real app: local-ml-v3 succeeded with no rationale/evidence; LLM with the real config
+  failed honestly (`connection_refused`, effective manual, fee unknown); hybrid fell back
+  to local ML; a human decision with a correction reason persisted. Same-origin only.
+- **Live LLM smoke NOT performed**: Ollama/Qwen is not installed here; no weights downloaded.
+- Not verified: native `<select>` typeahead via automation; the confirm() dialog of
+  "load server revision" (button shown; covered by the earlier cabinet QA).
+- Tests: 316 Python + 18 Node. QA fixture server gained quotes/hard scenarios, bulk seeding
+  and a one-shot lost-response switch (QA only, never imported by `create_app`).
+
+Report: reports/teacher_cabinet/p3_verification.json. Docs: docs/teacher_cabinet.md.
+
+---
+
 # Final test campaign v1 done (local ML) — 2026-12-06
 
 The user explicitly authorized one test run of v2 and v3 with v3 as primary. Registered

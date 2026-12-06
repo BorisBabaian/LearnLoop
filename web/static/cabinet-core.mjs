@@ -16,8 +16,14 @@ export function evidenceSegments(text, evidence = []) {
     }
   }
   const boundaries = [...new Set([0,points.length,...ranges.flat()])].sort((a,b)=>a-b);
-  return boundaries.slice(0,-1).map((a,i)=>({text:points.slice(a,boundaries[i+1]).join(''),
-    highlighted:ranges.some(([s,e])=>s<=a && e>=boundaries[i+1])}));
+  const segments = [];
+  for (const [i,a] of boundaries.slice(0,-1).entries()) {
+    const b = boundaries[i+1], highlighted = ranges.some(([s,e])=>s<=a && e>=b);
+    // Overlapping/adjacent verified spans form ONE highlighted fragment, not several pieces.
+    if (segments.length && segments.at(-1).highlighted === highlighted) segments.at(-1).text += points.slice(a,b).join('');
+    else segments.push({text:points.slice(a,b).join(''), highlighted});
+  }
+  return segments;
 }
 export function suggestionGroups(run) {
   if (!run) return [];
@@ -40,3 +46,14 @@ export function finalizationProblem(criteria, draft, run, confirmed) {
   if (!confirmed) return 'Подтвердите проверку баллов и авторство feedback.';
   return null;
 }
+// A save whose response was lost may already be committed. It counts as saved only when the
+// server holds exactly the next revision with exactly the sent content; otherwise it is a
+// real conflict and the local input stays untouched.
+const canonical = value => JSON.stringify(Object.keys(value ?? {}).sort().map(key => [key, value[key]]));
+export function draftCommitted(serverReview, sent) {
+  return !!serverReview && serverReview.status === 'draft' && serverReview.revision === sent.expected_revision + 1 &&
+    serverReview.feedback === sent.feedback && canonical(serverReview.scores) === canonical(sent.scores) &&
+    canonical(serverReview.correction_reasons) === canonical(sent.correction_reasons);
+}
+// Poll back-off after a failed status request: keep checking, but less often.
+export const pollDelay = failures => failures ? Math.min(15000, 2000 * 2 ** (failures - 1)) : 1200;

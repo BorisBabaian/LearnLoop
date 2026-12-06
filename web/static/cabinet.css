@@ -6,3 +6,10 @@
 .role-nav a[aria-current=page]{background:white;color:var(--ink);box-shadow:0 1px 3px #1c355622}
 .role-nav a:hover:not([aria-current]){background:#e1e9f7}
 @media(max-width:650px){.role-nav a{padding:6px 10px}.local-label{display:none}}
+/* P3 layout fix: a long catalog made the grid row tall and `margin:auto` centred <main>
+   vertically (thousands of px down). Main sticks to the top; the catalog scrolls inside. */
+main{margin:0 auto;align-self:start}
+@media(min-width:651px){.sidebar{position:sticky;top:0;height:100vh;overflow:hidden}.submission-list{flex:1 1 auto;min-height:0;overflow:auto;padding:2px}.sidebar-footer{padding-top:16px}}
+[aria-invalid=true]{border-color:#c2412d;box-shadow:0 0 0 1px #c2412d}
+.form-error{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:#fff0ec;border:1px solid #ecb6a8;color:#7a2716;font-size:.875rem;overflow-wrap:anywhere}
+.local-label{white-space:nowrap}@media(max-width:900px){.product-label{display:none}.topbar{gap:20px}}

@@ -4,16 +4,42 @@
 export const operationKey = () => crypto.randomUUID();
 export const renderText = (element, value) => { element.textContent = String(value ?? ""); };
 
+// A request that outlives its deadline is aborted, so a hung connection never locks the
+// UI forever. For writes the outcome is then UNKNOWN: the error says so, and the caller
+// repeats with the same operation key (or checks the revision) instead of a blind new call.
+export const REQUEST_TIMEOUT_MS = 20000;
+function transportError(code, method, timeoutMs) {
+  const write = method !== "GET";
+  const reason = code === "timeout" ? `Сервер не ответил за ${Math.round(timeoutMs / 1000)} с.` : "Нет связи с сервером.";
+  const error = new Error(write
+    ? `${reason} Исход действия неизвестен. Повторите то же действие: оно отправит тот же ключ или ревизию, дубль не создастся.`
+    : `${reason} Ввод не потерян. Повторите после восстановления связи.`);
+  error.code = code; error.status = 0; error.uncertain = write;
+  return error;
+}
+
 export class LearnLoopAPI {
-  constructor(fetcher = globalThis.fetch.bind(globalThis)) { this.fetcher = fetcher; }
+  constructor(fetcher = globalThis.fetch.bind(globalThis), {timeoutMs = REQUEST_TIMEOUT_MS} = {}) {
+    this.fetcher = fetcher; this.timeoutMs = timeoutMs;
+  }
   async request(path, method = "GET", body) {
-    const response = await this.fetcher(`/api${path}`, {
-      method, headers: body === undefined ? {} : {"Content-Type": "application/json"},
-      ...(body === undefined ? {} : {body: JSON.stringify(body)})
-    });
-    let data;
-    try { data = await response.json(); }
-    catch { throw new Error("Сервер не вернул ожидаемый JSON. Сохраните черновик у себя."); }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), this.timeoutMs);
+    let response, data;
+    try {
+      response = await this.fetcher(`/api${path}`, {
+        method, signal: controller.signal, headers: body === undefined ? {} : {"Content-Type": "application/json"},
+        ...(body === undefined ? {} : {body: JSON.stringify(body)})
+      });
+      // The deadline also covers reading the body, not only the response headers.
+      data = await response.json().catch(() => undefined);
+    } catch (cause) {
+      throw transportError(controller.signal.aborted ? "timeout" : "network", method, this.timeoutMs);
+    } finally { clearTimeout(timer); }
+    if (data === undefined) {
+      if (controller.signal.aborted) throw transportError("timeout", method, this.timeoutMs);
+      throw new Error("Сервер не вернул ожидаемый JSON. Сохраните черновик у себя.");
+    }
     if (!response.ok) {
       const error = new Error(data.error?.message ?? "Запрос не выполнен. Повторите после проверки состояния.");
       error.code = data.error?.code ?? "request_failed";

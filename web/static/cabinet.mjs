@@ -1,10 +1,10 @@
 import {LearnLoopAPI, operationKey} from './api.mjs';
-import {terminal,modes,states,displayEscaped,primaryScores,evidenceSegments,suggestionGroups,finalizationProblem} from './cabinet-core.mjs';
+import {terminal,modes,states,displayEscaped,primaryScores,evidenceSegments,suggestionGroups,finalizationProblem,draftCommitted,pollDelay} from './cabinet-core.mjs';
 
 const api = new LearnLoopAPI();
 const $ = id => document.getElementById(id);
 const node = (tag,text,className) => {const e=document.createElement(tag); if(text!==undefined)e.textContent=text; if(className)e.className=className; return e;};
-const state={items:[],total:0,submission:null,run:null,review:null,dirty:false,busy:false,epoch:0,timer:null,conflict:false};
+const state={items:[],total:0,submission:null,run:null,review:null,dirty:false,busy:false,epoch:0,timer:null,conflict:false,pollFailures:0,stashFailed:false,focusAfter:null};
 const storage={
   get(key){try{return JSON.parse(sessionStorage.getItem('learnloop:'+key));}catch{return null;}},
   put(key,value){try{sessionStorage.setItem('learnloop:'+key,JSON.stringify(value));return true;}catch{return false;}},
@@ -18,7 +18,19 @@ function operation(scope,body){
   return value;
 }
 function completed(scope){pending.delete(scope);storage.remove('operation:'+scope);}
-function notice(message,error=false){$('notice').hidden=!message;$('notice').textContent=message;$('notice').className=error?'error':'';}
+// A start-analysis request whose answer never arrived (reload, timeout, network drop).
+function pendingRun(submissionId){
+  for(const mode of Object.keys(modes)){const scope='run:'+submissionId+':'+mode;if(pending.get(scope)??storage.get('operation:'+scope))return mode;}
+  return null;
+}
+function notice(message,error=false,reveal=true){
+  const box=$('notice');box.hidden=!message;box.textContent=message;box.className=error?'error':'';
+  box.setAttribute('role',error?'alert':'status');box.setAttribute('aria-live',error?'assertive':'polite');
+  // An error after a click far below must not stay off-screen (instant: no motion, works in background tabs).
+  if(reveal&&error&&message){const r=box.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)box.scrollIntoView({block:'start'});}
+}
+// Errors of review-form actions are also shown next to the buttons the teacher just used.
+function formError(message){$('form-error').hidden=!message;$('form-error').textContent=message;}
 function time(value){return value?new Date(value).toLocaleString('ru-RU'):'—';}
 function changed(){
   state.dirty=true;$('human-confirm').checked=false;stash();controls();
@@ -31,7 +43,8 @@ function draftValue(){
 }
 function stash(){
   if (!state.review || !state.dirty) return;
-  if(!storage.put('draft:'+state.review.review_id,draftValue())) notice('Не удалось сохранить копию ввода в этой вкладке. Сохраните черновик на сервере.',true);
+  state.stashFailed=!storage.put('draft:'+state.review.review_id,draftValue());
+  if(state.stashFailed) notice('Не удалось сохранить копию ввода в этой вкладке (хранилище браузера недоступно или переполнено). Сохраните черновик на сервере.',true);
 }
 function leaveAllowed(){return !state.dirty || confirm('Есть несохранённые правки. Копия останется в этой вкладке. Перейти к другой записи?');}
 function url(){
@@ -39,12 +52,16 @@ function url(){
   if(state.review)p.set('review',state.review.review_id);else if(state.run)p.set('run',state.run.run_id);
   history.replaceState(null,'','/?'+p.toString());
 }
-async function action(work){
-  if(state.busy)return;state.busy=true;controls();
+async function action(work,inForm=false){
+  if(state.busy)return;state.busy=true;controls();formError('');
   try{await work();}catch(e){
     if(['stale_revision','already_finalized','revision_conflict'].includes(e.code)){state.conflict=true;stash();}
-    notice(e.message || 'Не удалось выполнить действие. Ввод сохранён в этой вкладке.',true);
-  }finally{state.busy=false;controls();}
+    else if(e.uncertain)stash();
+    const message=e.message || 'Не удалось выполнить действие. Ввод сохранён в этой вкладке.';
+    if(inForm&&!$('review-form').hidden){formError(message);notice(message,true,false);}else notice(message,true);
+  }finally{state.busy=false;controls();
+    // Focus moves only after controls are enabled again (disabled fields cannot take focus).
+    const target=state.focusAfter?.();state.focusAfter=null;target?.focus();}
 }
 function controls(){
   const editable=state.review?.status==='draft' && state.review?.origin==='native';
@@ -64,7 +81,7 @@ function controls(){
   $('conflict').hidden=!state.conflict;
   if(state.review){
     $('review-state').textContent=editable?'Черновик':state.review.status==='finalized'?'Утверждено':'Историческая запись';
-    $('save-state').textContent=state.busy?'Сохраняем действие…':state.dirty?'Есть несохранённые изменения · копия в этой вкладке':`Сохранено на сервере · ревизия ${state.review.revision}`;
+    $('save-state').textContent=state.busy?'Сохраняем действие…':state.dirty?(state.stashFailed?'Есть несохранённые изменения · копии в этой вкладке НЕТ, сохраните на сервере':'Есть несохранённые изменения · копия в этой вкладке'):`Сохранено на сервере · ревизия ${state.review.revision}`;
   }
 }
 function drawList(){
@@ -74,7 +91,9 @@ function drawList(){
   for(const item of items){
     const b=node('button',undefined,'work-item'+(item.submission_id===state.submission?.submission_id?' active':''));
     b.append(node('strong',item.source_submission_id),node('span',`Анализов: ${item.run_count} · Проверок: ${item.review_count}`));
-    b.onclick=()=>{if(!state.busy&&leaveAllowed()) action(()=>openSubmission(item.submission_id));};
+    b.onclick=()=>{if(!state.busy&&leaveAllowed()) action(async()=>{await openSubmission(item.submission_id);
+      // On a phone the work opens below the catalog: bring it into view.
+      if(matchMedia('(max-width:650px)').matches)$('workspace').scrollIntoView({block:'start'});});};
     if(item.submission_id===state.submission?.submission_id)b.setAttribute('aria-current','true');
     $('submission-list').append(b);
   }
@@ -82,7 +101,8 @@ function drawList(){
   $('load-more').hidden=state.items.length>=state.total;
 }
 async function loadList(more=false){
-  const result=await api.listSubmissions(50,more?state.items.length:0);
+  // A refresh keeps every page already loaded, so the open work does not drop out of the list.
+  const result=await api.listSubmissions(more?50:Math.min(200,Math.max(50,state.items.length)),more?state.items.length:0);
   state.items=more?[...state.items,...result.items]:result.items;state.total=result.total;drawList();
 }
 function highlight(evidence=[],label='Цитаты из подсказок можно выделить в тексте.'){
@@ -111,6 +131,9 @@ async function openSubmission(id,reviewId=null,runId=null){
   if(run && run.submission_id!==id)throw new Error('Запуск относится к другой работе.');
   clearTimeout(state.timer);state.epoch++;Object.assign(state,{submission,review,run,dirty:false,conflict:false});
   $('history-panel').hidden=true;notice('');drawSubmission();if(run&&!terminal(run))poll(state.epoch);
+  const unanswered=pendingRun(id);
+  if(unanswered){$('mode').value=unanswered;$('mode').onchange();
+    notice(`Запрос анализа (${modes[unanswered]}) не получил ответа. Нажмите «Запустить анализ»: будет отправлен тот же ключ операции, и сервер вернёт уже созданный запуск вместо дубля.`);}
 }
 function drawRun(){
   const run=state.run, box=$('run-status');box.replaceChildren();box.className='run-status';
@@ -122,7 +145,9 @@ function drawRun(){
     if(run.disagreement)box.append(node('div','Модели расходятся. Это сигнал для проверки, а не доказанная ошибка одной из моделей.','meta'));
     if(!run.primary&&terminal(run))box.append(node('div','Полной подсказки нет. Вы можете выставить все баллы и написать отзыв вручную.','meta'));
     box.append(node('small',`Запуск ${run.run_id} · ${time(run.created_at)}`,'meta'));
-    const issues=[...new Set(Object.values(run.components??{}).flatMap(c=>(c.outcome?.issues??[]).map(x=>x.code)))];
+    // Startup recovery (crash) or a graceful stop: the model is never re-called automatically.
+    if((run.warnings??[]).some(w=>['processing_interrupted','service_shutdown'].includes(w)))box.append(node('div','Анализ прерван остановкой или перезапуском сервера. Модель повторно не вызывалась; продолжите проверку вручную или запустите новый анализ.','meta'));
+    const issues=[...new Set([...(run.warnings??[]),...Object.values(run.components??{}).flatMap(c=>(c.outcome?.issues??[]).map(x=>x.code))])];
     if(issues.length){const detail=node('details');detail.append(node('summary','Причины / диагностика'),node('p',issues.join(', ')));box.append(detail);}
     if(!terminal(run)){const refresh=node('button','Проверить статус','text-button');refresh.onclick=()=>poll(state.epoch);box.append(refresh);}
   }
@@ -162,7 +187,7 @@ function drawEditor(){
     const empty=node('option','—');empty.value='';select.append(empty);for(let n=1;n<=4;n++){const option=node('option',String(n));option.value=String(n);select.append(option);}
     select.value=String(draft.scores[c.criterion]??'');select.onchange=changed;line.append(label,select);row.append(line,rubricDetails(c));
     const whyLabel=node('label','Причина изменения балла','reason');whyLabel.htmlFor='reason-'+index;
-    const why=node('input');why.id=whyLabel.htmlFor;why.dataset.reason=c.criterion;why.maxLength=2000;why.placeholder='Нужна, если балл отличается от основной подсказки';why.value=draft.correction_reasons[c.criterion]??'';why.oninput=changed;
+    const why=node('input');why.id=whyLabel.htmlFor;why.dataset.reason=c.criterion;why.maxLength=2000;why.placeholder='Нужна при отличии от подсказки';why.value=draft.correction_reasons[c.criterion]??'';why.oninput=changed;
     row.append(whyLabel,why);$('score-fields').append(row);
   }
   $('feedback').value=draft.feedback;
@@ -172,15 +197,31 @@ function drawEditor(){
 async function poll(epoch){
   clearTimeout(state.timer);if(!state.run||epoch!==state.epoch)return;
   const id=state.run.run_id;
-  try{const run=await api.getRun(id);if(epoch!==state.epoch||id!==state.run?.run_id)return;state.run=run;drawRun();
-    if(!terminal(run))state.timer=setTimeout(()=>poll(epoch),1200);
-  }catch{if(epoch===state.epoch)notice('Не удалось получить статус. Ввод не потерян. Нажмите «Проверить статус» после восстановления связи.',true);}
+  try{const run=await api.getRun(id);if(epoch!==state.epoch||id!==state.run?.run_id)return;
+    if(state.pollFailures){state.pollFailures=0;notice('Связь восстановлена. Статус анализа обновлён.');}
+    // Unchanged status: keep the DOM (and keyboard focus) as it is.
+    if(JSON.stringify(run)!==JSON.stringify(state.run)){state.run=run;drawRun();}
+    if(!terminal(run))state.timer=setTimeout(()=>poll(epoch),pollDelay(0));
+  }catch{if(epoch!==state.epoch)return;state.pollFailures++;
+    const delay=pollDelay(state.pollFailures);
+    notice(`Не удалось получить статус анализа. Ввод не потерян. Повторная проверка через ${Math.round(delay/1000)} с или по кнопке «Проверить статус».`,true);
+    state.timer=setTimeout(()=>poll(epoch),delay);}
 }
-async function saveDraft(){
+async function saveDraft(keepConfirmation=false){
   if(!state.review||state.review.status!=='draft')throw new Error('Откройте редактируемую сессию.');
-  const saved=await api.saveDraft(state.review.review_id,draftValue());
-  state.review=saved;state.dirty=false;state.conflict=false;storage.remove('draft:'+saved.review_id);
-  $('human-confirm').checked=false;controls();return saved;
+  const sent=draftValue();let saved;
+  try{saved=await api.saveDraft(state.review.review_id,sent);}
+  catch(e){
+    if(e.code!=='stale_revision')throw e;
+    // A retry after a lost response: accept only an exact match of the next revision.
+    const server=await api.getReview(state.review.review_id);
+    if(!draftCommitted(server,sent))throw e;
+    saved=server;
+  }
+  state.review=saved;state.dirty=false;state.conflict=false;state.stashFailed=false;storage.remove('draft:'+saved.review_id);
+  // Finalization saves first; the teacher just confirmed exactly this content, so a lost
+  // finalize response must not silently clear the confirmation before the retry.
+  if(!keepConfirmation)$('human-confirm').checked=false;controls();return saved;
 }
 async function historyView(){
   const data=await api.submissionHistory(state.submission.submission_id);$('history-content').replaceChildren();
@@ -213,33 +254,44 @@ $('analyze').onclick=()=>action(async()=>{
   if(state.dirty)await saveDraft();
   const scope='run:'+state.submission.submission_id+':'+$('mode').value;
   const command=operation(scope,{requested_mode:$('mode').value});
-  const run=await api.startRun(state.submission.submission_id,command);completed(scope);
+  let run;
+  // A definite 4xx answer means nothing was created: drop the key. A timeout/network drop keeps it.
+  try{run=await api.startRun(state.submission.submission_id,command);}catch(e){if(e.status>=400&&e.status<500)completed(scope);throw e;}
+  completed(scope);
   clearTimeout(state.timer);state.epoch++;Object.assign(state,{run,review:null,dirty:false,conflict:false});
   drawRun();drawEditor();url();notice('Запуск сохранён. Можно начать проверку и работать над своим решением.');
   if(!terminal(run))poll(state.epoch);await loadList();
 });
 $('start-review').onclick=()=>action(async()=>{
-  const pseudonym=$('reviewer').value.trim();if(!pseudonym)throw new Error('Укажите псевдоним преподавателя.');
+  const pseudonym=$('reviewer').value.trim();$('reviewer').setAttribute('aria-invalid',String(!pseudonym));
+  if(!pseudonym){state.focusAfter=()=>$('reviewer');throw new Error('Укажите псевдоним преподавателя.');}
   const scope='review:'+state.run.run_id;
   const command=operation(scope,{run_id:state.run.run_id,reviewer_pseudonym:pseudonym});
   try{state.review=await api.startReview(state.submission.submission_id,command);}catch(e){if(e.status===422)completed(scope);throw e;}
-  completed(scope);storage.put('reviewer',command.reviewer_pseudonym);state.dirty=false;state.conflict=false;drawEditor();url();notice('Сессия проверки открыта.');await loadList();
+  completed(scope);storage.put('reviewer',command.reviewer_pseudonym);state.dirty=false;state.conflict=false;drawEditor();url();notice('Сессия проверки открыта.');
+  // The clicked button is now hidden: move keyboard focus to the first decision field.
+  state.focusAfter=()=>$('score-fields').querySelector('select');await loadList();
 });
 $('copy-scores').onclick=()=>{if(state.busy)return;const scores=primaryScores(state.run);for(const field of $('score-fields').querySelectorAll('select'))field.value=String(scores[field.dataset.criterion]??'');changed();};
-$('save-draft').onclick=()=>action(async()=>{await saveDraft();notice('Черновик сохранён. Его можно открыть после перезапуска приложения.');});
+$('save-draft').onclick=()=>action(async()=>{await saveDraft();notice('Черновик сохранён. Его можно открыть после перезапуска приложения.');},true);
 $('reload-review').onclick=()=>{if(!confirm('Загрузить серверную ревизию вместо локального ввода? Сначала скопируйте правки, которые хотите сохранить.'))return;action(async()=>{
   const review=await api.getReview(state.review.review_id);storage.remove('draft:'+review.review_id);state.review=review;state.dirty=false;state.conflict=false;drawEditor();notice('Загружена серверная ревизия.');
 });};
 $('review-form').onsubmit=event=>{event.preventDefault();action(async()=>{
   const confirmed=$('human-confirm').checked;
   const problem=finalizationProblem(state.submission.input.criteria,draftValue(),state.run,confirmed);if(problem)throw new Error(problem);
-  if(state.dirty)await saveDraft();
+  if(state.dirty)await saveDraft(true);
   const scope='final:'+state.review.review_id+':'+state.review.revision;
   const command=operation(scope,{expected_revision:state.review.revision,human_feedback_confirmed:confirmed});
   state.review=await api.finalize(state.review.review_id,command);completed(scope);storage.remove('draft:'+state.review.review_id);state.dirty=false;
   drawEditor();notice('Решение утверждено и сохранено в истории.');await loadList();
-});};
+},true);};
 $('open-history').onclick=()=>action(historyView);$('close-history').onclick=()=>{$('history-panel').hidden=true;};
 window.addEventListener('beforeunload',event=>{stash();if(state.dirty||state.busy){event.preventDefault();event.returnValue='';}});
 document.querySelector('.brand').onclick=event=>{if(!leaveAllowed())event.preventDefault();};
-await action(async()=>{await loadList();const p=new URLSearchParams(location.search);if(p.get('submission'))await openSubmission(p.get('submission'),p.get('review'),p.get('run'));});
+await action(async()=>{await loadList();const p=new URLSearchParams(location.search);
+  let submission=p.get('submission');
+  // A shared link may carry only a review or run ID; resolve its work on the server.
+  if(!submission&&p.get('review'))submission=(await api.getReview(p.get('review'))).submission_id;
+  else if(!submission&&p.get('run'))submission=(await api.getRun(p.get('run'))).submission_id;
+  if(submission)await openSubmission(submission,p.get('review'),p.get('run'));});
