@@ -80,7 +80,7 @@ def test_registry_numbers_come_from_reports_with_provenance(result):
     assert (reg['q.test_v3']['numerator'], reg['q.test_v3']['denominator']) == (record['primary']['C'], record['N'])
     assert reg['q.gate']['numerator'] == record['required_matches'] == 71
     assert reg['q.llm_dev']['provenance'] == 'measured' and 'NOT test' in reg['q.llm_dev']['limitation']
-    assert reg['effect.capacity']['provenance'] == 'target' and reg['pilot.simulated']['provenance'] == 'pending'
+    assert reg['effect.capacity']['provenance'] == 'target' and reg['pilot.simulated']['provenance'] == 'simulated'
 
 
 def test_bad_provenance_is_refused(tmp_path):

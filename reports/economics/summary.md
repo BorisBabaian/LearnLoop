@@ -1,6 +1,6 @@
 # LearnLoop economics (generated — do not edit by hand)
 
-Config `configs/economics_v1.json` sha256 `338bbe0b8797…`. Regenerate: `python -m learnloop economics`.
+Config `configs/economics_v1.json` sha256 `f04c731f18de…`. Regenerate: `python -m learnloop economics`.
 Instructor pay is unchanged in every scenario and is excluded from incremental cost. Saved time is capacity, not payroll saving.
 
 ## One line for the Results slide

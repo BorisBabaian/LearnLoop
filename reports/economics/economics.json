@@ -1,7 +1,7 @@
 {
   "version": "economics-v1",
   "currency": "USD",
-  "config_sha256": "338bbe0b8797df1ee180bee207441db5a1e0dc8242c531c83f33dc0c896db94f",
+  "config_sha256": "f04c731f18de20fcc071b5c059aa089f850209f1d43463170aceade76b42afcf",
   "source_sha256": {
     "cv_v3": "b9d0b4c5d8672ae982dcccb83f92b7a2501a587aa65328b983da845635582a97",
     "dev_v1": "15d56a2be05332ed2eb4d4a5bc8d2672aa39efc15b0233fe7057021108c865af",
@@ -9,6 +9,7 @@
     "llm_active_prompt_operational": "36ba63fbaf72ee96273138c4195b0fe63bbf078a73128074ce0cff5f97370694",
     "llm_active_prompt_tuning": "435c4cd3a652eda33e9558b061b94034f1966ca41610312b542d0ae2cefef3fc",
     "local_ml_test_metrics": "2d93187f9ec7d4c91aec8dcf3bb7b6944fe24a177f08798861b98587efb135d8",
+    "pilot_simulation": "00699e8339b06ac1eea599ea5cde0f306b655ee91bed2127f0ea4d87bcf3e519",
     "test_campaign": "ec57eb06752e15a6e033740911f6b191192b0572f1ccc2c52c55510bab6583c8"
   },
   "measured": {
@@ -1336,14 +1337,14 @@
       "id": "q.semantic_audit",
       "metric": "Human semantic audit of evidence",
       "value": null,
-      "display": "pending",
+      "display": "protocol registered, 0 reviewers",
       "numerator": null,
       "denominator": null,
       "definition": "",
       "period": "",
       "mode": "",
       "provenance": "pending",
-      "source": "docs/semantic_audit.md",
+      "source": "docs/semantic_audit_protocol.md",
       "limitation": "No real reviewers yet; the pitch \"0 fabricated excerpts\" gate is only partly evidenced (verbatim check)."
     },
     {
@@ -1575,21 +1576,63 @@
       "mode": "",
       "provenance": "pending",
       "source": "P9 / live study",
-      "limitation": "Only a simulated pilot is planned for Demo Day; it must be labelled simulated."
+      "limitation": "Only the SIMULATED pilot (pilot.*) exists; it is not a measurement and must be labelled simulated."
     },
     {
       "id": "pilot.simulated",
-      "metric": "Simulated pilot outcomes",
+      "metric": "SIMULATED minutes saved per essay (local ML accuracy)",
+      "value": 6.0458399930948685,
+      "display": "6.0 min [90%: 5.0-7.3] = 67% of 9-min target",
+      "numerator": null,
+      "denominator": null,
+      "definition": "",
+      "period": "one course (AN-like), 4 weeks",
+      "mode": "local_ml",
+      "provenance": "simulated",
+      "source": "reports/pilot_simulation_v1/simulated_results.json",
+      "limitation": "SIMULATED: 6 simulated instructors, 600 essays, one course (AN-like), 4 weeks; assumed 8 min base + 1.5 min per wrong criterion; driven by assumptions, not evidence of time saved"
+    },
+    {
+      "id": "pilot.simulated_hours",
+      "metric": "SIMULATED released hours/month at 25k",
+      "value": 2519.099997122862,
+      "display": "2,519 h [90%: 2,064-3,059]",
+      "numerator": null,
+      "denominator": null,
+      "definition": "",
+      "period": "",
+      "mode": "local_ml",
+      "provenance": "simulated",
+      "source": "reports/pilot_simulation_v1/simulated_results.json",
+      "limitation": "SIMULATED: 6 simulated instructors, 600 essays, one course (AN-like), 4 weeks; assumed 8 min base + 1.5 min per wrong criterion; driven by assumptions, not evidence of time saved"
+    },
+    {
+      "id": "pilot.simulated_corrections",
+      "metric": "SIMULATED share of criteria the teacher corrects",
+      "value": 0.49601346550206743,
+      "display": "50%",
+      "numerator": null,
+      "denominator": null,
+      "definition": "",
+      "period": "",
+      "mode": "local_ml",
+      "provenance": "simulated",
+      "source": "reports/pilot_simulation_v1/simulated_results.json",
+      "limitation": "Follows from measured criterion accuracy (test); ignores anchoring."
+    },
+    {
+      "id": "ux.rating",
+      "metric": "Usability rating (SUS) and user quotes",
       "value": null,
-      "display": "pending (P9)",
+      "display": "not collected: 0 participants",
       "numerator": null,
       "denominator": null,
       "definition": "",
       "period": "",
       "mode": "",
       "provenance": "pending",
-      "source": "P9 simulation (to be created)",
-      "limitation": "Will be labelled simulated with assumptions, counts and period; never mixed with measured rows."
+      "source": "docs/ux/ux_protocol.md",
+      "limitation": "Ratings/testimonials are never simulated. Internal team tests must be labelled as such."
     }
   ]
 }

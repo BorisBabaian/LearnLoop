@@ -1,0 +1,45 @@
+{
+  "version": "pilot-simulation-v1",
+  "label": "SIMULATED PILOT - not a field study, no real participants",
+  "protocol": "docs/pilot_simulation_protocol.md",
+  "seed": 1729,
+  "replications": 2000,
+  "design": {
+    "course": "one course (AN-like), 4 weeks",
+    "instructors": {"value": 6, "provenance": "assumption"},
+    "essays_per_instructor": {"value": 100, "provenance": "assumption", "source": "about 25 per instructor per week"},
+    "allocation": "within-instructor crossover: each essay randomly assigned to manual or assisted with p = 0.5 (comparable manual baseline)",
+    "target_minutes_saved": {"value": 9, "provenance": "target", "source": "pitch slide 3 (19 -> 10)"},
+    "scale_volume_per_month": {"value": 25000, "provenance": "source_fact", "source": "pitch slide 2"}
+  },
+  "time_model": {
+    "manual_mean_minutes": {"value": 19, "provenance": "source_fact", "source": "pitch slide 3 (19 min today); treated as the mean"},
+    "essay_noise_sigma_log": {"value": 0.35, "provenance": "assumption"},
+    "instructor_speed_sigma_log": {"value": 0.2, "provenance": "assumption"},
+    "assisted_base_minutes": {"value": 8, "provenance": "assumption", "source": "read essay + write own feedback + confirm, with a correct suggestion"},
+    "check_minutes_per_criterion": {"value": 0.5, "provenance": "assumption"},
+    "correction_minutes_per_wrong_criterion": {"value": 1.5, "provenance": "assumption"},
+    "fallback_overhead_minutes": {"value": 1, "provenance": "assumption", "source": "no suggestion: manual work plus reading the warning"}
+  },
+  "model_behaviour": {
+    "local_ml": {
+      "criterion_accuracy": {"source": "reports/evaluation/test-local-ml-v3/metrics.json", "field": "criterion_accuracy_all", "provenance": "measured"},
+      "criteria_per_essay": {"source": "reports/evaluation/test-local-ml-v3/metrics.json", "field": "criterion_opportunities / N", "provenance": "measured"},
+      "failure_rate": {"source": "reports/evaluation/test-local-ml-v3/metrics.json", "field": "1 - V/N", "provenance": "measured"}
+    },
+    "local_llm": {
+      "criterion_accuracy": {"source": "reports/llm_quality_v3/tuning_metrics.json", "field": "S exact criterion scores / opportunities", "provenance": "measured", "limitation": "24 previously seen dev works; not independent"},
+      "failure_rate": {"source": "reports/llm_quality_v3/tuning_metrics.json", "field": "S 1 - valid_works/works", "provenance": "measured", "limitation": "seen dev"}
+    }
+  },
+  "sensitivity": {
+    "assisted_base_minutes": [6, 8, 10, 12],
+    "correction_minutes_per_wrong_criterion": [1, 1.5, 3]
+  },
+  "not_simulated": [
+    "usability ratings and testimonials (would be fabricated user evidence)",
+    "turnaround days and course completion",
+    "anchoring of teachers on model suggestions",
+    "teacher-model agreement beyond the measured model accuracy"
+  ]
+}

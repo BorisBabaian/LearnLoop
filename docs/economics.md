@@ -77,5 +77,7 @@ The scenarios cover:
 - **Pitch PDF version:** the local file's SHA-256 is `5f96093b…`. It differs from the version
   recorded in `docs/sources.md` (`1741e442…`). All figures used here match the pitch slides read on
   2026-12-06.
-- **Simulated pilot:** pending (P9). When added, it must stay labelled `simulated` and separate
-  from measured rows.
+- **Simulated pilot:** done in P9 as a registered simulation
+  (`python -m learnloop simulate-pilot` → `reports/pilot_simulation_v1/`). Its registry rows
+  are `pilot.*` with provenance `simulated`. Usability ratings and user quotes are **not**
+  simulated: they stay pending (`ux.rating`) until real people take part.

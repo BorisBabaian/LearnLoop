@@ -194,7 +194,7 @@ def registry(P: dict, M: dict, E: dict, root: Path, sources: dict) -> list[dict]
             f"{M['llm_raw_quote_errors']} errors in {M['llm_verified_quotes']} quotes", 'measured', sources['llm_active_prompt_tuning'],
             numerator=M['llm_raw_quote_errors'], denominator=M['llm_verified_quotes'], mode='llm',
             limitation='Verbatim provenance only. Human semantic audit (relevance/sufficiency) is pending.'),
-        row('q.semantic_audit', 'Human semantic audit of evidence', None, 'pending', 'pending', 'docs/semantic_audit.md',
+        row('q.semantic_audit', 'Human semantic audit of evidence', None, 'protocol registered, 0 reviewers', 'pending', 'docs/semantic_audit_protocol.md',
             limitation='No real reviewers yet; the pitch "0 fabricated excerpts" gate is only partly evidenced (verbatim check).'),
         row('op.llm_tokens', 'LLM tokens per attempt (mean in / out)', [M['llm_input_tokens_mean'], M['llm_output_tokens_mean']],
             f"{M['llm_input_tokens_mean']:,.0f} in / {M['llm_output_tokens_mean']:,.0f} out", 'measured', sources['llm_active_prompt_operational'],
@@ -234,10 +234,36 @@ def registry(P: dict, M: dict, E: dict, root: Path, sources: dict) -> list[dict]
             'pitch slides 3, 5: 25,000 x 9 min / 60', definition='Capacity, not payroll saving; pay unchanged',
             limitation='Review time has NOT been measured; a live timed study with a manual baseline is required.'),
         row('effect.time_measured', 'Measured review time with LearnLoop', None, 'not measured', 'pending', 'P9 / live study',
-            limitation='Only a simulated pilot is planned for Demo Day; it must be labelled simulated.'),
-        row('pilot.simulated', 'Simulated pilot outcomes', None, 'pending (P9)', 'pending', 'P9 simulation (to be created)',
-            limitation='Will be labelled simulated with assumptions, counts and period; never mixed with measured rows.'),
-    ]
+            limitation='Only the SIMULATED pilot (pilot.*) exists; it is not a measurement and must be labelled simulated.'),
+    ] + _pilot_rows(root, sources, row)
+
+
+def _pilot_rows(root: Path, sources: dict, row) -> list[dict]:
+    """SIMULATED pilot and UX rows; pending until the simulation/real sessions exist."""
+    path = root / sources.get('pilot_simulation', 'reports/pilot_simulation_v1/simulated_results.json')
+    ux = row('ux.rating', 'Usability rating (SUS) and user quotes', None, 'not collected: 0 participants', 'pending', 'docs/ux/ux_protocol.md',
+             limitation='Ratings/testimonials are never simulated. Internal team tests must be labelled as such.')
+    if not path.exists():
+        return [row('pilot.simulated', 'Simulated pilot outcomes', None, 'pending (P9)', 'pending', 'P9 simulation (not run)'), ux]
+    R = json.loads(path.read_text())
+    if R.get('provenance') != 'simulated' or R.get('real_participants') != 0:
+        raise ValueError('Pilot simulation file is not labelled as a simulation with 0 real participants')
+    m, a = R['modes']['local_ml'], R['assumptions']
+    s, h = m['minutes_saved'], m['released_hours_per_month_at_scale']
+    rel = str(path.relative_to(root))
+    note = (f"SIMULATED: {R['pilot']['instructors']} simulated instructors, {R['pilot']['essays']} essays, {R['pilot']['period']}; "
+            f"assumed {a['assisted_base_minutes']} min base + {a['correction_minutes_per_wrong_criterion']} min per wrong criterion; "
+            'driven by assumptions, not evidence of time saved')
+    return [
+        row('pilot.simulated', 'SIMULATED minutes saved per essay (local ML accuracy)', s['median'],
+            f"{s['median']:.1f} min [90%: {s['p05']:.1f}-{s['p95']:.1f}] = {m['share_of_target']['median']:.0%} of 9-min target",
+            'simulated', rel, mode='local_ml', period=R['pilot']['period'], limitation=note),
+        row('pilot.simulated_hours', 'SIMULATED released hours/month at 25k', h['median'],
+            f"{h['median']:,.0f} h [90%: {h['p05']:,.0f}-{h['p95']:,.0f}]", 'simulated', rel, mode='local_ml', limitation=note),
+        row('pilot.simulated_corrections', 'SIMULATED share of criteria the teacher corrects', m['criteria_corrected_share']['median'],
+            f"{m['criteria_corrected_share']['median']:.0%}", 'simulated', rel, mode='local_ml',
+            limitation='Follows from measured criterion accuracy (test); ignores anchoring.'),
+        ux]
 
 
 def _scen(E, mode, vm=1, pm=1):

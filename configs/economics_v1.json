@@ -139,7 +139,8 @@
     "test_campaign": "reports/evaluation/test-campaign-v1/record.json",
     "dev_v1": "reports/evaluation/dev-local-ml-v1/metrics.json",
     "dev_v2": "reports/evaluation/dev-local-ml-v2/metrics.json",
-    "cv_v3": "reports/local_ml_v3/selection.json"
+    "cv_v3": "reports/local_ml_v3/selection.json",
+    "pilot_simulation": "reports/pilot_simulation_v1/simulated_results.json"
   },
   "scenarios": {
     "minutes_saved_sensitivity": [
