@@ -70,6 +70,21 @@ Synthetic fixture: `examples/evaluation/synthetic-v1/` (8 authored texts, invent
 regenerate with `scripts/make_synthetic_eval_fixture.py`). Its metrics are software checks,
 not model quality. Recorded run: `reports/evaluation/synthetic-v1-smoke/`.
 
-Dev runs need the local exports `data/local/evaluation/split-v1/dev.*.jsonl`, recreated
-from the source archive with `prepare` + `split` (hash-verified). Dev has been used for
-development; dev results are never test results.
+Dev runs need the local exports `data/local/evaluation/split-v1/dev.*.jsonl`. On a machine
+that has the committed manifests but no exports, recreate only the development parts:
+
+```sh
+python -m learnloop prepare --data-archive /path/to/case-13-learnloop-data.zip   # SHA-256 0b08f019…4129
+python -m learnloop split --restore-exports dev            # add "train" if training is needed
+```
+
+`--restore-exports` rebuilds the split deterministically, requires every committed manifest
+to be reproduced byte-for-byte and every restored file to match `freeze.json`, never
+overwrites, and never writes test or challenge exports. Dev has been used for development;
+dev results are never test results.
+
+Recorded dev run (2026-12-06): `reports/evaluation/dev-local-ml-v1/` — local_ml on all 114
+dev works through `GradingService`: C/N = 61/114 (53.5%), V/N = 114/114, gate not achieved
+(76 needed). Band and all six criterion counts equal the training report
+`reports/baseline/local-ml-v1.json`, which validates the evaluator path end to end. LLM and
+hybrid dev runs need a machine with Ollama and the pinned Qwen 7B.

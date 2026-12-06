@@ -16,9 +16,14 @@ prompt/model change, no downloads, no push.
 - 282 Python tests (+9 evaluator, 1 replaced) passed. Synthetic fixture campaign
   `reports/evaluation/synthetic-v1-smoke`: real local ML; LLM/hybrid with Ollama
   absent → counted failures / explicit fallback. These are software checks only.
-- **Dev smoke not run**: this machine has no dev exports (source archive absent).
-  `--dry-run` on dev passed (N = 114 from the frozen manifest, nothing read/written).
-  Next: run a bounded dev campaign where the exports exist; then P7 freeze.
+- Dev run done after the source archive arrived (SHA-256 matched the reference; `prepare`
+  reproduced both committed data-quality reports byte-for-byte). New `split
+  --restore-exports dev` rebuilt the split, matched every committed manifest and wrote
+  only dev exports matching freeze.json; no test/challenge export was written or read.
+- `reports/evaluation/dev-local-ml-v1`: local_ml on all 114 dev works via GradingService,
+  C/N = 61/114 (53.5%), V/N 114/114, gate not achieved (76 needed); band and all six
+  criterion counts identical to reports/baseline/local-ml-v1.json. Dev is not test.
+  LLM/hybrid dev runs need Ollama + Qwen 7B (not on this machine). Next: P7 freeze.
 
 Guide: docs/evaluation.md (Evaluator command).
 

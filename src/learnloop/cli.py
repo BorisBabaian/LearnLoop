@@ -41,6 +41,8 @@ def main(argv: list[str] | None = None) -> int:
     split.add_argument("--protocol", type=Path, default=Path("docs/evaluation_protocol.md"))
     split.add_argument("--new-version", action="store_true")
     split.add_argument("--protocol-note", default="")
+    split.add_argument("--restore-exports", nargs="+", choices=["train", "dev"],
+                       help="Recreate missing train/dev exports of the existing frozen version (test is never written)")
     train = commands.add_parser("train", help="Fit the bounded local baseline on train and select on dev only")
     train.add_argument("--manifest-dir", type=Path, default=Path("data/manifests/split-v1"))
     train.add_argument("--local-dir", type=Path, default=Path("data/local/evaluation/split-v1"))
@@ -144,7 +146,7 @@ def main(argv: list[str] | None = None) -> int:
         print("No test scoring performed. Dev was used for selection; teacher review remains required.")
         return 0
     if args.command == "split":
-        from learnloop.data.splitting import SplitConfig, freeze_split
+        from learnloop.data.splitting import SplitConfig, freeze_split, restore_exports
         from learnloop.data.parsing import normalize_course
 
         try:
@@ -160,6 +162,12 @@ def main(argv: list[str] | None = None) -> int:
                 if len(choices) != 1:
                     raise ValueError("Specify --prepared-dir: expected exactly one prepared source version.")
                 prepared = choices[0]
+            if args.restore_exports:
+                restored = restore_exports(prepared, SplitConfig(**settings), args.manifest_root, args.local_root,
+                                           args.protocol, parts=tuple(args.restore_exports))
+                print(json.dumps(restored, indent=2))
+                print("Frozen manifests reproduced byte-for-byte; restored files match freeze.json. Test exports not written.")
+                return 0
             report, created = freeze_split(prepared, SplitConfig(**settings), args.manifest_root, args.local_root,
                                            args.protocol, new_version=args.new_version, protocol_note=args.protocol_note)
         except (ValueError, TypeError, KeyError, OSError) as exc:
