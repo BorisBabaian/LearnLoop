@@ -1,0 +1,62 @@
+{
+  "base_manifest_sha256": "9bddbb10524fe892f656a95f00d31be182636c2a5e59e69bef9714de2b6e1b68",
+  "protocol_sha256": "8a12e0fbe167a76172b78b5c0e75f3e48586949b2520a86ed783f9041cc2c9f7",
+  "configs": {
+    "E": {
+      "provider": "ollama",
+      "base_url": "http://127.0.0.1:11434",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "timeout": 90.0,
+      "max_output_tokens": 1024,
+      "context_budget": 12288,
+      "temperature": 0.0,
+      "seed": 1729,
+      "pin_path": "artifacts/ollama/qwen2.5-7b-q4km.pin.json",
+      "l1_path": "prompts/llm/learnloop-rubric-v4/L1.txt",
+      "l2_path": "prompts/llm/learnloop-rubric-v4/L2.txt",
+      "prompt_version": "learnloop-rubric-v4",
+      "prompt_assembly": "system_instructions_v2"
+    },
+    "F": {
+      "provider": "ollama",
+      "base_url": "http://127.0.0.1:11434",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "timeout": 90.0,
+      "max_output_tokens": 1024,
+      "context_budget": 12288,
+      "temperature": 0.0,
+      "seed": 1729,
+      "pin_path": "artifacts/ollama/qwen2.5-7b-q4km.pin.json",
+      "l1_path": "prompts/llm/learnloop-rubric-v2/L1.txt",
+      "l2_path": "prompts/llm/learnloop-rubric-v2/L2.txt",
+      "prompt_version": "learnloop-rubric-v2",
+      "prompt_assembly": "json_instructions_v1"
+    }
+  },
+  "prompts": {
+    "E": {
+      "prompt_version": "learnloop-rubric-v4",
+      "l1_sha256": "7ddc320d7fd0ebc27ad1d86dfbe02f2d7416a64f96130b9834cc8cad9494eb15",
+      "l2_sha256": "9e0ab5bf211df6b1e300faca9c173744569872dcac43f061f3a8078ef3420270",
+      "assembly_version": "system_instructions_v2"
+    },
+    "F": {
+      "prompt_version": "learnloop-rubric-v2",
+      "l1_sha256": "95ebd816a1165ea9801392eb4c61f2fe0532a7c8d3c04b0f0c5cb8e1b5dcd867",
+      "l2_sha256": "c1d6e630e48c69b9ada53624634f556e1e7dd4c7b69da210fdede28a62500e77",
+      "assembly_version": "json_instructions_v1"
+    }
+  },
+  "pin_sha256": "023d1cb74df9efc5626a7e03e95a8e7e97878d52dc8f0d263f3a34b5128ca2d1",
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "weights_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+  "weights_file_hash_verified": true,
+  "quantization": "Q4_K_M",
+  "model_size_bytes": 4683087332,
+  "server_version": "0.40.21",
+  "chat_template_sha256": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+  "frozen_at": "2026-12-06T01:19:57.529035+03:00",
+  "authorization": "User explicitly approved downloading Qwen2.5-7B and comparing on the same dev examples; adopt only if better",
+  "targets_read": false,
+  "test_data_used": false
+}

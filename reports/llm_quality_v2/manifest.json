@@ -1,0 +1,126 @@
+{
+  "created_at": "2026-12-05T22:54:13.647616+00:00",
+  "test_data_used": false,
+  "protocol_sha256": "4b17fa9bca50e5caa046414c068631ce4c9df01891dffc6cf2f098c8b47d63d8",
+  "input_hashes": {
+    "dev.json": "0bf4830e5f5d4025166ceca6499357f2c74614e926e48d06daae6be982205a08",
+    "demo.json": "c46ff81ffeae4d10a1e4b733e7cdca4aeabfda7751cb69af7532b42f20339ff1",
+    "dev.inputs.jsonl": "af2f90a0c876643d0a1104a4aad96fcff9d0a6050b580cc4f0d60613f1fd48a4"
+  },
+  "tuning_ids": [
+    "S4896247",
+    "S8168094",
+    "S2511872",
+    "S1160177",
+    "S1202485",
+    "S1285284",
+    "S1372328",
+    "S1395663",
+    "S1576886",
+    "S1796394",
+    "S1799018",
+    "S1856855"
+  ],
+  "confirmation_ids": [
+    "S6693786",
+    "S2235612",
+    "S4796020",
+    "S2404571",
+    "S3438894",
+    "S7516803",
+    "S2563606",
+    "S4772048",
+    "S8772299",
+    "S3369954",
+    "S3595801",
+    "S5358899"
+  ],
+  "selection_seed": 1729,
+  "group_disjoint": true,
+  "configs": {
+    "G": {
+      "provider": "ollama",
+      "base_url": "http://127.0.0.1:11434",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "timeout": 90.0,
+      "max_output_tokens": 1024,
+      "context_budget": 12288,
+      "temperature": 0.0,
+      "seed": 1729,
+      "pin_path": "artifacts/ollama/qwen2.5-7b-q4km.pin.json",
+      "l1_path": "prompts/llm/learnloop-rubric-v4/L1.txt",
+      "l2_path": "prompts/llm/learnloop-rubric-v4/L2.txt",
+      "prompt_version": "learnloop-rubric-v4",
+      "prompt_assembly": "system_instructions_v2",
+      "wire_schema_version": "scored_or_abstained_v2"
+    },
+    "Q": {
+      "provider": "ollama",
+      "base_url": "http://127.0.0.1:11434",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "timeout": 90.0,
+      "max_output_tokens": 1024,
+      "context_budget": 12288,
+      "temperature": 0.0,
+      "seed": 1729,
+      "pin_path": "artifacts/ollama/qwen2.5-7b-q4km.pin.json",
+      "l1_path": "prompts/llm/learnloop-rubric-v4/L1.txt",
+      "l2_path": "prompts/llm/learnloop-rubric-v4/L2.txt",
+      "prompt_version": "learnloop-rubric-v4",
+      "prompt_assembly": "system_instructions_v2",
+      "wire_schema_version": "source_quotes_v3"
+    },
+    "R": {
+      "provider": "ollama",
+      "base_url": "http://127.0.0.1:11434",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "timeout": 90.0,
+      "max_output_tokens": 1024,
+      "context_budget": 12288,
+      "temperature": 0.0,
+      "seed": 1729,
+      "pin_path": "artifacts/ollama/qwen2.5-7b-q4km.pin.json",
+      "l1_path": "prompts/llm/learnloop-rubric-v5/L1.txt",
+      "l2_path": "prompts/llm/learnloop-rubric-v5/L2.txt",
+      "prompt_version": "learnloop-rubric-v5",
+      "prompt_assembly": "system_instructions_v2",
+      "wire_schema_version": "source_quotes_v3"
+    }
+  },
+  "prompts": {
+    "G": {
+      "prompt_version": "learnloop-rubric-v4",
+      "l1_sha256": "7ddc320d7fd0ebc27ad1d86dfbe02f2d7416a64f96130b9834cc8cad9494eb15",
+      "l2_sha256": "9e0ab5bf211df6b1e300faca9c173744569872dcac43f061f3a8078ef3420270",
+      "assembly_version": "system_instructions_v2"
+    },
+    "Q": {
+      "prompt_version": "learnloop-rubric-v4",
+      "l1_sha256": "7ddc320d7fd0ebc27ad1d86dfbe02f2d7416a64f96130b9834cc8cad9494eb15",
+      "l2_sha256": "9e0ab5bf211df6b1e300faca9c173744569872dcac43f061f3a8078ef3420270",
+      "assembly_version": "system_instructions_v2"
+    },
+    "R": {
+      "prompt_version": "learnloop-rubric-v5",
+      "l1_sha256": "ba666a3d0f7515877658048a754ef071bcf39598b5923f6cfe89a9ab6550b571",
+      "l2_sha256": "34cc0e143d236b78373d56acc29fc758fec07f79c38c3e22b40e2f028a145a63",
+      "assembly_version": "system_instructions_v2"
+    }
+  },
+  "pin_sha256": "023d1cb74df9efc5626a7e03e95a8e7e97878d52dc8f0d263f3a34b5128ca2d1",
+  "code_sha256": {
+    "src/learnloop/providers/base.py": "bf8284efa94a7091a582164a1ee39b6a46b5743adaa1de39ac6b2149e1f3c7f1",
+    "src/learnloop/providers/evidence_catalog.py": "3bf52d04e2655d9744a69a1eb7344263d30de0d75df912b11dc5c25aa0632fcf",
+    "src/learnloop/providers/wire_schema.py": "3cdd1571e14872ff2cb49e3dd72b5d44e5e3a424e2008398596563c191547813",
+    "src/learnloop/providers/prompts.py": "ce47adfae99d404dcee8816be68fcd14858f1a9e58658bab374f00b435681a51",
+    "src/learnloop/providers/ollama.py": "6519e4dac751c0df2d17b83c15cffa5673289fc4300b66440bb7f8c7e26d294c",
+    "src/learnloop/providers/runner.py": "099d8b6f322be79ac18f8ad038672bb14d4e78c7c4eca86b7398a87c90981988",
+    "src/learnloop/domain/validation.py": "df172c619d203b20527abaa6fb4a1f0892d2674051116627af6400ca931e5b86"
+  },
+  "control_sha256": {
+    "examples/llm_diagnostics/controls.json": "0dc1109150cf25a91705d79f2aef904924223a955d96372e7efcbaeb32c226a1",
+    "examples/llm_diagnostics/missing_material.input.json": "5fe1d4fdb5f72a6457cd06a646babffa606bce6cfc58cd541c72b412b3126c39",
+    "examples/llm_diagnostics/strong.input.json": "2e463f6539342eae06222247521778b200bae023f2c940be80babf295cf17f26",
+    "examples/llm_diagnostics/weak.input.json": "f82a19c0a0b4b45062ec5621b6d88ddf229fd7f64a2bd73ba7d6f4f000df52d1"
+  }
+}

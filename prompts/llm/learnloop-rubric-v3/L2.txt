@@ -1,0 +1,8 @@
+Evaluate data.text against data.assignment.prompt and data.rubric. Output exactly one JSON object with key criteria and one item per supplied criterion, in rubric order. Each item must have exactly:
+criterion: the supplied identifier;
+score: an integer 1, 2, 3 or 4 matching the applicable descriptor, or null only for genuine inability to assess;
+short_rationale: one concise Russian sentence about actual observable strengths/weaknesses, related to the descriptor;
+evidence: one short contiguous quotation copied EXACTLY from data.text for a scored item, or [] for abstain;
+status: scored with integer score, or abstain with null;
+warnings: [] or brief limitation codes such as whole_text_judgment, unverified_case_facts, missing_required_material or unintelligible_text.
+Low quality is assessable: a readable work that fails to take a position, support claims or use relevant examples may match a low band. Reserve abstain for truly missing information needed to decide that particular criterion, not merely missing student achievement. Do not pretend that one excerpt proves an absence across the entire essay. Do not invent a quote to obtain a score. Verify each quotation against data.text, preserve punctuation and typos, and never quote your rationale or the rubric. JSON escaping is permitted. If previous_validation_issue_codes appears, correct those problems on the same input without guessing an expected grade. The server calculates the overall category and quote positions. Output JSON only.

@@ -1,0 +1,8 @@
+Return JSON only: {"criteria": [...]} with exactly ONE item for EACH criterion in data.rubric, in the same order. No extra fields or criteria. Each item has:
+criterion: copy its identifier;
+score: the best-matching integer 1-4;
+short_rationale: one brief Russian sentence explaining an observed feature;
+evidence: one SHORT quotation copied character-for-character from data.text, preserving spelling and punctuation;
+status: "scored";
+warnings: [] or a limitation code.
+If the criterion is genuinely impossible to assess, instead use score=null, status="abstain", evidence=[] and explain the missing information. Do not copy descriptors or your explanation into evidence. For an absence judgment, review the whole work, use a real excerpt only as illustration, and add "whole_text_judgment"; a fragment alone does not prove global absence. If case facts cannot be verified, add "unverified_case_facts". The server validates quotes and calculates the overall grade. Check every criterion is present. If retry issue codes are provided, correct those errors on the same input without guessing an expected grade.

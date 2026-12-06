@@ -1,0 +1,73 @@
+{
+  "stage": "teacher cabinet",
+  "date": "2026-12-06",
+  "python_tests_passed": 256,
+  "python_warnings": 3,
+  "node_tests_passed": 5,
+  "browser_qa": {
+    "source": "separate synthetic fixture server controlled via browser UI",
+    "work_catalog": true,
+    "analysis_and_session": true,
+    "manual_score_edits_and_reasons": true,
+    "draft_save_and_reload": true,
+    "same_quote_multiple_occurrences_after_emoji": true,
+    "literal_html_like_text_no_injected_nodes": true,
+    "stale_tab_keeps_own_input": true,
+    "finalization_and_history": true,
+    "provider_error_manual_finalization": true,
+    "partial_valid_results_no_aggregate": true,
+    "real_local_ml_on_authored_synthetic_example": true,
+    "fresh_real_llm_test": false,
+    "actual_viewport_width": 1067,
+    "mobile_390px_verified": false,
+    "mobile_limitation": "Requested browser viewport override was not applied; responsive CSS added but mobile visual check not claimed",
+    "browser_console_errors": 0
+  },
+  "synthetic_db_evidence": {
+    "runs_by_mode_and_state": [
+      {
+        "requested_mode": "llm",
+        "effective_mode": "llm",
+        "state": "succeeded",
+        "count": 1
+      },
+      {
+        "requested_mode": "llm",
+        "effective_mode": "manual",
+        "state": "needs_manual_review",
+        "count": 2
+      },
+      {
+        "requested_mode": "local_ml",
+        "effective_mode": "local_ml",
+        "state": "succeeded",
+        "count": 1
+      }
+    ],
+    "finalized_revisions": [
+      {
+        "revision": 3,
+        "grade_band": "Merit"
+      },
+      {
+        "revision": 2,
+        "grade_band": "Pass"
+      }
+    ],
+    "finalization_event_count": 2
+  },
+  "schemas": "1.0.0, 1.1.0, 1.2.0 verified unchanged",
+  "owned_qa_server_stopped": true,
+  "default_user_db_modified_by_qa": false,
+  "held_out_student_test_accessed": false,
+  "archive_labels_accessed": false,
+  "training_or_model_changes": false,
+  "commits_created": false,
+  "push_performed": false,
+  "git_head": "c1c1fc7ee72164562d455d90d151f386b802b1ef",
+  "remaining": [
+    "Visual Director dashboard",
+    "Mobile visual verification",
+    "Final quality evaluation and demo rehearsal"
+  ]
+}

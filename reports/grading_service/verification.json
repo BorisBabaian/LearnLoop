@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-06",
+  "fixture_tests": {
+    "command": ".venv/bin/python -m pytest -q",
+    "passed": 233,
+    "warnings": 3,
+    "note": "Synthetic code fixtures, not the held-out student test set"
+  },
+  "live_smoke": "live_integration.json",
+  "live_db_counts": {
+    "grading_runs": 1,
+    "run_components": 2,
+    "provider_attempts": 1,
+    "validation_runs": 2,
+    "human_drafts": 1,
+    "decisions": 0,
+    "run_events": 3
+  },
+  "live_modes": [
+    [
+      "hybrid",
+      "hybrid",
+      "needs_manual_review"
+    ]
+  ],
+  "sqlite_schema_version": 5,
+  "contract_schemas": {
+    "1.0.0": "verified unchanged",
+    "1.1.0": "published and repeated export verified unchanged"
+  },
+  "test_data_used": false,
+  "target_reads_for_live_smoke": false,
+  "training_performed": false,
+  "student_delivery": false,
+  "commits_created": false,
+  "push_performed": false,
+  "git_head": "c1c1fc7ee72164562d455d90d151f386b802b1ef",
+  "notes": [
+    "Live smoke covers the real local ML plus pinned Ollama path on one old dev demo, not model accuracy.",
+    "Final metadata immutability and invalid-draft HTTP checks also passed in the full fixture suite.",
+    "No changes to active LLM config or prompts; restart an existing API process to load the new service."
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "scope": "tuning",
+  "test_data_used": false,
+  "target_hashes": {
+    "dev.json": "0bf4830e5f5d4025166ceca6499357f2c74614e926e48d06daae6be982205a08",
+    "dev.targets.jsonl": "6a888d1dfbddd7ce929c38b854d83cd1d75a13b014410c28545f0c0ca4000596"
+  },
+  "conditions": {
+    "T": {
+      "metrics": {
+        "works": 24,
+        "valid_works": 24,
+        "band_matches": 8,
+        "band_accuracy_all": 0.3333333333333333,
+        "band_accuracy_valid": 0.3333333333333333,
+        "coverage": 1.0,
+        "failure_reasons": {},
+        "criterion_accuracy_all": 0.34375,
+        "criterion_opportunities": 96,
+        "criteria": {
+          "evidence": {
+            "opportunities": 24,
+            "valid_pairs": 24,
+            "matches": 4,
+            "absolute_error_sum": 24,
+            "accuracy_all": 0.16666666666666666,
+            "coverage": 1.0,
+            "mae_valid": 1.0
+          },
+          "independent_thinking": {
+            "opportunities": 5,
+            "valid_pairs": 5,
+            "matches": 1,
+            "absolute_error_sum": 6,
+            "accuracy_all": 0.2,
+            "coverage": 1.0,
+            "mae_valid": 1.2
+          },
+          "language": {
+            "opportunities": 7,
+            "valid_pairs": 7,
+            "matches": 2,
+            "absolute_error_sum": 5,
+            "accuracy_all": 0.2857142857142857,
+            "coverage": 1.0,
+            "mae_valid": 0.7142857142857143
+          },
+          "position": {
+            "opportunities": 23,
+            "valid_pairs": 23,
+            "matches": 9,
+            "absolute_error_sum": 15,
+            "accuracy_all": 0.391304347826087,
+            "coverage": 1.0,
+            "mae_valid": 0.6521739130434783
+          },
+          "reasoning": {
+            "opportunities": 24,
+            "valid_pairs": 24,
+            "matches": 12,
+            "absolute_error_sum": 14,
+            "accuracy_all": 0.5,
+            "coverage": 1.0,
+            "mae_valid": 0.5833333333333334
+          },
+          "structure": {
+            "opportunities": 13,
+            "valid_pairs": 13,
+            "matches": 5,
+            "absolute_error_sum": 9,
+            "accuracy_all": 0.38461538461538464,
+            "coverage": 1.0,
+            "mae_valid": 0.6923076923076923
+          }
+        }
+      },
+      "operational": {
+        "works": 24,
+        "full_grades": 24,
+        "rejected": 0,
+        "scored_criteria": 96,
+        "criterion_opportunities": 96,
+        "abstained_criteria": 0,
+        "verified_quotes": 140,
+        "raw_quote_errors": 0,
+        "generation_attempts": 24,
+        "median_latency_ms_accepted": 31972.616437473334,
+        "model_fee_usd": null
+      }
+    },
+    "S": {
+      "metrics": {
+        "works": 24,
+        "valid_works": 23,
+        "band_matches": 15,
+        "band_accuracy_all": 0.625,
+        "band_accuracy_valid": 0.6521739130434783,
+        "coverage": 0.9583333333333334,
+        "failure_reasons": {
+          "needs_review": 1
+        },
+        "criterion_accuracy_all": 0.5,
+        "criterion_opportunities": 96,
+        "criteria": {
+          "evidence": {
+            "opportunities": 24,
+            "valid_pairs": 23,
+            "matches": 11,
+            "absolute_error_sum": 15,
+            "accuracy_all": 0.4583333333333333,
+            "coverage": 0.9583333333333334,
+            "mae_valid": 0.6521739130434783
+          },
+          "independent_thinking": {
+            "opportunities": 5,
+            "valid_pairs": 5,
+            "matches": 1,
+            "absolute_error_sum": 5,
+            "accuracy_all": 0.2,
+            "coverage": 1.0,
+            "mae_valid": 1.0
+          },
+          "language": {
+            "opportunities": 7,
+            "valid_pairs": 7,
+            "matches": 4,
+            "absolute_error_sum": 3,
+            "accuracy_all": 0.5714285714285714,
+            "coverage": 1.0,
+            "mae_valid": 0.42857142857142855
+          },
+          "position": {
+            "opportunities": 23,
+            "valid_pairs": 23,
+            "matches": 15,
+            "absolute_error_sum": 9,
+            "accuracy_all": 0.6521739130434783,
+            "coverage": 1.0,
+            "mae_valid": 0.391304347826087
+          },
+          "reasoning": {
+            "opportunities": 24,
+            "valid_pairs": 24,
+            "matches": 13,
+            "absolute_error_sum": 13,
+            "accuracy_all": 0.5416666666666666,
+            "coverage": 1.0,
+            "mae_valid": 0.5416666666666666
+          },
+          "structure": {
+            "opportunities": 13,
+            "valid_pairs": 13,
+            "matches": 4,
+            "absolute_error_sum": 11,
+            "accuracy_all": 0.3076923076923077,
+            "coverage": 1.0,
+            "mae_valid": 0.8461538461538461
+          }
+        }
+      },
+      "operational": {
+        "works": 24,
+        "full_grades": 23,
+        "rejected": 0,
+        "scored_criteria": 95,
+        "criterion_opportunities": 96,
+        "abstained_criteria": 1,
+        "verified_quotes": 157,
+        "raw_quote_errors": 0,
+        "generation_attempts": 24,
+        "median_latency_ms_accepted": 27362.89881245466,
+        "model_fee_usd": null
+      }
+    }
+  },
+  "prediction_sha256": {
+    "reports/llm_quality_v3/T-tuning.json": "d019d7ebcdfa36484f33fdff502cb7cbd6566c206020c43f0460ec3af3031b37"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "ollama_ps": {
+    "models": []
+  },
+  "disk_free_bytes": 75082395648,
+  "note": "End-of-experiment snapshot, not peak memory."
+}

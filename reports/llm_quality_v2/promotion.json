@@ -1,0 +1,63 @@
+{
+  "promoted": true,
+  "condition": "S",
+  "config": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "timeout": 90.0,
+    "max_output_tokens": 1024,
+    "context_budget": 12288,
+    "temperature": 0.0,
+    "seed": 1729,
+    "pin_path": "artifacts/ollama/qwen2.5-7b-q4km.pin.json",
+    "l1_path": "prompts/llm/learnloop-rubric-v6/L1.txt",
+    "l2_path": "prompts/llm/learnloop-rubric-v6/L2.txt",
+    "prompt_version": "learnloop-rubric-v6",
+    "prompt_assembly": "system_instructions_v2",
+    "wire_schema_version": "source_observation_first_v4"
+  },
+  "candidate_config": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "timeout": 90.0,
+    "max_output_tokens": 1024,
+    "context_budget": 12288,
+    "temperature": 0.0,
+    "seed": 1729,
+    "pin_path": "artifacts/ollama/qwen2.5-7b-q4km.pin.json",
+    "l1_path": "prompts/llm/learnloop-rubric-v6/L1.txt",
+    "l2_path": "prompts/llm/learnloop-rubric-v6/L2.txt",
+    "prompt_version": "learnloop-rubric-v6",
+    "prompt_assembly": "system_instructions_v2",
+    "wire_schema_version": "source_observation_first_v4"
+  },
+  "previous_config_sha256": "d28bbaf86d8c9f2f23f677cb1b128b9331f992bc259d1506c58425b88b2065d7",
+  "previous_config_backup": "configs/provider-before-quality-v2.toml",
+  "active_config_sha256": "8d11d9f0214333fbaeee5fa3e77fbb5bc07ffdbcc4ddd5548bb275ea27a56495",
+  "confirmation_decision_sha256": "ccbafac83cb8a33a08ca2ccfb8dad8c2f359c6794000b3da80906bfc50082008",
+  "selected_at": "2026-12-05T23:16:01.527808+00:00",
+  "promoted_at": "2026-12-06T02:28:41.092669+03:00",
+  "test_data_used": false,
+  "target_labels_changed": false,
+  "weights_retrained": false,
+  "commits_or_push": false,
+  "source_code_sha256": {
+    "src/learnloop/providers/base.py": "e8cd2b38d17c65775134f73197284657f54788c57e44d84c749afb0f52fa64e5",
+    "src/learnloop/providers/evidence_catalog.py": "3bf52d04e2655d9744a69a1eb7344263d30de0d75df912b11dc5c25aa0632fcf",
+    "src/learnloop/providers/wire_schema.py": "bc54fe5cedb80a5a229f0feed95411036a01aa6cc459874248b0a0986d79290b",
+    "src/learnloop/providers/prompts.py": "ce47adfae99d404dcee8816be68fcd14858f1a9e58658bab374f00b435681a51",
+    "src/learnloop/providers/ollama.py": "3b5b8317a5b21a41e4a8d5a176bff646a7790822ce782d4b4833992c279db4b2",
+    "src/learnloop/providers/runner.py": "099d8b6f322be79ac18f8ad038672bb14d4e78c7c4eca86b7398a87c90981988",
+    "src/learnloop/domain/validation.py": "df172c619d203b20527abaa6fb4a1f0892d2674051116627af6400ca931e5b86"
+  },
+  "checks": {
+    "pytest_full_passed": 199,
+    "public_contract": "Verified without changes: schemas/1.0.0",
+    "pytest_after_promotion_passed": 54,
+    "live_http_api": "passed"
+  },
+  "reason": "More same-band matches and at least baseline coverage on fixed dev confirmation; all controls pass",
+  "verification_sha256": "da067e5f75b8ca5455b2a9a6ce4ca94efd39d4dfc81ea542c7db66bc1403e8df"
+}

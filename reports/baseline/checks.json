@@ -1,0 +1,20 @@
+{
+  "scope": "Prompt 04 completed checks",
+  "pytest": {
+    "command": "python -m pytest -q",
+    "exit_code": 0,
+    "passed": 98,
+    "warnings": 3,
+    "warning_summary": [
+      "OpenTelemetry deprecation",
+      "TestClient httpx transport deprecation",
+      "intentional duplicate ZIP entry fixture"
+    ]
+  },
+  "editable_install": {
+    "exit_code": 0,
+    "dependency_downloads": false
+  },
+  "test_scoring_performed": false,
+  "commits_or_push": false
+}

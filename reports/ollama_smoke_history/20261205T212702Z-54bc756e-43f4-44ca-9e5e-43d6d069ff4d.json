@@ -1,0 +1,85 @@
+{
+  "scope": "real Ollama smoke on one pre-reserved dev work; not an accuracy estimate",
+  "status": "passed",
+  "reasons": [],
+  "diagnostic": {
+    "checked_at": "2026-12-05T21:26:55.939831+00:00",
+    "platform": "Darwin",
+    "physical_memory_bytes": 17179869184,
+    "memory_pressure_free_percent": 43,
+    "memory_note": "macOS pressure indicator, not guaranteed model-available RAM; free pages alone are misleading",
+    "disk_free_bytes": 9846181888,
+    "disk_total_bytes": 494384795648,
+    "ollama_cli_found": false,
+    "project_runtime_found": true,
+    "project_model_directory_exists": true,
+    "ollama_app_found": false,
+    "default_model_directory_exists": false,
+    "server_version": "0.40.21",
+    "installed_models": [
+      {
+        "name": "qwen2.5:1.5b-instruct-q4_K_M",
+        "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+        "size": 986061892,
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "1.5B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 32768,
+          "embedding_length": 1536,
+          "runner": "ggml"
+        }
+      }
+    ],
+    "server_error": null,
+    "source_reviewed_server_versions": [
+      "0.40.21"
+    ],
+    "downloads_performed": false,
+    "generation_performed": false
+  },
+  "test_data_used": false,
+  "generation_attempted": true,
+  "downloads_performed": false,
+  "chat_requests": 1,
+  "elapsed_seconds": 6.425130416988395,
+  "submission_id": "S4896247",
+  "review_id": "4fd13920-711e-4faa-b07d-c534e742592a",
+  "http_equivalent_status": 200,
+  "validation_status": "needs_review",
+  "issue_codes": [],
+  "usage": {
+    "input_tokens": 1374,
+    "output_tokens": 299,
+    "model_fee_usd": null
+  },
+  "attempts": [
+    {
+      "attempt_number": 1,
+      "request_sent": true,
+      "usage": {
+        "input_tokens": 1374,
+        "output_tokens": 299,
+        "model_fee_usd": null
+      },
+      "error_code": null,
+      "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "prompt_version": "learnloop-rubric-v2",
+      "l1_sha256": "95ebd816a1165ea9801392eb4c61f2fe0532a7c8d3c04b0f0c5cb8e1b5dcd867",
+      "l2_sha256": "c1d6e630e48c69b9ada53624634f556e1e7dd4c7b69da210fdede28a62500e77",
+      "timing_ns": {
+        "total_duration": 6405855959,
+        "load_duration": 1792975042,
+        "prompt_eval_duration": 1204135000,
+        "eval_duration": 3390099000
+      }
+    }
+  ],
+  "private_audit": "data/local/ollama-smoke.sqlite3",
+  "checked_at": "2026-12-05T21:27:02.420494+00:00"
+}

@@ -1,0 +1,414 @@
+{
+  "condition": "S",
+  "scope": "confirmation",
+  "status": "complete",
+  "results": [
+    {
+      "submission_id": "S6693786",
+      "review_id": "b7b799f7-f3d4-4c18-8bcb-9c0dfc0a52a0",
+      "http_status": 200,
+      "validation_status": "accepted",
+      "scores": {
+        "position": 4,
+        "reasoning": 4,
+        "evidence": 4,
+        "structure": 4
+      },
+      "grade_band": "Distinction",
+      "abstained_criteria": 0,
+      "verified_quotes": 7,
+      "latency_ms": 22104.47854094673,
+      "required_criteria": 4,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 1435,
+            "output_tokens": 363,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "wall_latency_ms_all_outcomes": 22114.513874985278
+    },
+    {
+      "submission_id": "S2235612",
+      "review_id": "6e4e0729-e3ab-4cd4-bd34-5781bb5f55e8",
+      "http_status": 200,
+      "validation_status": "accepted",
+      "scores": {
+        "position": 2,
+        "reasoning": 2,
+        "evidence": 2
+      },
+      "grade_band": "Pass",
+      "abstained_criteria": 0,
+      "verified_quotes": 5,
+      "latency_ms": 14754.924000008032,
+      "required_criteria": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 1250,
+            "output_tokens": 217,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "wall_latency_ms_all_outcomes": 14764.86441702582
+    },
+    {
+      "submission_id": "S4796020",
+      "review_id": "9a770909-052a-4980-9eac-e08b0b736e8c",
+      "http_status": 200,
+      "validation_status": "accepted",
+      "scores": {
+        "position": 4,
+        "reasoning": 4,
+        "evidence": 3,
+        "structure": 4
+      },
+      "grade_band": "Distinction",
+      "abstained_criteria": 0,
+      "verified_quotes": 7,
+      "latency_ms": 32499.297166010365,
+      "required_criteria": 4,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 1385,
+            "output_tokens": 470,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "wall_latency_ms_all_outcomes": 32533.00108399708
+    },
+    {
+      "submission_id": "S2404571",
+      "review_id": "a98420c7-f495-45c9-900d-b8fd2cd49647",
+      "http_status": 200,
+      "validation_status": "accepted",
+      "scores": {
+        "position": 4,
+        "reasoning": 4,
+        "evidence": 3,
+        "language": 3
+      },
+      "grade_band": "Distinction",
+      "abstained_criteria": 0,
+      "verified_quotes": 6,
+      "latency_ms": 26697.064624982886,
+      "required_criteria": 4,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 1504,
+            "output_tokens": 313,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "wall_latency_ms_all_outcomes": 26707.23687496502
+    },
+    {
+      "submission_id": "S3438894",
+      "review_id": "35474554-151c-4839-bc54-297765156c7e",
+      "http_status": 200,
+      "validation_status": "accepted",
+      "scores": {
+        "position": 2,
+        "reasoning": 3,
+        "evidence": 2
+      },
+      "grade_band": "Pass",
+      "abstained_criteria": 0,
+      "verified_quotes": 6,
+      "latency_ms": 19547.011583927087,
+      "required_criteria": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 1319,
+            "output_tokens": 234,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "wall_latency_ms_all_outcomes": 19557.480375049636
+    },
+    {
+      "submission_id": "S7516803",
+      "review_id": "878bc70f-5e6a-411d-97c7-516498846b33",
+      "http_status": 200,
+      "validation_status": "accepted",
+      "scores": {
+        "position": 4,
+        "reasoning": 3,
+        "evidence": 3,
+        "structure": 3
+      },
+      "grade_band": "Merit",
+      "abstained_criteria": 0,
+      "verified_quotes": 6,
+      "latency_ms": 33294.41624996252,
+      "required_criteria": 4,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 1426,
+            "output_tokens": 358,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "wall_latency_ms_all_outcomes": 33305.905124987476
+    },
+    {
+      "submission_id": "S2563606",
+      "review_id": "3f61ca3d-ee89-4b1e-8977-06a068c401a1",
+      "http_status": 200,
+      "validation_status": "needs_review",
+      "scores": {
+        "position": 4,
+        "reasoning": 3,
+        "structure": 3
+      },
+      "grade_band": null,
+      "abstained_criteria": 1,
+      "verified_quotes": 4,
+      "latency_ms": 25325.588000006974,
+      "required_criteria": 4,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 1300,
+            "output_tokens": 376,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "wall_latency_ms_all_outcomes": 25334.851166931912
+    },
+    {
+      "submission_id": "S4772048",
+      "review_id": "4dac8af7-8943-42b5-98d5-71ee92297e9b",
+      "http_status": 200,
+      "validation_status": "accepted",
+      "scores": {
+        "position": 4,
+        "reasoning": 4,
+        "evidence": 3,
+        "structure": 3
+      },
+      "grade_band": "Distinction",
+      "abstained_criteria": 0,
+      "verified_quotes": 6,
+      "latency_ms": 31120.775792049244,
+      "required_criteria": 4,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 1416,
+            "output_tokens": 494,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "wall_latency_ms_all_outcomes": 31136.27300004009
+    },
+    {
+      "submission_id": "S8772299",
+      "review_id": "bf90e750-d799-4cb1-bbc1-45ee64d9546a",
+      "http_status": 200,
+      "validation_status": "accepted",
+      "scores": {
+        "position": 1,
+        "reasoning": 1,
+        "evidence": 1,
+        "independent_thinking": 1,
+        "structure": 1
+      },
+      "grade_band": "Not yet",
+      "abstained_criteria": 0,
+      "verified_quotes": 10,
+      "latency_ms": 38401.67283406481,
+      "required_criteria": 5,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 1463,
+            "output_tokens": 483,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "wall_latency_ms_all_outcomes": 38412.66050003469
+    },
+    {
+      "submission_id": "S3369954",
+      "review_id": "ac5889b7-1f45-4070-a104-70745084df9e",
+      "http_status": 200,
+      "validation_status": "accepted",
+      "scores": {
+        "position": 1,
+        "reasoning": 1,
+        "evidence": 1,
+        "language": 1
+      },
+      "grade_band": "Not yet",
+      "abstained_criteria": 0,
+      "verified_quotes": 6,
+      "latency_ms": 33189.308666973375,
+      "required_criteria": 4,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 1213,
+            "output_tokens": 525,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "wall_latency_ms_all_outcomes": 33204.94966697879
+    },
+    {
+      "submission_id": "S3595801",
+      "review_id": "e1bfd712-a833-4509-8530-e5c9e49881b6",
+      "http_status": 200,
+      "validation_status": "accepted",
+      "scores": {
+        "position": 4,
+        "reasoning": 3,
+        "evidence": 3,
+        "independent_thinking": 3
+      },
+      "grade_band": "Merit",
+      "abstained_criteria": 0,
+      "verified_quotes": 7,
+      "latency_ms": 25711.451124981977,
+      "required_criteria": 4,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 1382,
+            "output_tokens": 317,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "wall_latency_ms_all_outcomes": 25727.552167023532
+    },
+    {
+      "submission_id": "S5358899",
+      "review_id": "28217e4a-7016-4232-9242-f5f9725240d2",
+      "http_status": 200,
+      "validation_status": "accepted",
+      "scores": {
+        "position": 4,
+        "reasoning": 3,
+        "evidence": 3,
+        "language": 3
+      },
+      "grade_band": "Merit",
+      "abstained_criteria": 0,
+      "verified_quotes": 7,
+      "latency_ms": 22364.984583924524,
+      "required_criteria": 4,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 1317,
+            "output_tokens": 292,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "wall_latency_ms_all_outcomes": 22376.05416693259
+    }
+  ],
+  "targets_read": false,
+  "test_data_used": false,
+  "started_at": "2026-12-05T23:22:58.105206+00:00",
+  "execution_code_sha256": {
+    "src/learnloop/providers/base.py": "e8cd2b38d17c65775134f73197284657f54788c57e44d84c749afb0f52fa64e5",
+    "src/learnloop/providers/evidence_catalog.py": "3bf52d04e2655d9744a69a1eb7344263d30de0d75df912b11dc5c25aa0632fcf",
+    "src/learnloop/providers/wire_schema.py": "bc54fe5cedb80a5a229f0feed95411036a01aa6cc459874248b0a0986d79290b",
+    "src/learnloop/providers/prompts.py": "ce47adfae99d404dcee8816be68fcd14858f1a9e58658bab374f00b435681a51",
+    "src/learnloop/providers/ollama.py": "3b5b8317a5b21a41e4a8d5a176bff646a7790822ce782d4b4833992c279db4b2",
+    "src/learnloop/providers/runner.py": "099d8b6f322be79ac18f8ad038672bb14d4e78c7c4eca86b7398a87c90981988",
+    "src/learnloop/domain/validation.py": "df172c619d203b20527abaa6fb4a1f0892d2674051116627af6400ca931e5b86"
+  },
+  "summary": {
+    "works": 12,
+    "full_grades": 11,
+    "rejected": 0,
+    "scored_criteria": 46,
+    "criterion_opportunities": 47,
+    "abstained_criteria": 1,
+    "verified_quotes": 77,
+    "raw_quote_errors": 0,
+    "generation_attempts": 12,
+    "median_latency_ms_accepted": 26204.25787498243,
+    "model_fee_usd": null
+  }
+}

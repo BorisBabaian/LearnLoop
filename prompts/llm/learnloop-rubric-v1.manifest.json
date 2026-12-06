@@ -1,0 +1,13 @@
+{
+  "prompt_version": "learnloop-rubric-v1",
+  "l1_sha256": "da4a316b0def156d951f99dff47e4198e66f3095e173f6864cfe928a5a265bb5",
+  "l2_sha256": "857d4ed5a379aabcbb6304167d8ef07a4c1914b48b2c333c1279380dc0b92053",
+  "authored_on": "2026-12-06",
+  "authorization": "User requested authoring L1/L2 from adopted project requirements",
+  "files": {
+    "L1": "prompts/llm/L1.txt",
+    "L2": "prompts/llm/L2.txt"
+  },
+  "scope": "rubric grading suggestions, teacher decision, exact essay quotations, explicit abstention; no targets/few-shot examples",
+  "quality_status": "not evaluated for grading accuracy"
+}

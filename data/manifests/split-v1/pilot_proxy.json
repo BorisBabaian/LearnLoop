@@ -1,0 +1,5 @@
+{
+  "decision": "All eligible same-course human archive records are allocated to train/dev/test; zero unused representative labelled archive records remain. Other available rows are appeal-enriched, legacy AI pilot, ungraded/invalid, other courses, or calibration without student identifiers. No independent representative pilot proxy is available from this pack.",
+  "enabled": false,
+  "unused_main_candidates": 0
+}

@@ -1,0 +1,60 @@
+{
+  "stage": "SQLite schema 6 and frontend workflow 1.2.0",
+  "date": "2026-12-06",
+  "python_tests": {
+    "command": "python -m pytest -q",
+    "passed": 255,
+    "warnings": 3
+  },
+  "frontend_tests": {
+    "command": "node --test tests/frontend_api.mjs",
+    "passed": 2
+  },
+  "migration_checks": {
+    "v5_original_records_preserved": true,
+    "private_consistent_backup": true,
+    "failed_backfill_rolls_back_ddl_rows_and_version": true,
+    "restart_idempotent": true,
+    "future_schema_rejected": true
+  },
+  "schemas": {
+    "1.0.0": "verified unchanged",
+    "1.1.0": "verified unchanged",
+    "1.2.0": "created and verified"
+  },
+  "live_http_probe": {
+    "scope": "authored synthetic HTTP workflow, not a human study or LLM quality test",
+    "test_data_used": false,
+    "archive_labels_read": false,
+    "student_delivery": false,
+    "status": "passed",
+    "draft_survived_process_restart": true,
+    "text_scores_feedback_preserved": true,
+    "stale_revision_rejected": true,
+    "unknown_id_rejected": true,
+    "duplicate_run_idempotent": true,
+    "duplicate_finalize_idempotent": true,
+    "manual_finalize_after_llm_error": true,
+    "original_run_unchanged": true,
+    "reference_locked_before_final": true,
+    "requested_mode": "llm",
+    "effective_mode": "manual",
+    "final_revision": 2,
+    "analytics_denominators_correct": true,
+    "owned_temporary_servers_stopped": true
+  },
+  "limitations": [
+    "Visual frontend pending",
+    "localhost single worker; no authentication",
+    "human feedback confirmation is attestation, not proof",
+    "review time includes pauses",
+    "label separation is procedural, not protection from local database owner"
+  ],
+  "held_out_student_test_accessed": false,
+  "real_archive_labels_imported_or_read": false,
+  "training_or_model_changes": false,
+  "commits_created": false,
+  "push_performed": false,
+  "git_head": "c1c1fc7ee72164562d455d90d151f386b802b1ef",
+  "git_branch": "codex/setup-vscode"
+}

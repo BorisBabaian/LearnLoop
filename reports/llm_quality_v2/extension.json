@@ -1,0 +1,46 @@
+{
+  "base_manifest_sha256": "61f9b550bf4f98c7d860c5fd803272e7373f8a023585faec1269655196b09c80",
+  "protocol_sha256": "4bfa190e7217a1aa510268346a49ffb5387043346686dac880867ee09c781c5e",
+  "prior_source_snapshot": "artifacts/llm_quality_v2/pre_s_sources",
+  "prior_prediction_hashes": {
+    "reports/llm_quality_v2/Q-controls.json": "6655341e5af8efbf4defc5a4af37f6fbde81b997f8a2cebd98845971eb81badb",
+    "reports/llm_quality_v2/Q-tuning.json": "ba0f3715dd96864e1156e99ba972f2e51934b143288885804ac4089393bbb1f3",
+    "reports/llm_quality_v2/R-controls.json": "0947beae44a34c217d409a01d83e74543c36e89b5124683263276d0f3ff6881a",
+    "reports/llm_quality_v2/R-tuning.json": "10318c7cb68ee6b91de67bc523282103850e1bc01e1c0a9883c8ea0ca2b8e805"
+  },
+  "config": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "timeout": 90.0,
+    "max_output_tokens": 1024,
+    "context_budget": 12288,
+    "temperature": 0.0,
+    "seed": 1729,
+    "pin_path": "artifacts/ollama/qwen2.5-7b-q4km.pin.json",
+    "l1_path": "prompts/llm/learnloop-rubric-v6/L1.txt",
+    "l2_path": "prompts/llm/learnloop-rubric-v6/L2.txt",
+    "prompt_version": "learnloop-rubric-v6",
+    "prompt_assembly": "system_instructions_v2",
+    "wire_schema_version": "source_observation_first_v4"
+  },
+  "prompt": {
+    "prompt_version": "learnloop-rubric-v6",
+    "l1_sha256": "2e4aefa30eef3eb7e0e518ef5f25e29e2f48f189e09ff3b22edd7d35c6744fda",
+    "l2_sha256": "c59be317847155b757a13a0602e34295dfe0a7124b1a264ac5db6b75dd886410",
+    "assembly_version": "system_instructions_v2"
+  },
+  "code_sha256": {
+    "src/learnloop/providers/base.py": "e8cd2b38d17c65775134f73197284657f54788c57e44d84c749afb0f52fa64e5",
+    "src/learnloop/providers/evidence_catalog.py": "3bf52d04e2655d9744a69a1eb7344263d30de0d75df912b11dc5c25aa0632fcf",
+    "src/learnloop/providers/wire_schema.py": "bc54fe5cedb80a5a229f0feed95411036a01aa6cc459874248b0a0986d79290b",
+    "src/learnloop/providers/prompts.py": "ce47adfae99d404dcee8816be68fcd14858f1a9e58658bab374f00b435681a51",
+    "src/learnloop/providers/ollama.py": "3b5b8317a5b21a41e4a8d5a176bff646a7790822ce782d4b4833992c279db4b2",
+    "src/learnloop/providers/runner.py": "099d8b6f322be79ac18f8ad038672bb14d4e78c7c4eca86b7398a87c90981988",
+    "src/learnloop/domain/validation.py": "df172c619d203b20527abaa6fb4a1f0892d2674051116627af6400ca931e5b86"
+  },
+  "legacy_G_Q_schemas_byte_order_equal_on_24_dev": true,
+  "max_conservative_input_plus_output": 10667,
+  "test_data_used": false,
+  "target_reads": false
+}

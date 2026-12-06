@@ -1,0 +1,35 @@
+{
+  "$id": "urn:learnloop:contracts:1.2.0:ReviewStart",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "idempotency_key": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "reviewer_pseudonym": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[\\w.-]+$",
+      "title": "Reviewer Pseudonym",
+      "type": "string"
+    },
+    "run_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Run Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "idempotency_key",
+    "reviewer_pseudonym",
+    "run_id"
+  ],
+  "title": "ReviewStart",
+  "type": "object"
+}

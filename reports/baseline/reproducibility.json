@@ -1,0 +1,85 @@
+{
+  "artifact_load_ms": {
+    "dummy": 6.561708054505289,
+    "selected": 17.91870902525261
+  },
+  "checks": {
+    "all_attempt_dev_metrics": true,
+    "code_sha256": true,
+    "config": true,
+    "dev_prediction_sha256": true,
+    "provenance": true,
+    "runtime_versions": true,
+    "selected": true
+  },
+  "dataset_access_denied_during_load_and_inference": true,
+  "learned_state_identical": true,
+  "learned_state_sha256": {
+    "dummy": "1bb610668bf11d4ececefe5fe220567e5a8b49ab5a2adcf23e9c3fdcccc7909d",
+    "selected": "a3722369de8d5a4df0371b943996213d07401e1f4d6cdd8cbb314c08987db31e"
+  },
+  "load_scope": "one load per kind in this verification process; imports excluded, not a cold-start distribution",
+  "new_text_inference": [
+    {
+      "prediction": {
+        "evidence": [],
+        "evidence_status": "unavailable_in_local_ml",
+        "grade_band": "Merit",
+        "manual_review_required": true,
+        "mode": "local_ml",
+        "scores": {
+          "evidence": 2,
+          "position": 4,
+          "reasoning": 3,
+          "structure": 3
+        },
+        "status": "ok",
+        "unsupported_criteria": []
+      },
+      "text_sha256": "860b3415a1f3dc89e2e4e729414610f1546cf8b18b0dd851530275916385b9ba"
+    },
+    {
+      "prediction": {
+        "evidence": [],
+        "evidence_status": "unavailable_in_local_ml",
+        "grade_band": "Merit",
+        "manual_review_required": true,
+        "mode": "local_ml",
+        "scores": {
+          "evidence": 2,
+          "position": 4,
+          "reasoning": 1,
+          "structure": 4
+        },
+        "status": "ok",
+        "unsupported_criteria": []
+      },
+      "text_sha256": "9b3dd144b7ce6069775d6a64c33881fc5759046ca7a8d793dd00b0f19d337c00"
+    },
+    {
+      "prediction": {
+        "evidence": [],
+        "evidence_status": "unavailable_in_local_ml",
+        "grade_band": "Pass",
+        "manual_review_required": true,
+        "mode": "local_ml",
+        "scores": {
+          "evidence": 1,
+          "position": 3,
+          "reasoning": 1,
+          "structure": 4
+        },
+        "status": "ok",
+        "unsupported_criteria": []
+      },
+      "text_sha256": "814119b1ea0fba70e65fe4e3c38f7a0457f3a04c43c1c6ff17ceb28a90e0920d"
+    }
+  ],
+  "runs": [
+    "local-ml-v1",
+    "local-ml-v1-repeat"
+  ],
+  "serialization_note": "Serialization bytes are not a canonical learned-state representation. Registry checks each artifact against its own hash; coefficients, vocabulary, IDF, classes, priors and predictions match exactly.",
+  "serialized_bytes_identical": false,
+  "test_scoring_performed": false
+}

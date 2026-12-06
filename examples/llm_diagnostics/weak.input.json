@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "weak",
+  "submission_id": "legacy-weak",
+  "text": "I like blue walls and sunny weather. Pizza tastes good.",
+  "text_hash": "3fbeb7a1e6636c8bad0fc1072f729c93eab3eddf6d679bce3fc5f148efb79651",
+  "assignment_id": "legacy-unversioned",
+  "prompt": "A town library tested closing later for four weeks. Extra cost was 400 pounds and there were 80 additional visits. In a survey, 60 of those 80 visitors preferred the later hours. Recommend continuing or stopping and justify the trade-off between access and cost. All facts needed for this task are provided here.",
+  "rubric_version": "legacy-unversioned",
+  "rubric_hash": "389acfaf6c775859d1a556a08160ee4a66e6350662517e11149a29d436a297f5",
+  "criteria": [
+    {
+      "criterion": "position",
+      "name": "position",
+      "descriptors": [
+        {
+          "band": 1,
+          "descriptor": "No relevant decision is expressed; the text is off-topic."
+        },
+        {
+          "band": 2,
+          "descriptor": "A relevant decision is hinted at but unclear."
+        },
+        {
+          "band": 3,
+          "descriptor": "A clear relevant decision is stated."
+        },
+        {
+          "band": 4,
+          "descriptor": "An explicit decision is consistently connected to the stated goal and trade-off."
+        }
+      ]
+    },
+    {
+      "criterion": "reasoning",
+      "name": "reasoning",
+      "descriptors": [
+        {
+          "band": 1,
+          "descriptor": "No relevant reasons support a decision."
+        },
+        {
+          "band": 2,
+          "descriptor": "One relevant reason is asserted without considering trade-offs."
+        },
+        {
+          "band": 3,
+          "descriptor": "Explains a decision with relevant reasons and acknowledges a drawback."
+        },
+        {
+          "band": 4,
+          "descriptor": "Explains the causal trade-off and responds to a plausible objection with a reasoned limitation."
+        }
+      ]
+    },
+    {
+      "criterion": "evidence",
+      "name": "evidence",
+      "descriptors": [
+        {
+          "band": 1,
+          "descriptor": "No relevant supplied fact or figure is used."
+        },
+        {
+          "band": 2,
+          "descriptor": "Uses only generic examples or unsupported numerical claims."
+        },
+        {
+          "band": 3,
+          "descriptor": "Uses at least one correct supplied fact or figure to support a reason."
+        },
+        {
+          "band": 4,
+          "descriptor": "Uses several correct supplied figures and derived calculations to explain the trade-off."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Assess the whole data.text against data.assignment.prompt and the supplied data.rubric. Return {"criteria": [...]} with exactly one item for each supplied criterion, in the same order. Use only these six fields for every item:
+- criterion: copy the supplied criterion identifier.
+- score: integer 1, 2, 3 or 4 matching the best-supported descriptor; null only for abstain. Assess criteria independently; never use zero for a missing criterion.
+- short_rationale: one brief Russian sentence explaining an observed feature and its relation to the descriptor. This is for the teacher, not a student feedback message.
+- evidence: exactly one short original quotation for a scored item; copy it from data.text only, preserving spelling, case, punctuation, spaces and newlines. JSON escaping is permitted. Do not append your explanation as a second quote. No invented ellipses.
+- status: "scored" with integer score, or "abstain" with score=null and evidence=[].
+- warnings: [] or short limitation codes such as "insufficient_evidence" or "missing_case_material".
+Use low scores when observed work supports the low-band descriptor. Abstain when a justified score is not possible; never invent evidence to avoid abstention. Do not assume case figures are correct or false when the source case is unavailable. Before answering, check that every evidence string occurs exactly inside data.text, not merely in another field. The server computes overall grade and quote positions. If previous_validation_issue_codes is present, repair those problems using the same data, without guessing an expected grade. Return JSON only.

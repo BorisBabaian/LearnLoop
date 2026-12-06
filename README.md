@@ -1,17 +1,368 @@
-# LearnLoop
+# LearnLoop — Case 13, Team 10
 
-LearnLoop is an offline proof of concept for rubric-based grading assistance in cohort-based professional courses. The team pitch proposes testing one course from the synthetic Case 13 archive. The assistant will suggest a score for each rubric criterion and show supporting excerpts from the submission. Instructors retain authority over every grade and write all student-facing feedback.
+**Team handoff (6 December 2026):** current code is published to `main`. Start with
+[the teammate checklist and DOCX reports](docs/handoff/START_HERE.md). The tiny trusted
+ML runtime pack is transferred separately; a bare clone opens manual review but
+cannot produce ML scores without that pack. The full standalone HW6 release and
+frozen-test evaluation remain pending.
 
-## Why this project exists
+An instructor-controlled grading assistant for written assignments. The planned
+product suggests rubric scores; teachers decide final grades and write feedback.
+The teacher cabinet, persistent reviews and director analytics API are implemented.
 
-In Case 13, LearnLoop receives about 25,000 written submissions a month. Feedback takes a median of eight days in a seven-day module, grading takes about 19 minutes per submission, and instructors disagreed by at least one overall grade band in roughly 34% of historical calibration pairs.
+**Current status: local grading API plus installed Ollama; LLM grades require teacher review.** Working: package/doctor,
+shared data and grade functions, frozen splits, trained baseline, trusted loading,
+grading API and SQLite review history with teacher-authored decisions.
+Selected ML matches 61/114 dev bands (53.51%); Dummy 36/114 (31.58%). Dev was used for
+selection; test quality is still unknown. The teacher cabinet is available at the local API root. No completed HW5 architecture was supplied with the attachments.
+No pilot, cost saving or user benefit has been measured here.
 
-## First milestone
+Unified `GradingService` now supports **local_ml / llm / hybrid** through `POST /v1/runs`.
+It persists immutable run snapshots, human drafts, component results and lifecycle
+events; repeated request IDs are idempotent. Hybrid explicitly identifies local ML
+fallback and model disagreement. Local mode needs no Ollama configuration/server.
+See [service API, modes and recovery](docs/grading_service.md); contracts 1.0.0 remain
+unchanged and the run envelope is published as 1.1.0. No automatic student delivery.
 
-Build a reproducible offline evaluation that another team can run on a frozen set of submissions. The evaluation will check whether excerpts appear in the source, whether they support the relevant criteria, how often suggested grades match archived grades, and what model calls cost. See the [evaluation plan](docs/evaluation.md) and [data setup](data/README.md).
+SQLite **schema 6** now adds the submission catalog, immutable rubric/evidence
+snapshots, reviewer sessions, draft/final revision history and director summary API.
+Migrations back up existing databases and roll back on failure. Frontend contract
+**1.2.0** and a tested JS client connect the teacher cabinet to the backend. See
+[storage, exact API routes and frontend workflow](docs/storage_api.md). Archive
+references live separately and are unavailable until the human session is finalized.
 
-The team pitch defines the scope of this milestone. The individual research report describes a possible later live pilot with feedback drafts. Live testing requires separate approval and is where instructor time, turnaround, human grading consistency, and student complaints can be measured. Decisions about student AI use and disclosure belong to the executive team.
+Optional LLM setup, version pinning, two-attempt retry budget and manual recovery:
+[docs/providers.md](docs/providers.md). `POST /v1/grade/llm` uses the common validator;
+Ollama 0.40.21 and pinned Qwen2.5-7B Q4_K_M are installed locally. Active L1/L2:
+**v6**, system assembly, **source_observation_first_v4** native schema. The model
+selects verbatim source fragments and produces a brief observation before its score.
+Public contracts and exact-quote validation remain unchanged; teacher review is required.
 
-## Repository status
+On the original 12 development works, agreement improved **2/12 → 8/12 (66.7%)**.
+On 12 additional dev works from disjoint groups, selected before generation and
+compared after configuration freeze, agreement improved **3/12 → 7/12 (58.3%)**;
+complete grades **7/12 → 11/12**. One criterion abstained, so one work has no overall
+band and remains in the denominator. Raw quote errors fell **27 → 0** on this second
+sample. This does not establish semantic correctness or the 66% target on unseen test.
+Remaining rationale/scoring errors and one suspected reference-label inconsistency
+are documented. No reference labels were changed, no weights retrained, no test read.
+All unsuccessful variants and old model/prompt versions remain available.
+See [diagnosis and measured comparison](reports/llm_quality_v2/final_report.md).
+Fixture tests are not live quality measurements.
 
-This is the project scaffold. The implementation and runnable evaluation command are pending. The source materials are the Case 13 brief, the team pitch script and Q&A, and the individual brief, research report, and calibration analysis.
+Latest bounded dev experiment retained S: on the same 24 previously inspected works,
+S matches **15/24 (62.5%)**, while explicit paragraph layout/reordered criteria (T)
+regressed to **8/24 (33.3%)**. A longer v7 prompt (U) failed two controls and was rejected.
+Neither candidate was promoted; 24 newly reserved dev groups were not scored.
+No 66% claim. See [round 3 results and remaining errors](reports/llm_quality_v3/final_report.md).
+
+```sh
+python -m learnloop provider-doctor
+python -m pytest tests/test_providers.py -q
+```
+
+After restarting the Mac, start the project-local server in its own terminal:
+`python scripts/ollama_local.py serve`. No global PATH/login startup was changed.
+The provider TOML is enabled, while `/v1/grade` continues to use local_ml.
+
+## Open the teacher cabinet
+
+Start/restart the API with the command below and open **http://127.0.0.1:8000/**.
+The cabinet supports work selection, local_ml/llm/hybrid analysis, exact-quote
+highlighting, editable scores, own feedback, persistent drafts and final decisions
+with history. An explicitly synthetic example is available for an empty catalog.
+No separate frontend server/build is needed. See [cabinet guide and checks](docs/teacher_cabinet.md).
+The visual Director dashboard remains a later stage.
+
+## Install in the project environment
+
+Use CPython **3.12**. From this repository folder on macOS/Linux:
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m pip install --no-build-isolation --no-deps -e .
+python -m learnloop doctor
+```
+
+If `.venv` already exists, activate it rather than recreating it. Windows activation
+uses `.venv\Scripts\Activate.ps1`. Verified platform: macOS arm64 / Python 3.12.0;
+Windows and Linux have not been tested. Downloads need network access; doctor and
+the health check need no keys, model server or student data.
+
+`pyproject.toml` pins installed direct dependencies. `requirements.txt` pins the
+runtime dependency closure; `requirements-build.txt` pins build tooling;
+`requirements-dev.txt` includes both and test dependencies. Versions come from the
+installed and checked environment. These are version pins, not artifact hashes or
+a cross-platform lock. Do not regenerate from an unrelated global environment.
+
+For runtime-only setup, install `requirements.txt` and `requirements-build.txt`
+before the same editable-install command. pytest/httpx are development dependencies.
+
+## Commands that work now
+
+```sh
+python -m learnloop doctor
+python -m learnloop doctor --json
+python -m pytest -q
+```
+
+Start the local API (Ctrl+C stops it; restart an older server to load changes):
+
+```sh
+python -m uvicorn learnloop.api:create_app --factory --host 127.0.0.1 --port 8000 --workers 1
+```
+
+In a second terminal:
+
+```sh
+curl --fail http://127.0.0.1:8000/health
+```
+
+Expected body:
+
+```json
+{"status":"ok","version":"0.1.0","stage":"grading_api","application_ready":false,"model_ready":true,"manual_review_ready":true}
+```
+
+HTTP 200 is liveness. The two readiness flags reflect the local model/database;
+application_ready stays false until the full product is ready. There is no homepage
+yet. Open `http://127.0.0.1:8000/docs` to try the API. This is a Python/FastAPI project;
+Live Server is not used. See [VS Code setup](docs/vscode_setup.md).
+
+Send the newly authored example (no test data):
+
+```sh
+curl --fail-with-body http://127.0.0.1:8000/grade \
+  -H 'Content-Type: application/json' --data-binary @examples/grade_request.json
+```
+
+The saved review contains `review_id` and `prediction.scores` / `prediction.grade_band`.
+Use `POST /reviews/{review_id}/decision` for teacher scores/feedback, or
+`POST /reviews/manual` to begin without a model. `GET /reviews/{review_id}` preserves
+the original suggestion and decision history across restarts. On a model error the
+work is saved and the response gives a manual-review URL. See [API guide](docs/api.md)
+for request formats, revision conflicts and failure recovery. The shared domain grade
+function computes model and manual bands; no automatic student delivery occurs.
+
+Reserved CLI commands `evaluate`, `demo` currently print
+`NOT IMPLEMENTED` to stderr and exit **2**. They never return fake predictions or
+success. Future `python -m learnloop demo` will run local_ml without keys, using an
+existing artifact and development examples, never training on test.
+
+## Shared contracts before UI integration
+
+Use public `domain.contracts.GradingInput` and `POST /v1/grade` for new clients.
+It binds request/submission IDs, immutable text/hash, assignment/prompt and versioned
+rubric/hash. The model still receives only the allowlisted text/prompt/rubric payload.
+The old `/grade` route is a deprecated compatibility adapter and now calls the same
+validator. Frozen datasets and the trained model remain unchanged.
+
+[Contract rules](docs/contracts.md) · [Combined JSON Schema](schemas/1.0.0/contracts.schema.json)
+· [Human semantic audit form](docs/semantic_audit.md)
+
+```sh
+python -m learnloop export-schemas
+python -m learnloop validate-response --input examples/contracts-v1/grading_input.json --response examples/contracts-v1/model_response.json
+```
+
+The second command validates an authored example, saves a local audit and prints the
+accepted outcome; it does not call an LLM. `/v1/validate` uses this same service.
+`examples/contracts-v1/validation_request.json` is the matching HTTP request.
+Unexpected criteria/scores and fabricated quotes reject the entire response; raw,
+issues and accepted results are separate SQLite fields. `abstain` with null score
+is valid and leaves the aggregate band null. Exact quotes have all matching ranges
+in Python code points and server-escaped segments for JS rendering. Provenance is
+not semantic sufficiency: human audit remains separate. Current suite: **145 tests**.
+
+## Prepare the source data
+
+From the repository folder with `.venv` active, point to your own local ZIP:
+
+```sh
+python -m learnloop prepare --data-archive "/path/to/case-13-learnloop-data.zip"
+```
+
+Alternatively export `LEARNLOOP_DATA_ARCHIVE` in your shell and run
+`python -m learnloop prepare`. The command-line path takes precedence. `.env` is not
+automatically loaded. Optional `--output-dir` and `--report-dir` are relative to the
+current directory; defaults are `data/local/prepared` and `reports`.
+
+The ZIP is never extracted or modified. Preparation reads all eight tables, logs
+every source record, checks schema/keys/joins/rubrics/labels and records the actual
+SHA-256. A changed archive hash/count is reported, not forced to match v1. Unsafe
+ZIPs, missing required columns and unreadable tables fail explicitly before writing
+new success reports; previous reports still identify their original archive hash.
+
+Results: [quality summary](reports/data_quality.md), [quality JSON](reports/data_quality.json)
+and [verification](reports/data_verification.json). The supplied archive has 3003
+submissions after 8 exact duplicates; 2366 main candidates, including 539 AN records.
+There are 13 invalid JSON labels and 2 empty texts in quarantine. These are source
+audit counts, not model results. Preparation itself does not select a course.
+
+Lossless local records and subset references are in
+`data/local/prepared/<archive-sha256>/data-audit-1/` (ignored by Git). Each source
+record has raw and normalized values, errors, disposition and a stable row reference.
+See [data policy](docs/data_policy.md) before consuming the subset views.
+
+## Freeze or verify the split
+
+After preparation, with `.venv` active:
+
+```sh
+python -m learnloop split
+```
+
+This uses [configs/split.toml](configs/split.toml): course AN, seed 1729, version
+`split-v1`. AN was selected for its 539 valid human archive examples before any
+model was trained. The command discovers a single prepared pack; if several exist,
+pass `--prepared-dir data/local/prepared/<archive-sha256>/data-audit-1` explicitly.
+Use `--help` for the configurable course and version options.
+
+| Part | Works | Connected groups |
+|---|---:|---:|
+| train | 318 | 172 |
+| dev | 114 | 58 |
+| test | 107 | 58 |
+
+Student IDs and complete texts (including whitespace-normalized duplicates) define
+288 connected groups; the largest has 6 selected works. All six criteria and all
+four score classes have training support above the predefined minimums. Three dev
+examples are reserved for demos. The 98 eligible AN appeal examples are disjoint
+from the entire main selection and remain a separate biased challenge set.
+No representative independent pilot proxy is available; an interface try-out is
+a UX check, not an independent quality measurement.
+
+[Frozen summary](data/manifests/split-v1/summary.md) and
+[freeze record](data/manifests/split-v1/freeze.json) contain the exact counts,
+support and checksums. Repeating `split` verifies existing files without rewriting
+them. Changed data, seed, course or protocol for the same version fail explicitly.
+A subsequent version requires a new version name, `--new-version` and
+`--protocol-note`; do not search seeds or regenerate after looking at test results.
+
+Input and target files live separately in ignored `data/local/evaluation/split-v1/`:
+`train.inputs.jsonl` / `train.targets.jsonl`, similarly for dev, test and challenge.
+Models receive only the validated `input` field (text, assignment, rubric); the
+outer submission ID routes results. Evaluators read targets separately. This is a
+procedural boundary, not cryptographic secrecy. Follow the frozen
+[evaluation protocol](docs/evaluation_protocol.md) before modeling.
+No training or test predictions were run at this stage.
+
+## Train and use the local baseline
+
+The fixed [training protocol](docs/training_protocol.md) and
+[configuration](configs/baseline.toml) allow three ML candidates, plus Dummy.
+Features are submission text only; each criterion has its own TF-IDF fitted only
+on applicable train examples. Dev chooses one global configuration; no train+dev
+refit. No network, key, pretrained download or large neural network is involved.
+
+On a fresh prepared checkout, run:
+
+```sh
+python -m learnloop train
+```
+
+This produces `artifacts/local_ml/local-ml-v1/` and the
+[development report](reports/baseline/local-ml-v1.md). The command refuses to overwrite
+an existing run. On this workspace it has **already run**, including a second run:
+
+```sh
+python -m learnloop train --run-id local-ml-v1-repeat
+python scripts/verify_baseline.py
+```
+
+The repeat command is a fresh-process reproduction, not extra tuning. Both run IDs
+already exist locally, so now use the verification command without retraining. A new
+reproduction requires an unused run ID with the same fixed policy; changed search
+settings require a documented new development policy, not an ad-hoc override.
+
+| Model | Dev band matches | Agreement |
+|---|---:|---:|
+| Dummy most_frequent | 36 / 114 | 31.58% |
+| Word (1,2), C=1 | 49 / 114 | 42.98% |
+| **Word (1,2), C=4 — selected** | **61 / 114** | **53.51%** |
+| Character (3,5), C=1 | 55 / 114 | 48.25% |
+
+All dev works received complete predictions. Selected artifact: 2,622,695 bytes;
+warm median 2.041 ms / p95 2.568 ms across 114 dev works on this Mac, excluding HTTP
+and model load. These development results fall below the 66% pitch target; they are
+retained honestly and are not an estimate from the unopened test.
+
+Python integration: `load_trusted("local-ml-v1")` from `learnloop.models.artifacts`,
+then `model.predict(validated_grading_input)`. It accepts a `GradingInput`, not an ID.
+Only applicable criterion scores are returned. The shared arithmetic-mean function
+computes the band. An untrained criterion returns `unsupported_criterion` with no
+aggregate band; the teacher must review it. Single-class train criteria use a logged
+Dummy fallback (none needed in this actual run). All results require teacher review.
+Evidence is always empty with `evidence_status="unavailable_in_local_ml"`; there are
+no generated explanations, heuristic quotes or claimed calibrated probabilities.
+
+Only registered local artifacts may be deserialized, after metadata/model hashes
+and runtime versions pass. Pickle is executable: never add web uploads or arbitrary
+artifact paths. A registry supplied by an unknown user is not a trusted registry.
+The current registry and models are ignored local files; a future deliverable must
+package reviewed artifacts explicitly. Nothing was published or committed.
+
+[Reproducibility report](reports/baseline/reproducibility.json): exact vocabulary,
+IDF, coefficients/classes/priors and dev/new-text predictions match between fresh
+processes. Serialized bytes differ, so each file keeps its own integrity hash.
+Three new texts were graded with all dataset file access denied. The second full
+training [file-access audit](reports/baseline/training_file_access.json) opened only
+train/dev exports/manifests and freeze metadata, never test/challenge data.
+
+## Sources and reproducibility
+
+Read the [requirements matrix](docs/requirements.md), [architecture](docs/architecture.md),
+[source inventory](docs/sources.md), [evaluation plan](docs/evaluation.md),
+[data setup](data/README.md) and [current state](docs/project_state.md).
+
+All source data are synthetic Case 13 material. Use your own local source-pack path
+for preparation; never hardcode a teammate's path. `.env.example` documents the active
+archive variable and future settings; this stage does not load it automatically. Do not upload
+source documents, student texts or credentials. `data/raw/`, `data/local/`, local
+artifacts and `.env` are ignored. No source archive is bundled.
+
+`data/manifests/split-v1/` contains the frozen ID/hash manifests and protocol snapshot;
+full inputs and labels stay local. `data/evaluation/` is reserved for later evaluation
+deliverables. There is no grading results table. Preparation isolates `appeal_extra`
+/ `PILOT`; splitting checks direct and transitive overlap before model/prompt tuning.
+All commands/web must use one loader and one grade-band function.
+
+## Targets and stand-ins
+
+Pitch targets: ≥66% AI/archive same-band agreement, zero fabricated excerpts in
+audit, ≤$0.05 model fee per essay. These are **targets, not results**. Model fees are
+distinct from full operating costs. Teacher correction frequency is not independent
+inter-instructor disagreement. Live impact requires a separate study.
+
+Local trained ML/Dummy artifacts are under ignored `artifacts/local_ml/`. The optional
+Ollama runtime and one model are installed under ignored `artifacts/ollama/` on this
+computer; they are not included in the repository. No replay, fake pilot or fabricated
+business result is included.
+Unit tests use synthetic fixtures for runtime, data and leakage checks. Empty folders
+and failing CLI placeholders are unfinished components, not stand-in model results.
+The health endpoint identifies the grading_api stage and false full-product readiness.
+
+Implemented local_ml supplies no quotations (`evidence=[]`). LLM/hybrid quotations must be validated and
+audited including raw responses; metrics stay mode-specific. Replay/simulations,
+if added, will be explicitly labelled.
+
+Observed scaffold checks and dependency warnings are recorded in
+[reports/scaffold_check.json](reports/scaffold_check.json). The earlier
+[split verification](reports/split_verification.json) records split byte/mtime
+stability and real input/target contracts. Current provider-stage checks are recorded in
+[reports/provider_check.json](reports/provider_check.json), including criterion membership, train-only IDF,
+trusted loading, grading errors, manual decisions and persistent review history.
+The real HTTP check is recorded in [reports/api_check.json](reports/api_check.json). Three warnings
+remain: OpenTelemetry and TestClient dependency deprecations, plus the deliberately
+duplicated ZIP-entry fixture. They are not model failures.
+
+## Development boundary
+
+This localhost-only MVP is not a multi-user production service. No authentication,
+student delivery, corporate LLM, autonomous agent or public hosting is configured.
+**No commits or push for any implementation prompt until explicitly authorized.**
+Changes remain local and uncommitted.
+
+Next: build the teacher cabinet against the fixed v1 contracts and shared validator. Test scoring still waits for the final registered campaign. HW6 final packaging and one-command product demo remain future gates.

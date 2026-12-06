@@ -1,0 +1,214 @@
+{
+  "scope": "one real hybrid integration on a previously reserved dev demo; NOT a quality evaluation",
+  "targets_read": false,
+  "test_data_used": false,
+  "submission_id": "S4896247",
+  "input_hashes": {
+    "dev.json": "0bf4830e5f5d4025166ceca6499357f2c74614e926e48d06daae6be982205a08",
+    "demo.json": "c46ff81ffeae4d10a1e4b733e7cdca4aeabfda7751cb69af7532b42f20339ff1",
+    "dev.inputs.jsonl": "af2f90a0c876643d0a1104a4aad96fcff9d0a6050b580cc4f0d60613f1fd48a4"
+  },
+  "status": "passed",
+  "student_delivery": false,
+  "duplicate_click_same_run": true,
+  "run": {
+    "schema_version": "1.1.0",
+    "run_id": "5f791ae0-6b9a-4e2a-8d5a-cac349252f31",
+    "review_id": "ba40608c-4b85-4538-82da-dba293ec45ee",
+    "request_id": "d34d8ef3-1794-4189-a2ab-0ca394481e9e",
+    "requested_mode": "hybrid",
+    "effective_mode": "hybrid",
+    "state": "needs_manual_review",
+    "primary": {
+      "schema_version": "1.0.0",
+      "run_id": "a8a48f8b-fec8-417d-9f2a-dff25e7daecf",
+      "request_id": "d34d8ef3-1794-4189-a2ab-0ca394481e9e",
+      "submission_id": "S4896247",
+      "requested_mode": "llm",
+      "effective_mode": "llm",
+      "execution": "inference",
+      "source_versions": {
+        "contract": "1.0.0",
+        "model": "ollama:qwen2.5:7b-instruct-q4_K_M@845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "prompt": "learnloop-rubric-v6:72df323b6b5c1f8de754c6045fd0c9fce0d862a4af91d973e28e86d4f9b8a322",
+        "assignment_id": "dev-prompt-sha256:65cf2ce378ec63b915bc579b2277b1ee887e0f3969d6b082db6754d4b5059f47",
+        "prompt_hash": "65cf2ce378ec63b915bc579b2277b1ee887e0f3969d6b082db6754d4b5059f47",
+        "rubric_version": "split-v1-export",
+        "rubric_hash": "9cc38850a8ab49565539289cc254606d073b3b7c808c801022a83eb5537c2214",
+        "text_hash": "18d4e027453497a2631f638a818c2c9b1387b0dd7d3ba54d57995ca9253182c5"
+      },
+      "grade_band": "Not yet",
+      "validation_status": "accepted",
+      "issues": [],
+      "usage": {
+        "input_tokens": 1334,
+        "output_tokens": 354,
+        "model_fee_usd": null
+      },
+      "latency": {
+        "total_ms": 30566.299916943535
+      },
+      "timestamps": {
+        "started_at": "2026-12-06T00:22:28.500488Z",
+        "completed_at": "2026-12-06T00:22:59.066966Z"
+      },
+      "manual_review_required": true
+    },
+    "components": {
+      "llm": {
+        "outcome": {
+          "run_id": "a8a48f8b-fec8-417d-9f2a-dff25e7daecf",
+          "validation_status": "accepted",
+          "issues": [],
+          "accepted_result": {
+            "schema_version": "1.0.0",
+            "run_id": "a8a48f8b-fec8-417d-9f2a-dff25e7daecf",
+            "request_id": "d34d8ef3-1794-4189-a2ab-0ca394481e9e",
+            "submission_id": "S4896247",
+            "requested_mode": "llm",
+            "effective_mode": "llm",
+            "execution": "inference",
+            "source_versions": {
+              "contract": "1.0.0",
+              "model": "ollama:qwen2.5:7b-instruct-q4_K_M@845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+              "prompt": "learnloop-rubric-v6:72df323b6b5c1f8de754c6045fd0c9fce0d862a4af91d973e28e86d4f9b8a322",
+              "assignment_id": "dev-prompt-sha256:65cf2ce378ec63b915bc579b2277b1ee887e0f3969d6b082db6754d4b5059f47",
+              "prompt_hash": "65cf2ce378ec63b915bc579b2277b1ee887e0f3969d6b082db6754d4b5059f47",
+              "rubric_version": "split-v1-export",
+              "rubric_hash": "9cc38850a8ab49565539289cc254606d073b3b7c808c801022a83eb5537c2214",
+              "text_hash": "18d4e027453497a2631f638a818c2c9b1387b0dd7d3ba54d57995ca9253182c5"
+            },
+            "grade_band": "Not yet",
+            "validation_status": "accepted",
+            "issues": [],
+            "usage": {
+              "input_tokens": 1334,
+              "output_tokens": 354,
+              "model_fee_usd": null
+            },
+            "latency": {
+              "total_ms": 30566.299916943535
+            },
+            "timestamps": {
+              "started_at": "2026-12-06T00:22:28.500488Z",
+              "completed_at": "2026-12-06T00:22:59.066966Z"
+            },
+            "manual_review_required": true
+          }
+        },
+        "valid_parts": [],
+        "scores": {
+          "position": 1,
+          "reasoning": 1,
+          "evidence": 1,
+          "independent_thinking": 1,
+          "structure": 1
+        }
+      },
+      "local_ml": {
+        "outcome": {
+          "run_id": "485b133c-3432-4683-af1d-f3a5bfbe49e5",
+          "validation_status": "accepted",
+          "issues": [],
+          "accepted_result": {
+            "schema_version": "1.0.0",
+            "run_id": "485b133c-3432-4683-af1d-f3a5bfbe49e5",
+            "request_id": "d34d8ef3-1794-4189-a2ab-0ca394481e9e",
+            "submission_id": "S4896247",
+            "requested_mode": "local_ml",
+            "effective_mode": "local_ml",
+            "execution": "inference",
+            "source_versions": {
+              "contract": "1.0.0",
+              "model": "local-ml-v1",
+              "prompt": "not_used",
+              "assignment_id": "dev-prompt-sha256:65cf2ce378ec63b915bc579b2277b1ee887e0f3969d6b082db6754d4b5059f47",
+              "prompt_hash": "65cf2ce378ec63b915bc579b2277b1ee887e0f3969d6b082db6754d4b5059f47",
+              "rubric_version": "split-v1-export",
+              "rubric_hash": "9cc38850a8ab49565539289cc254606d073b3b7c808c801022a83eb5537c2214",
+              "text_hash": "18d4e027453497a2631f638a818c2c9b1387b0dd7d3ba54d57995ca9253182c5"
+            },
+            "grade_band": "Not yet",
+            "validation_status": "accepted",
+            "issues": [],
+            "usage": {
+              "input_tokens": null,
+              "output_tokens": null,
+              "model_fee_usd": 0.0
+            },
+            "latency": {
+              "total_ms": 21.47174987476319
+            },
+            "timestamps": {
+              "started_at": "2026-12-06T00:22:28.453267Z",
+              "completed_at": "2026-12-06T00:22:28.474758Z"
+            },
+            "manual_review_required": true
+          }
+        },
+        "valid_parts": [],
+        "scores": {
+          "position": 2,
+          "reasoning": 1,
+          "evidence": 1,
+          "independent_thinking": 1,
+          "structure": 3
+        }
+      }
+    },
+    "warnings": [
+      "model_disagreement_not_proven_error"
+    ],
+    "disagreement": true,
+    "disagreement_criteria": [
+      "structure"
+    ],
+    "disagreement_policy": "criterion_delta_gte_2_or_different_band_v1",
+    "manual_review_required": true,
+    "created_at": "2026-12-06T00:22:28.448967+00:00",
+    "started_at": "2026-12-06T00:22:28.449768+00:00",
+    "completed_at": "2026-12-06T00:22:59.073188+00:00"
+  },
+  "original_snapshot_preserved": true,
+  "initial_draft_saved": true,
+  "decisions_remain_empty": true,
+  "modes_persisted_and_exported": true,
+  "events": [
+    {
+      "event_id": 1,
+      "run_id": "5f791ae0-6b9a-4e2a-8d5a-cac349252f31",
+      "state": "queued",
+      "occurred_at": "2026-12-06T00:22:28.449072+00:00",
+      "requested_mode": "hybrid",
+      "effective_mode": null
+    },
+    {
+      "event_id": 2,
+      "run_id": "5f791ae0-6b9a-4e2a-8d5a-cac349252f31",
+      "state": "running",
+      "occurred_at": "2026-12-06T00:22:28.450315+00:00",
+      "requested_mode": "hybrid",
+      "effective_mode": null
+    },
+    {
+      "event_id": 3,
+      "run_id": "5f791ae0-6b9a-4e2a-8d5a-cac349252f31",
+      "state": "needs_manual_review",
+      "occurred_at": "2026-12-06T00:22:59.074679+00:00",
+      "requested_mode": "hybrid",
+      "effective_mode": "hybrid",
+      "warnings": [
+        "model_disagreement_not_proven_error"
+      ],
+      "disagreement": true
+    }
+  ],
+  "owned_temporary_backend_stopped": true,
+  "primary_scores": {
+    "position": 1,
+    "reasoning": 1,
+    "evidence": 1,
+    "independent_thinking": 1,
+    "structure": 1
+  }
+}

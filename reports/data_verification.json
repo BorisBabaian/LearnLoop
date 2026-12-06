@@ -1,0 +1,24 @@
+{
+  "all_input_rows_in_ledger": 4876,
+  "all_tables_reconcile": true,
+  "archive_sha256": "0b08f019e3c3a24efafd788e363a4dd86eac0f6bdfecdac7cf481378eebb4129",
+  "archive_unchanged": true,
+  "main_included_plus_excluded_reconcile": true,
+  "output_sha256": {
+    "data/local/prepared/0b08f019e3c3a24efafd788e363a4dd86eac0f6bdfecdac7cf481378eebb4129/data-audit-1/checksums.json": "8eb2c483f29df1556050fc1a353ca8f61c90b421f6f0ab1333afd401b94e180b",
+    "data/local/prepared/0b08f019e3c3a24efafd788e363a4dd86eac0f6bdfecdac7cf481378eebb4129/data-audit-1/metadata.json": "f9129474f29a6a7bfc4218edd31e01096fae20cb7ad657d8782e2a398befdf27",
+    "data/local/prepared/0b08f019e3c3a24efafd788e363a4dd86eac0f6bdfecdac7cf481378eebb4129/data-audit-1/quarantine.json": "20fa69a7730667fe61a20c4e9e35ce1f623289d272d1846bd76d8c5dcea75187",
+    "data/local/prepared/0b08f019e3c3a24efafd788e363a4dd86eac0f6bdfecdac7cf481378eebb4129/data-audit-1/records.jsonl": "c0ac621e63c286a4db19a7a155cb31c2e0d7b578374d6d8c113b90d80fd59581",
+    "data/local/prepared/0b08f019e3c3a24efafd788e363a4dd86eac0f6bdfecdac7cf481378eebb4129/data-audit-1/source_README.md": "33e3a2e9f4efa8be1181d34b2b27d16fee64ce8c3af32cdc4659cacf010d9bb9",
+    "data/local/prepared/0b08f019e3c3a24efafd788e363a4dd86eac0f6bdfecdac7cf481378eebb4129/data-audit-1/subsets.json": "8fd83510284611687ab8dc18e356cc9cf4d24e80ff4e20e1152db1458a40c46a",
+    "reports/data_quality.json": "c89e4f48241a5ce8294fbd64f1ab945d12f14b9b5bb6f9a5692d5993a4c3a243",
+    "reports/data_quality.md": "5dd143133330f07a771dcb37014c1a6342d46a217bf42ece31aea943fbeaf4fa"
+  },
+  "pytest": {
+    "command": "python -m pytest -q",
+    "exit_code": 0,
+    "output": "............................................................             [100%]\n=============================== warnings summary ===============================\n.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10\n  <workspace>/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.\n    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber\n\n.venv/lib/python3.12/site-packages/fastapi/testclient.py:1\n  <workspace>/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\ntests/test_data.py::test_unsafe_or_duplicate_zip_paths_rejected[pack/README.md]\n  <python3.12>/lib/python3.12/zipfile/__init__.py:1589: UserWarning: Duplicate name: 'pack/README.md'\n    return self._open_to_write(zinfo, force_zip64=force_zip64)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n60 passed, 3 warnings in 2.44s\n"
+  },
+  "scope": "Prompt 02 verification; no training or split",
+  "two_prepare_runs_identical": true
+}

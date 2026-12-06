@@ -1,0 +1,13 @@
+{
+  "prompt_version": "learnloop-rubric-v3",
+  "l1_sha256": "d4ecb4d8eda36bfa6914adc7de83e752c1209de67a508e11beb48ab3b63433c3",
+  "l2_sha256": "28143a0ce53ba426b73800261441bccd2116ff06e9ce26e8566c8558f5631be8",
+  "assembly_version": "json_instructions_v1",
+  "authored_on": "2026-12-06",
+  "files": {
+    "L1": "prompts/llm/learnloop-rubric-v3/L1.txt",
+    "L2": "prompts/llm/learnloop-rubric-v3/L2.txt"
+  },
+  "revision_reason": "Distinguish low rubric achievement from genuine inability to assess; no changes to score/evidence validation",
+  "previous_version": "learnloop-rubric-v2"
+}

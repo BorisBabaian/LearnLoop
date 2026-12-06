@@ -1,0 +1,110 @@
+{
+  "test_data_used": false,
+  "target_reads": false,
+  "human_semantic_audit": false,
+  "note": "Counts raw attempts and exact source membership; constrained choices do not establish relevance or truthful rationale.",
+  "runs": {
+    "G-confirmation": {
+      "attempts": 18,
+      "unparseable_or_invalid_schema_attempts": 0,
+      "evidence_producing_attempts": 18,
+      "quote_strings": 87,
+      "nonverbatim_quotes": 27,
+      "attempts_with_nonverbatim_quotes": 11,
+      "quotes_outside_catalog": 0,
+      "catalog_applied": false,
+      "works_with_nonverbatim_quotes": 6,
+      "example_bad_ids": [
+        "S3369954",
+        "S3438894",
+        "S3595801",
+        "S4772048",
+        "S7516803"
+      ]
+    },
+    "S-confirmation": {
+      "attempts": 12,
+      "unparseable_or_invalid_schema_attempts": 0,
+      "evidence_producing_attempts": 12,
+      "quote_strings": 77,
+      "nonverbatim_quotes": 0,
+      "attempts_with_nonverbatim_quotes": 0,
+      "quotes_outside_catalog": 0,
+      "catalog_applied": true,
+      "works_with_nonverbatim_quotes": 0,
+      "example_bad_ids": []
+    },
+    "Q-tuning": {
+      "attempts": 12,
+      "unparseable_or_invalid_schema_attempts": 0,
+      "evidence_producing_attempts": 12,
+      "quote_strings": 58,
+      "nonverbatim_quotes": 0,
+      "attempts_with_nonverbatim_quotes": 0,
+      "quotes_outside_catalog": 0,
+      "catalog_applied": true,
+      "works_with_nonverbatim_quotes": 0,
+      "example_bad_ids": []
+    },
+    "Q-controls": {
+      "attempts": 3,
+      "unparseable_or_invalid_schema_attempts": 0,
+      "evidence_producing_attempts": 2,
+      "quote_strings": 6,
+      "nonverbatim_quotes": 0,
+      "attempts_with_nonverbatim_quotes": 0,
+      "quotes_outside_catalog": 0,
+      "catalog_applied": true,
+      "works_with_nonverbatim_quotes": 0,
+      "example_bad_ids": []
+    },
+    "R-tuning": {
+      "attempts": 12,
+      "unparseable_or_invalid_schema_attempts": 0,
+      "evidence_producing_attempts": 12,
+      "quote_strings": 80,
+      "nonverbatim_quotes": 0,
+      "attempts_with_nonverbatim_quotes": 0,
+      "quotes_outside_catalog": 0,
+      "catalog_applied": true,
+      "works_with_nonverbatim_quotes": 0,
+      "example_bad_ids": []
+    },
+    "R-controls": {
+      "attempts": 3,
+      "unparseable_or_invalid_schema_attempts": 0,
+      "evidence_producing_attempts": 3,
+      "quote_strings": 11,
+      "nonverbatim_quotes": 0,
+      "attempts_with_nonverbatim_quotes": 0,
+      "quotes_outside_catalog": 0,
+      "catalog_applied": true,
+      "works_with_nonverbatim_quotes": 0,
+      "example_bad_ids": []
+    },
+    "S-tuning": {
+      "attempts": 12,
+      "unparseable_or_invalid_schema_attempts": 0,
+      "evidence_producing_attempts": 12,
+      "quote_strings": 80,
+      "nonverbatim_quotes": 0,
+      "attempts_with_nonverbatim_quotes": 0,
+      "quotes_outside_catalog": 0,
+      "catalog_applied": true,
+      "works_with_nonverbatim_quotes": 0,
+      "example_bad_ids": []
+    },
+    "S-controls": {
+      "attempts": 3,
+      "unparseable_or_invalid_schema_attempts": 0,
+      "evidence_producing_attempts": 2,
+      "quote_strings": 8,
+      "nonverbatim_quotes": 0,
+      "attempts_with_nonverbatim_quotes": 0,
+      "quotes_outside_catalog": 0,
+      "catalog_applied": true,
+      "works_with_nonverbatim_quotes": 0,
+      "example_bad_ids": []
+    }
+  }
+}

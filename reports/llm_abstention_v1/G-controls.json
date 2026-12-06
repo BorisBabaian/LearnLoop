@@ -1,0 +1,115 @@
+{
+  "condition": "G",
+  "scope": "synthetic controls, not dataset accuracy",
+  "results": [
+    {
+      "submission_id": "legacy-weak",
+      "review_id": "485155e2-2d0e-4bd4-80d7-150f338dea8a",
+      "http_status": 200,
+      "validation_status": "accepted",
+      "scores": {
+        "position": 1,
+        "reasoning": 1,
+        "evidence": 1
+      },
+      "grade_band": "Not yet",
+      "abstained_criteria": 0,
+      "verified_quotes": 3,
+      "latency_ms": 23295.51054199692,
+      "required_criteria": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 775,
+            "output_tokens": 167,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "case": "weak",
+      "expected": "full_grade_mean_at_most_2",
+      "control_passed": true
+    },
+    {
+      "submission_id": "legacy-strong",
+      "review_id": "796c5800-0328-46ba-b2a9-68f6f270097f",
+      "http_status": 200,
+      "validation_status": "accepted",
+      "scores": {
+        "position": 4,
+        "reasoning": 3,
+        "evidence": 3
+      },
+      "grade_band": "Merit",
+      "abstained_criteria": 0,
+      "verified_quotes": 3,
+      "latency_ms": 15363.861457910389,
+      "required_criteria": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 910,
+            "output_tokens": 201,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "case": "strong",
+      "expected": "full_grade_mean_at_least_3",
+      "control_passed": true
+    },
+    {
+      "submission_id": "legacy-missing_material",
+      "review_id": "b933a53c-8ae6-4218-8c67-3cac3bf0da72",
+      "http_status": 200,
+      "validation_status": "needs_review",
+      "scores": {},
+      "grade_band": null,
+      "abstained_criteria": 3,
+      "verified_quotes": 0,
+      "latency_ms": 14229.453916079365,
+      "required_criteria": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 883,
+            "output_tokens": 141,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "case": "missing_material",
+      "expected": "all_abstain",
+      "control_passed": true
+    }
+  ],
+  "all_passed": true,
+  "summary": {
+    "works": 3,
+    "full_grades": 2,
+    "rejected": 0,
+    "scored_criteria": 6,
+    "criterion_opportunities": 9,
+    "abstained_criteria": 3,
+    "verified_quotes": 6,
+    "raw_quote_errors": 0,
+    "generation_attempts": 3,
+    "median_latency_ms_accepted": 15363.861457910389,
+    "model_fee_usd": null
+  }
+}

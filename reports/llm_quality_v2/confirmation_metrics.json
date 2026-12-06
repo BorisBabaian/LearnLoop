@@ -1,0 +1,322 @@
+{
+  "scope": "confirmation",
+  "test_data_used": false,
+  "target_hashes": {
+    "dev.json": "0bf4830e5f5d4025166ceca6499357f2c74614e926e48d06daae6be982205a08",
+    "dev.targets.jsonl": "6a888d1dfbddd7ce929c38b854d83cd1d75a13b014410c28545f0c0ca4000596"
+  },
+  "prediction_hashes": {
+    "G-confirmation": "b08c54ba6f5fd0e0475a43484f60106793671685b2a6883fea6586ae095c74af",
+    "S-confirmation": "36ba63fbaf72ee96273138c4195b0fe63bbf078a73128074ce0cff5f97370694",
+    "selection": "df3c2caec7996b99bd1f7e6b1d88d4d84340a425e3de5774774b1804ef0d4ac7"
+  },
+  "conditions": {
+    "G": {
+      "metrics": {
+        "works": 12,
+        "valid_works": 7,
+        "band_matches": 3,
+        "band_accuracy_all": 0.25,
+        "band_accuracy_valid": 0.42857142857142855,
+        "coverage": 0.5833333333333334,
+        "failure_reasons": {
+          "rejected": 5
+        },
+        "criterion_accuracy_all": 0.2127659574468085,
+        "criterion_opportunities": 47,
+        "criteria": {
+          "evidence": {
+            "opportunities": 12,
+            "valid_pairs": 7,
+            "matches": 3,
+            "absolute_error_sum": 5,
+            "accuracy_all": 0.25,
+            "coverage": 0.5833333333333334,
+            "mae_valid": 0.7142857142857143
+          },
+          "independent_thinking": {
+            "opportunities": 2,
+            "valid_pairs": 0,
+            "matches": 0,
+            "absolute_error_sum": 0,
+            "accuracy_all": 0.0,
+            "coverage": 0.0,
+            "mae_valid": null
+          },
+          "language": {
+            "opportunities": 3,
+            "valid_pairs": 2,
+            "matches": 1,
+            "absolute_error_sum": 1,
+            "accuracy_all": 0.3333333333333333,
+            "coverage": 0.6666666666666666,
+            "mae_valid": 0.5
+          },
+          "position": {
+            "opportunities": 12,
+            "valid_pairs": 7,
+            "matches": 4,
+            "absolute_error_sum": 3,
+            "accuracy_all": 0.3333333333333333,
+            "coverage": 0.5833333333333334,
+            "mae_valid": 0.42857142857142855
+          },
+          "reasoning": {
+            "opportunities": 12,
+            "valid_pairs": 7,
+            "matches": 2,
+            "absolute_error_sum": 5,
+            "accuracy_all": 0.16666666666666666,
+            "coverage": 0.5833333333333334,
+            "mae_valid": 0.7142857142857143
+          },
+          "structure": {
+            "opportunities": 6,
+            "valid_pairs": 4,
+            "matches": 0,
+            "absolute_error_sum": 4,
+            "accuracy_all": 0.0,
+            "coverage": 0.6666666666666666,
+            "mae_valid": 1.0
+          }
+        }
+      },
+      "operational": {
+        "works": 12,
+        "full_grades": 7,
+        "rejected": 5,
+        "scored_criteria": 27,
+        "criterion_opportunities": 47,
+        "abstained_criteria": 0,
+        "verified_quotes": 41,
+        "raw_quote_errors": 27,
+        "generation_attempts": 18,
+        "median_latency_ms_accepted": 20868.98883304093,
+        "model_fee_usd": null,
+        "input_tokens": 20885,
+        "output_tokens": 5153
+      },
+      "criterion_bias_valid": {
+        "evidence": {
+          "n": 7,
+          "mean_signed_error": -0.7142857142857143,
+          "mae": 0.7142857142857143
+        },
+        "language": {
+          "n": 2,
+          "mean_signed_error": -0.5,
+          "mae": 0.5
+        },
+        "position": {
+          "n": 7,
+          "mean_signed_error": -0.42857142857142855,
+          "mae": 0.42857142857142855
+        },
+        "reasoning": {
+          "n": 7,
+          "mean_signed_error": 0.14285714285714285,
+          "mae": 0.7142857142857143
+        },
+        "structure": {
+          "n": 4,
+          "mean_signed_error": -0.5,
+          "mae": 1.0
+        }
+      },
+      "mae_valid": 0.6666666666666666,
+      "confusion": [
+        {
+          "archive": "Distinction",
+          "predicted": "Distinction",
+          "count": 1
+        },
+        {
+          "archive": "Distinction",
+          "predicted": "Merit",
+          "count": 3
+        },
+        {
+          "archive": "Merit",
+          "predicted": "Merit",
+          "count": 2
+        },
+        {
+          "archive": "Merit",
+          "predicted": "rejected",
+          "count": 3
+        },
+        {
+          "archive": "Not yet",
+          "predicted": "Pass",
+          "count": 1
+        },
+        {
+          "archive": "Pass",
+          "predicted": "rejected",
+          "count": 2
+        }
+      ],
+      "latency_all_outcomes": {
+        "n": 12,
+        "median_ms": 33650.45795845799
+      }
+    },
+    "S": {
+      "metrics": {
+        "works": 12,
+        "valid_works": 11,
+        "band_matches": 7,
+        "band_accuracy_all": 0.5833333333333334,
+        "band_accuracy_valid": 0.6363636363636364,
+        "coverage": 0.9166666666666666,
+        "failure_reasons": {
+          "needs_review": 1
+        },
+        "criterion_accuracy_all": 0.46808510638297873,
+        "criterion_opportunities": 47,
+        "criteria": {
+          "evidence": {
+            "opportunities": 12,
+            "valid_pairs": 11,
+            "matches": 6,
+            "absolute_error_sum": 8,
+            "accuracy_all": 0.5,
+            "coverage": 0.9166666666666666,
+            "mae_valid": 0.7272727272727273
+          },
+          "independent_thinking": {
+            "opportunities": 2,
+            "valid_pairs": 2,
+            "matches": 0,
+            "absolute_error_sum": 3,
+            "accuracy_all": 0.0,
+            "coverage": 1.0,
+            "mae_valid": 1.5
+          },
+          "language": {
+            "opportunities": 3,
+            "valid_pairs": 3,
+            "matches": 1,
+            "absolute_error_sum": 2,
+            "accuracy_all": 0.3333333333333333,
+            "coverage": 1.0,
+            "mae_valid": 0.6666666666666666
+          },
+          "position": {
+            "opportunities": 12,
+            "valid_pairs": 12,
+            "matches": 8,
+            "absolute_error_sum": 5,
+            "accuracy_all": 0.6666666666666666,
+            "coverage": 1.0,
+            "mae_valid": 0.4166666666666667
+          },
+          "reasoning": {
+            "opportunities": 12,
+            "valid_pairs": 12,
+            "matches": 5,
+            "absolute_error_sum": 7,
+            "accuracy_all": 0.4166666666666667,
+            "coverage": 1.0,
+            "mae_valid": 0.5833333333333334
+          },
+          "structure": {
+            "opportunities": 6,
+            "valid_pairs": 6,
+            "matches": 2,
+            "absolute_error_sum": 4,
+            "accuracy_all": 0.3333333333333333,
+            "coverage": 1.0,
+            "mae_valid": 0.6666666666666666
+          }
+        }
+      },
+      "operational": {
+        "works": 12,
+        "full_grades": 11,
+        "rejected": 0,
+        "scored_criteria": 46,
+        "criterion_opportunities": 47,
+        "abstained_criteria": 1,
+        "verified_quotes": 77,
+        "raw_quote_errors": 0,
+        "generation_attempts": 12,
+        "median_latency_ms_accepted": 26204.25787498243,
+        "model_fee_usd": null,
+        "input_tokens": 16410,
+        "output_tokens": 4442
+      },
+      "criterion_bias_valid": {
+        "evidence": {
+          "n": 11,
+          "mean_signed_error": -0.36363636363636365,
+          "mae": 0.7272727272727273
+        },
+        "independent_thinking": {
+          "n": 2,
+          "mean_signed_error": 0.5,
+          "mae": 1.5
+        },
+        "language": {
+          "n": 3,
+          "mean_signed_error": -0.6666666666666666,
+          "mae": 0.6666666666666666
+        },
+        "position": {
+          "n": 12,
+          "mean_signed_error": -0.08333333333333333,
+          "mae": 0.4166666666666667
+        },
+        "reasoning": {
+          "n": 12,
+          "mean_signed_error": 0.25,
+          "mae": 0.5833333333333334
+        },
+        "structure": {
+          "n": 6,
+          "mean_signed_error": -0.3333333333333333,
+          "mae": 0.6666666666666666
+        }
+      },
+      "mae_valid": 0.6304347826086957,
+      "confusion": [
+        {
+          "archive": "Distinction",
+          "predicted": "Distinction",
+          "count": 4
+        },
+        {
+          "archive": "Merit",
+          "predicted": "Merit",
+          "count": 3
+        },
+        {
+          "archive": "Merit",
+          "predicted": "Pass",
+          "count": 1
+        },
+        {
+          "archive": "Merit",
+          "predicted": "needs_review",
+          "count": 1
+        },
+        {
+          "archive": "Not yet",
+          "predicted": "Pass",
+          "count": 1
+        },
+        {
+          "archive": "Pass",
+          "predicted": "Not yet",
+          "count": 2
+        }
+      ],
+      "latency_all_outcomes": {
+        "n": 12,
+        "median_ms": 26217.394520994276
+      }
+    }
+  },
+  "skipped": {},
+  "evaluated_at": "2026-12-05T23:28:24.868140+00:00"
+}

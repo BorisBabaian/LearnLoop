@@ -1,0 +1,13 @@
+{
+  "scope": "second complete training in fresh process",
+  "accessed_dataset_files": [
+    "data/local/evaluation/split-v1/dev.inputs.jsonl",
+    "data/local/evaluation/split-v1/dev.targets.jsonl",
+    "data/local/evaluation/split-v1/train.inputs.jsonl",
+    "data/local/evaluation/split-v1/train.targets.jsonl",
+    "data/manifests/split-v1/dev.json",
+    "data/manifests/split-v1/freeze.json",
+    "data/manifests/split-v1/train.json"
+  ],
+  "test_or_challenge_opened": false
+}

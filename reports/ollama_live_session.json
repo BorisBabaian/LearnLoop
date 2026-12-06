@@ -1,0 +1,131 @@
+{
+  "checked_at": "2026-12-06T00:29:46.895321+03:00",
+  "scope": "All live development smoke runs in this session; no labels/test accessed",
+  "technical_integration": "working; invalid quotes rejected and abstentions preserved",
+  "grading_readiness": "not established: v2 abstained on all criteria of all three pre-reserved dev works",
+  "accuracy_measured": false,
+  "test_data_used": false,
+  "prompt_revisions": 2,
+  "runs": [
+    {
+      "review_id": "14887088-efb2-4575-9f41-f369e14861ac",
+      "submission_id": "S4896247",
+      "prompt_version": "learnloop-rubric-v1",
+      "attempts": [
+        {
+          "run_id": "35651c86-2c94-4a93-ba21-f88203fbaadf",
+          "attempt_number": 1,
+          "prompt_version": "learnloop-rubric-v1",
+          "error_code": "validation_rejected",
+          "quote_not_in_essay_count": 4,
+          "usage": {
+            "input_tokens": 1453,
+            "output_tokens": 543,
+            "model_fee_usd": null
+          }
+        },
+        {
+          "run_id": "0bbb771a-2578-41fc-96e4-e7215cbae23a",
+          "attempt_number": 2,
+          "prompt_version": "learnloop-rubric-v1",
+          "error_code": "validation_rejected",
+          "quote_not_in_essay_count": 6,
+          "usage": {
+            "input_tokens": 1482,
+            "output_tokens": 527,
+            "model_fee_usd": null
+          }
+        }
+      ],
+      "validation_status": "rejected",
+      "grade_band": null,
+      "scored_criteria": 0,
+      "abstained_criteria": null,
+      "verified_quotes": 0,
+      "latency_ms": null
+    },
+    {
+      "review_id": "4fd13920-711e-4faa-b07d-c534e742592a",
+      "submission_id": "S4896247",
+      "prompt_version": "learnloop-rubric-v2",
+      "attempts": [
+        {
+          "run_id": "3da74801-67c6-45d7-be5a-6b68ce01126b",
+          "attempt_number": 1,
+          "prompt_version": "learnloop-rubric-v2",
+          "error_code": null,
+          "quote_not_in_essay_count": 0,
+          "usage": {
+            "input_tokens": 1374,
+            "output_tokens": 299,
+            "model_fee_usd": null
+          }
+        }
+      ],
+      "validation_status": "needs_review",
+      "grade_band": null,
+      "scored_criteria": 0,
+      "abstained_criteria": 5,
+      "verified_quotes": 0,
+      "latency_ms": 6421.8123339815065
+    },
+    {
+      "review_id": "a82bdb22-4a76-4f79-bad0-0f5199d82d2f",
+      "submission_id": "S8168094",
+      "prompt_version": "learnloop-rubric-v2",
+      "attempts": [
+        {
+          "run_id": "695231fb-aa31-4a0f-83a3-068a8ae35ab6",
+          "attempt_number": 1,
+          "prompt_version": "learnloop-rubric-v2",
+          "error_code": null,
+          "quote_not_in_essay_count": 0,
+          "usage": {
+            "input_tokens": 1447,
+            "output_tokens": 241,
+            "model_fee_usd": null
+          }
+        }
+      ],
+      "validation_status": "needs_review",
+      "grade_band": null,
+      "scored_criteria": 0,
+      "abstained_criteria": 4,
+      "verified_quotes": 0,
+      "latency_ms": 5100.627917097881
+    },
+    {
+      "review_id": "266047d3-339b-46ec-865d-2aada8dc1115",
+      "submission_id": "S2511872",
+      "prompt_version": "learnloop-rubric-v2",
+      "attempts": [
+        {
+          "run_id": "274a4a9a-886b-4edc-b9db-95da2980198a",
+          "attempt_number": 1,
+          "prompt_version": "learnloop-rubric-v2",
+          "error_code": null,
+          "quote_not_in_essay_count": 0,
+          "usage": {
+            "input_tokens": 1190,
+            "output_tokens": 189,
+            "model_fee_usd": null
+          }
+        }
+      ],
+      "validation_status": "needs_review",
+      "grade_band": null,
+      "scored_criteria": 0,
+      "abstained_criteria": 3,
+      "verified_quotes": 0,
+      "latency_ms": 3720.071207964793
+    }
+  ],
+  "semantic_audit": "not performed by a human; validation checks provenance only",
+  "cost_usd": null,
+  "notes": [
+    "v1 first dev work: two rejected attempts, 4 and 6 fabricated/non-essay quote occurrences; retained, not erased.",
+    "v2 same work and remaining two fixed reserved dev works: 0/3 with a full graded result. Zero accepted quotes is not evidence of good citation quality.",
+    "Russian rationales were requested but observed responses were English; instruction-following remains a limitation.",
+    "No further prompt search, no larger weights downloaded, no quality claim from this small selected sample."
+  ]
+}

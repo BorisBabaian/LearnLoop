@@ -1,0 +1,31 @@
+{
+  "condition": "S",
+  "status": "frozen_before_confirmation",
+  "config": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "timeout": 90.0,
+    "max_output_tokens": 1024,
+    "context_budget": 12288,
+    "temperature": 0.0,
+    "seed": 1729,
+    "pin_path": "artifacts/ollama/qwen2.5-7b-q4km.pin.json",
+    "l1_path": "prompts/llm/learnloop-rubric-v6/L1.txt",
+    "l2_path": "prompts/llm/learnloop-rubric-v6/L2.txt",
+    "prompt_version": "learnloop-rubric-v6",
+    "prompt_assembly": "system_instructions_v2",
+    "wire_schema_version": "source_observation_first_v4"
+  },
+  "exclusion_reasons": {
+    "Q": [],
+    "R": [
+      "control_failed"
+    ],
+    "S": []
+  },
+  "tuning_metrics_sha256": "a4e4e420d091cf4ba7d2ded5a3d6e19398416a13f194c67da2d88cc4b0ea6947",
+  "confirmation_targets_inspected": false,
+  "selected_at": "2026-12-05T23:16:01.527808+00:00",
+  "test_data_used": false
+}

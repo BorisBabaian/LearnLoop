@@ -1,0 +1,12 @@
+{
+  "prompt_version": "learnloop-rubric-v4",
+  "l1_sha256": "7ddc320d7fd0ebc27ad1d86dfbe02f2d7416a64f96130b9834cc8cad9494eb15",
+  "l2_sha256": "9e0ab5bf211df6b1e300faca9c173744569872dcac43f061f3a8078ef3420270",
+  "assembly_version": "system_instructions_v2",
+  "files": {
+    "L1": "prompts/llm/learnloop-rubric-v4/L1.txt",
+    "L2": "prompts/llm/learnloop-rubric-v4/L2.txt"
+  },
+  "authored_on": "2026-12-06",
+  "revision_reason": "Compact positive grading task after explicit A/B/C failure and successful copy/minimal-grade diagnostic control"
+}

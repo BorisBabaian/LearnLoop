@@ -1,0 +1,67 @@
+{
+  "condition": "G",
+  "selected_at": "2026-12-06T01:29:20.557912+03:00",
+  "status": "provisional configuration frozen before additional dev and before targets",
+  "config": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "timeout": 90.0,
+    "max_output_tokens": 1024,
+    "context_budget": 12288,
+    "temperature": 0.0,
+    "seed": 1729,
+    "pin_path": "artifacts/ollama/qwen2.5-7b-q4km.pin.json",
+    "l1_path": "prompts/llm/learnloop-rubric-v4/L1.txt",
+    "l2_path": "prompts/llm/learnloop-rubric-v4/L2.txt",
+    "prompt_version": "learnloop-rubric-v4",
+    "prompt_assembly": "system_instructions_v2",
+    "wire_schema_version": "scored_or_abstained_v2"
+  },
+  "controls_passed": true,
+  "targets_read_before_selection": false,
+  "test_data_used": false,
+  "basis": {
+    "G_demo": {
+      "works": 3,
+      "full_grades": 2,
+      "rejected": 1,
+      "scored_criteria": 8,
+      "criterion_opportunities": 12,
+      "abstained_criteria": 0,
+      "verified_quotes": 8,
+      "raw_quote_errors": 8,
+      "generation_attempts": 4,
+      "median_latency_ms_accepted": 18136.206604540348,
+      "model_fee_usd": null
+    },
+    "G_control_cases": [
+      {
+        "case": "weak",
+        "control_passed": true,
+        "scores": {
+          "position": 1,
+          "reasoning": 1,
+          "evidence": 1
+        },
+        "validation_status": "accepted"
+      },
+      {
+        "case": "strong",
+        "control_passed": true,
+        "scores": {
+          "position": 4,
+          "reasoning": 3,
+          "evidence": 3
+        },
+        "validation_status": "accepted"
+      },
+      {
+        "case": "missing_material",
+        "control_passed": true,
+        "scores": {},
+        "validation_status": "needs_review"
+      }
+    ]
+  }
+}

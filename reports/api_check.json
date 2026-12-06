@@ -1,0 +1,51 @@
+{
+  "scope": "real loopback HTTP; authored synthetic input, real local-ml-v1 artifact",
+  "normal_grade": {
+    "http": 200,
+    "prediction": {
+      "mode": "local_ml",
+      "status": "ok",
+      "scores": {
+        "position": 4,
+        "reasoning": 3,
+        "evidence": 2
+      },
+      "grade_band": "Merit",
+      "unsupported_criteria": [],
+      "manual_review_required": true,
+      "evidence": [],
+      "evidence_status": "unavailable_in_local_ml"
+    }
+  },
+  "manual_decision": {
+    "http": 200,
+    "grade_band": "Merit",
+    "original_prediction_preserved": true
+  },
+  "restart_persistence": true,
+  "missing_model": {
+    "http": 503,
+    "work_saved": true,
+    "manual_decision_succeeded": true
+  },
+  "manual_without_model": {
+    "http": 201
+  },
+  "docs_http": 200,
+  "temporary_database_removed": true,
+  "servers_stopped": true,
+  "test_data_used": false,
+  "model_retrained": false,
+  "contracts_v1": {
+    "real_local_model_http": 200,
+    "cli_http_validator_equivalent": true,
+    "comparison_excludes": [
+      "run_id",
+      "timestamps",
+      "latency"
+    ],
+    "exact_raw_stored_separately": true,
+    "schema_version": "1.0.0",
+    "external_validation_execution": "validation_only"
+  }
+}

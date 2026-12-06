@@ -1,0 +1,32 @@
+{
+  "test_data_used": false,
+  "targets_read": false,
+  "human_semantic_audit": false,
+  "note": "Checks every raw evidence string, including rejected responses. Provenance is not relevance or semantic truth.",
+  "runs": {
+    "T-controls": {
+      "attempts": 3,
+      "unparseable_attempts": 0,
+      "quote_strings": 8,
+      "nonverbatim_or_empty_quotes": 0,
+      "quotes_outside_catalog": 0,
+      "bad_ids": []
+    },
+    "T-tuning": {
+      "attempts": 24,
+      "unparseable_attempts": 0,
+      "quote_strings": 140,
+      "nonverbatim_or_empty_quotes": 0,
+      "quotes_outside_catalog": 0,
+      "bad_ids": []
+    },
+    "U-controls": {
+      "attempts": 3,
+      "unparseable_attempts": 0,
+      "quote_strings": 8,
+      "nonverbatim_or_empty_quotes": 0,
+      "quotes_outside_catalog": 0,
+      "bad_ids": []
+    }
+  }
+}

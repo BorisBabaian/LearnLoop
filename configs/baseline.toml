@@ -1,0 +1,29 @@
+version = "baseline-policy-1"
+seed = 1729
+features = "submission_text_only_v1"
+selection = "dev_band_accuracy_then_criterion_accuracy_then_order"
+max_iter = 1000
+tol = 0.0001
+max_features = 30000
+min_df = 1
+
+[[candidates]]
+name = "word_1_2_c1"
+analyzer = "word"
+ngram_min = 1
+ngram_max = 2
+C = 1.0
+
+[[candidates]]
+name = "word_1_2_c4"
+analyzer = "word"
+ngram_min = 1
+ngram_max = 2
+C = 4.0
+
+[[candidates]]
+name = "char_3_5_c1"
+analyzer = "char"
+ngram_min = 3
+ngram_max = 5
+C = 1.0

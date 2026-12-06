@@ -1,0 +1,10 @@
+{
+  "component_contract_version": "1.0.0",
+  "contract_version": "1.1.0",
+  "semantic_validation": "learnloop.domain.runs and learnloop.domain.validation; JSON Schema alone does not validate provenance or mode consistency",
+  "sha256": {
+    "DraftInput.schema.json": "120b96e609eb559071854bb387c588f852689ef2fbdee47c4b79841bd04e9786",
+    "RunRequest.schema.json": "30a8a7523de1160f46b8b07a94635a7fef6350560c65b139e3d67693c1df7637",
+    "RunResponse.schema.json": "80fe04dac81aaf5e6fa60dcda719794d2d9c26c7312bef3845551b707531240d"
+  }
+}

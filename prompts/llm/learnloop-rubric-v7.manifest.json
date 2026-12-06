@@ -1,0 +1,12 @@
+{
+  "prompt_version": "learnloop-rubric-v7",
+  "l1_sha256": "2b51a6eaa08e4ae71d772c590377bbf8633afc408bdb7a31f92591ca653c018f",
+  "l2_sha256": "c56871a35999189c22f213408f30e56c05ed1f4f6dc334833a42b61688228316",
+  "assembly_version": "source_layout_v3",
+  "files": {
+    "L1": "prompts/llm/learnloop-rubric-v7/L1.txt",
+    "L2": "prompts/llm/learnloop-rubric-v7/L2.txt"
+  },
+  "authored_on": "2026-12-06",
+  "reason": "Independent observable criteria; explicit source layout; bounded dev experiment v3"
+}

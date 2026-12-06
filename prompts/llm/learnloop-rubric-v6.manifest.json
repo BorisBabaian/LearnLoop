@@ -1,0 +1,12 @@
+{
+  "prompt_version": "learnloop-rubric-v6",
+  "l1_sha256": "2e4aefa30eef3eb7e0e518ef5f25e29e2f48f189e09ff3b22edd7d35c6744fda",
+  "l2_sha256": "c59be317847155b757a13a0602e34295dfe0a7124b1a264ac5db6b75dd886410",
+  "assembly_version": "system_instructions_v2",
+  "files": {
+    "L1": "prompts/llm/learnloop-rubric-v6/L1.txt",
+    "L2": "prompts/llm/learnloop-rubric-v6/L2.txt"
+  },
+  "authored_on": "2026-12-06",
+  "reason": "Brief observation before score; explicit assessability before low grade; declared single extension"
+}

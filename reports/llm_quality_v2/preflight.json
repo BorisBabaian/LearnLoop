@@ -1,0 +1,24 @@
+{
+  "test_data_used": false,
+  "target_reads": false,
+  "conditions": {
+    "G": {
+      "works": 24,
+      "max_conservative_input_plus_output": 9443,
+      "budget": 12288,
+      "exceedances": 0
+    },
+    "Q": {
+      "works": 24,
+      "max_conservative_input_plus_output": 9443,
+      "budget": 12288,
+      "exceedances": 0
+    },
+    "R": {
+      "works": 24,
+      "max_conservative_input_plus_output": 11429,
+      "budget": 12288,
+      "exceedances": 0
+    }
+  }
+}

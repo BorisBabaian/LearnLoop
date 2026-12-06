@@ -1,0 +1,31 @@
+{
+  "all_source_components": 1926,
+  "all_source_multi_student_components": 5,
+  "cli_repeat": {
+    "exit_code": 0,
+    "stdout": "Existing split verified; no files changed.\nCourse: AN; seed: 1729\nParts: {\"dev\": {\"groups\": 58, \"work_fraction\": 0.21150278293135436, \"works\": 114}, \"test\": {\"groups\": 58, \"work_fraction\": 0.19851576994434136, \"works\": 107}, \"train\": {\"groups\": 172, \"work_fraction\": 0.5899814471243042, \"works\": 318}}\nTest SHA-256: cebd9238cd62e284a65041cd5400712c0291db510542951a3b171e070cf3b725\nNo model fitting or test predictions performed.\n"
+  },
+  "frozen_contents_unchanged": true,
+  "frozen_mtimes_unchanged": true,
+  "input_and_target_counts": {
+    "challenge": 98,
+    "dev": 114,
+    "test": 107,
+    "train": 318
+  },
+  "leakage_guards_passed": [
+    "submission_id",
+    "student_id",
+    "exact_text_hash",
+    "whitespace_text_group",
+    "transitive_component"
+  ],
+  "pytest": {
+    "exit_code": 0,
+    "output": "........................................................................ [ 84%]\n.............                                                            [100%]\n=============================== warnings summary ===============================\n.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10\n  <workspace>/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.\n    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber\n\n.venv/lib/python3.12/site-packages/fastapi/testclient.py:1\n  <workspace>/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\ntests/test_data.py::test_unsafe_or_duplicate_zip_paths_rejected[pack/README.md]\n  <python3.12>/lib/python3.12/zipfile/__init__.py:1589: UserWarning: Duplicate name: 'pack/README.md'\n    return self._open_to_write(zinfo, force_zip64=force_zip64)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n85 passed, 3 warnings in 2.63s\n"
+  },
+  "scope": "Prompt 03 split verification, no model fitting/inference",
+  "selected_components_with_multiple_source_students": 0,
+  "test_manifest_sha256": "cebd9238cd62e284a65041cd5400712c0291db510542951a3b171e070cf3b725",
+  "test_predictions_run": false
+}

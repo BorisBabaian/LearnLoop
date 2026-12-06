@@ -1,0 +1,12 @@
+{
+  "pytest_full_passed": 199,
+  "pytest_full_warnings": 3,
+  "pytest_after_promotion_passed": 54,
+  "public_schema_export": "Verified without changes: schemas/1.0.0",
+  "live_http_api": "passed",
+  "manual_review_required": true,
+  "original_input_preserved": true,
+  "temporary_backend_stopped": true,
+  "test_data_used": false,
+  "commits_or_push": false
+}

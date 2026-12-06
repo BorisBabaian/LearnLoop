@@ -1,0 +1,133 @@
+{
+  "condition": "G",
+  "scope": "demo",
+  "status": "complete",
+  "results": [
+    {
+      "submission_id": "S4896247",
+      "review_id": "565fa6f2-69ce-4a4e-91c3-dc3475b1bf98",
+      "http_status": 200,
+      "validation_status": "accepted",
+      "scores": {
+        "position": 1,
+        "reasoning": 1,
+        "evidence": 1,
+        "independent_thinking": 1,
+        "structure": 1
+      },
+      "grade_band": "Not yet",
+      "abstained_criteria": 0,
+      "verified_quotes": 5,
+      "latency_ms": 20035.261292010546,
+      "required_criteria": 5,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 1120,
+            "output_tokens": 362,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ]
+    },
+    {
+      "submission_id": "S8168094",
+      "review_id": "90e07dbc-2411-4b8f-99ea-0c2b35fbea40",
+      "http_status": 503,
+      "validation_status": "rejected",
+      "scores": {},
+      "grade_band": null,
+      "abstained_criteria": null,
+      "verified_quotes": 0,
+      "latency_ms": null,
+      "required_criteria": 4,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 1193,
+            "output_tokens": 257,
+            "model_fee_usd": null
+          },
+          "error_code": "validation_rejected",
+          "quote_errors": 4,
+          "issue_codes": [
+            "quote_not_in_essay",
+            "quote_not_in_essay",
+            "quote_not_in_essay",
+            "quote_not_in_essay"
+          ]
+        },
+        {
+          "number": 2,
+          "sent": true,
+          "usage": {
+            "input_tokens": 1222,
+            "output_tokens": 277,
+            "model_fee_usd": null
+          },
+          "error_code": "validation_rejected",
+          "quote_errors": 4,
+          "issue_codes": [
+            "quote_not_in_essay",
+            "quote_not_in_essay",
+            "quote_not_in_essay",
+            "quote_not_in_essay"
+          ]
+        }
+      ]
+    },
+    {
+      "submission_id": "S2511872",
+      "review_id": "48ce2781-2d7c-4ecd-bfc1-bb58dbd15059",
+      "http_status": 200,
+      "validation_status": "accepted",
+      "scores": {
+        "position": 2,
+        "reasoning": 1,
+        "evidence": 1
+      },
+      "grade_band": "Not yet",
+      "abstained_criteria": 0,
+      "verified_quotes": 3,
+      "latency_ms": 16237.15191707015,
+      "required_criteria": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 936,
+            "output_tokens": 168,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ]
+    }
+  ],
+  "started_at": "2026-12-05T22:26:02.512735+00:00",
+  "targets_read": false,
+  "test_data_used": false,
+  "summary": {
+    "works": 3,
+    "full_grades": 2,
+    "rejected": 1,
+    "scored_criteria": 8,
+    "criterion_opportunities": 12,
+    "abstained_criteria": 0,
+    "verified_quotes": 8,
+    "raw_quote_errors": 8,
+    "generation_attempts": 4,
+    "median_latency_ms_accepted": 18136.206604540348,
+    "model_fee_usd": null
+  }
+}

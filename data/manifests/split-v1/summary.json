@@ -1,0 +1,165 @@
+{
+  "candidate_count": 539,
+  "challenge": {
+    "excluded": 0,
+    "included": 98,
+    "rejection_reasons": {},
+    "screened": 98
+  },
+  "config": {
+    "course": "AN",
+    "course_reason": "AN has the largest valid human main-candidate count in the audited source (539); no model performance used.",
+    "demo_examples": 3,
+    "dev_fraction_of_remaining_groups": 0.25,
+    "min_train_examples_per_class": 5,
+    "min_train_examples_per_criterion": 20,
+    "seed": 1729,
+    "test_group_fraction": 0.2,
+    "version": "split-v1"
+  },
+  "demo_submission_ids": [
+    "S4896247",
+    "S8168094",
+    "S2511872"
+  ],
+  "grouping": {
+    "graph_rows_all_courses": 3003,
+    "largest_full_sizes": [
+      6,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4,
+      4
+    ],
+    "largest_selected_sizes": [
+      6,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4,
+      4
+    ],
+    "multi_student_selected_components": 0,
+    "selected_components": 288,
+    "selected_size_histogram": {
+      "1": 139,
+      "2": 78,
+      "3": 49,
+      "4": 14,
+      "5": 7,
+      "6": 1
+    }
+  },
+  "grouping_version": "student-fulltext-whitespace-components-v1",
+  "leakage_checks": {
+    "connected_component": "passed",
+    "student_id": "passed",
+    "submission_id": "passed",
+    "text_group": "passed",
+    "text_hash": "passed"
+  },
+  "parts": {
+    "dev": {
+      "groups": 58,
+      "work_fraction": 0.21150278293135436,
+      "works": 114
+    },
+    "test": {
+      "groups": 58,
+      "work_fraction": 0.19851576994434136,
+      "works": 107
+    },
+    "train": {
+      "groups": 172,
+      "work_fraction": 0.5899814471243042,
+      "works": 318
+    }
+  },
+  "pilot_proxy": {
+    "decision": "All eligible same-course human archive records are allocated to train/dev/test; zero unused representative labelled archive records remain. Other available rows are appeal-enriched, legacy AI pilot, ungraded/invalid, other courses, or calibration without student identifiers. No independent representative pilot proxy is available from this pack.",
+    "enabled": false,
+    "unused_main_candidates": 0
+  },
+  "preparation_version": "data-audit-1",
+  "source_hash": "0b08f019e3c3a24efafd788e363a4dd86eac0f6bdfecdac7cf481378eebb4129",
+  "split_policy_version": "group-split-1",
+  "test_manifest_sha256": "cebd9238cd62e284a65041cd5400712c0291db510542951a3b171e070cf3b725",
+  "test_predictions_run": false,
+  "train_grade_band_counts": {
+    "Distinction": 71,
+    "Merit": 148,
+    "Not yet": 37,
+    "Pass": 62
+  },
+  "train_support": {
+    "evidence": {
+      "class_counts": {
+        "1": 75,
+        "2": 88,
+        "3": 100,
+        "4": 55
+      },
+      "examples": 318,
+      "limitations": []
+    },
+    "independent_thinking": {
+      "class_counts": {
+        "1": 38,
+        "2": 18,
+        "3": 15,
+        "4": 15
+      },
+      "examples": 86,
+      "limitations": []
+    },
+    "language": {
+      "class_counts": {
+        "1": 11,
+        "2": 12,
+        "3": 28,
+        "4": 24
+      },
+      "examples": 75,
+      "limitations": []
+    },
+    "position": {
+      "class_counts": {
+        "1": 23,
+        "2": 29,
+        "3": 86,
+        "4": 146
+      },
+      "examples": 284,
+      "limitations": []
+    },
+    "reasoning": {
+      "class_counts": {
+        "1": 57,
+        "2": 76,
+        "3": 102,
+        "4": 83
+      },
+      "examples": 318,
+      "limitations": []
+    },
+    "structure": {
+      "class_counts": {
+        "1": 21,
+        "2": 13,
+        "3": 39,
+        "4": 63
+      },
+      "examples": 136,
+      "limitations": []
+    }
+  }
+}

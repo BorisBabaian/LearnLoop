@@ -1,0 +1,340 @@
+{
+  "scope": "24 previously inspected dev works; labels unchanged; assistant observations are not a human SemanticAudit",
+  "test_data_used": false,
+  "matches": 15,
+  "works": 24,
+  "errors": [
+    {
+      "submission_id": "S8168094",
+      "predicted_band": "Merit",
+      "archive_band": "Distinction",
+      "predicted_scores": {
+        "position": 4,
+        "reasoning": 3,
+        "evidence": 2,
+        "structure": 2
+      },
+      "archive_scores": {
+        "evidence": 3,
+        "position": 4,
+        "reasoning": 3,
+        "structure": 4
+      },
+      "assistant_diagnostic_notes": [
+        "Missed visible opening position/signposting/paragraph structure; evidence band also differs."
+      ],
+      "human_semantic_audit_completed": false
+    },
+    {
+      "submission_id": "S1160177",
+      "predicted_band": "Merit",
+      "archive_band": "Distinction",
+      "predicted_scores": {
+        "position": 3,
+        "reasoning": 3,
+        "evidence": 3,
+        "structure": 3
+      },
+      "archive_scores": {
+        "evidence": 4,
+        "position": 4,
+        "reasoning": 4,
+        "structure": 4
+      },
+      "assistant_diagnostic_notes": [
+        "Overly conservative all-3 scores; opening position and numbered structure not recognized."
+      ],
+      "human_semantic_audit_completed": false
+    },
+    {
+      "submission_id": "S1202485",
+      "predicted_band": "Merit",
+      "archive_band": "Distinction",
+      "predicted_scores": {
+        "position": 3,
+        "reasoning": 3,
+        "evidence": 3,
+        "independent_thinking": 3,
+        "structure": 3
+      },
+      "archive_scores": {
+        "evidence": 4,
+        "independent_thinking": 4,
+        "position": 4,
+        "reasoning": 3,
+        "structure": 4
+      },
+      "assistant_diagnostic_notes": [
+        "Explicit central claim, numbered body, concrete details and own example missed or understated."
+      ],
+      "human_semantic_audit_completed": false
+    },
+    {
+      "submission_id": "S1576886",
+      "predicted_band": "Distinction",
+      "archive_band": "Pass",
+      "predicted_scores": {
+        "position": 4,
+        "reasoning": 4,
+        "evidence": 3,
+        "structure": 4
+      },
+      "archive_scores": {
+        "evidence": 2,
+        "position": 3,
+        "reasoning": 1,
+        "structure": 2
+      },
+      "assistant_diagnostic_notes": [
+        "Overgrading rough argument; conclusion tension and unsupported claims need review."
+      ],
+      "human_semantic_audit_completed": false
+    },
+    {
+      "submission_id": "S2235612",
+      "predicted_band": "Pass",
+      "archive_band": "Not yet",
+      "predicted_scores": {
+        "position": 2,
+        "reasoning": 2,
+        "evidence": 2
+      },
+      "archive_scores": {
+        "evidence": 2,
+        "position": 2,
+        "reasoning": 1
+      },
+      "assistant_diagnostic_notes": [
+        "Reasoning target=1 versus prediction=2: some visible causal reasons; reference requires human review."
+      ],
+      "human_semantic_audit_completed": false
+    },
+    {
+      "submission_id": "S3438894",
+      "predicted_band": "Pass",
+      "archive_band": "Merit",
+      "predicted_scores": {
+        "position": 2,
+        "reasoning": 3,
+        "evidence": 2
+      },
+      "archive_scores": {
+        "evidence": 2,
+        "position": 2,
+        "reasoning": 4
+      },
+      "assistant_diagnostic_notes": [
+        "Reasoning target=4 versus prediction=3: answered serious objection is unclear; reference requires human review."
+      ],
+      "human_semantic_audit_completed": false
+    },
+    {
+      "submission_id": "S2563606",
+      "predicted_band": null,
+      "archive_band": "Merit",
+      "predicted_scores": {
+        "position": 4,
+        "reasoning": 3,
+        "structure": 3
+      },
+      "archive_scores": {
+        "evidence": 2,
+        "position": 4,
+        "reasoning": 2,
+        "structure": 2
+      },
+      "assistant_diagnostic_notes": [
+        "Incorrect evidence abstention: low/generic evidence is assessable under supplied rubric."
+      ],
+      "human_semantic_audit_completed": false
+    },
+    {
+      "submission_id": "S8772299",
+      "predicted_band": "Not yet",
+      "archive_band": "Pass",
+      "predicted_scores": {
+        "position": 1,
+        "reasoning": 1,
+        "evidence": 1,
+        "independent_thinking": 1,
+        "structure": 1
+      },
+      "archive_scores": {
+        "evidence": 4,
+        "independent_thinking": 2,
+        "position": 2,
+        "reasoning": 2,
+        "structure": 2
+      },
+      "assistant_diagnostic_notes": [
+        "Cross-criterion halo: all-1 despite concrete figures (19:00-20:00; 5/7 days) and causal reasons."
+      ],
+      "human_semantic_audit_completed": false
+    },
+    {
+      "submission_id": "S3369954",
+      "predicted_band": "Not yet",
+      "archive_band": "Pass",
+      "predicted_scores": {
+        "position": 1,
+        "reasoning": 1,
+        "evidence": 1,
+        "language": 1
+      },
+      "archive_scores": {
+        "evidence": 1,
+        "language": 2,
+        "position": 3,
+        "reasoning": 1
+      },
+      "assistant_diagnostic_notes": [
+        "Language/position overly harsh: readable text and an opening claim despite errors."
+      ],
+      "human_semantic_audit_completed": false
+    }
+  ],
+  "criterion_direction_counts": [
+    {
+      "criterion": "evidence",
+      "direction": "equal",
+      "count": 11
+    },
+    {
+      "criterion": "evidence",
+      "direction": "missing",
+      "count": 1
+    },
+    {
+      "criterion": "evidence",
+      "direction": "over",
+      "count": 4
+    },
+    {
+      "criterion": "evidence",
+      "direction": "under",
+      "count": 8
+    },
+    {
+      "criterion": "independent_thinking",
+      "direction": "equal",
+      "count": 1
+    },
+    {
+      "criterion": "independent_thinking",
+      "direction": "over",
+      "count": 1
+    },
+    {
+      "criterion": "independent_thinking",
+      "direction": "under",
+      "count": 3
+    },
+    {
+      "criterion": "language",
+      "direction": "equal",
+      "count": 4
+    },
+    {
+      "criterion": "language",
+      "direction": "under",
+      "count": 3
+    },
+    {
+      "criterion": "position",
+      "direction": "equal",
+      "count": 15
+    },
+    {
+      "criterion": "position",
+      "direction": "over",
+      "count": 4
+    },
+    {
+      "criterion": "position",
+      "direction": "under",
+      "count": 4
+    },
+    {
+      "criterion": "reasoning",
+      "direction": "equal",
+      "count": 13
+    },
+    {
+      "criterion": "reasoning",
+      "direction": "over",
+      "count": 8
+    },
+    {
+      "criterion": "reasoning",
+      "direction": "under",
+      "count": 3
+    },
+    {
+      "criterion": "structure",
+      "direction": "equal",
+      "count": 4
+    },
+    {
+      "criterion": "structure",
+      "direction": "over",
+      "count": 3
+    },
+    {
+      "criterion": "structure",
+      "direction": "under",
+      "count": 6
+    }
+  ],
+  "band_confusion": [
+    {
+      "archive": "Not yet",
+      "predicted": "Not yet",
+      "count": 2
+    },
+    {
+      "archive": "Distinction",
+      "predicted": "Merit",
+      "count": 3
+    },
+    {
+      "archive": "Distinction",
+      "predicted": "Distinction",
+      "count": 8
+    },
+    {
+      "archive": "Pass",
+      "predicted": "Pass",
+      "count": 1
+    },
+    {
+      "archive": "Pass",
+      "predicted": "Distinction",
+      "count": 1
+    },
+    {
+      "archive": "Merit",
+      "predicted": "Merit",
+      "count": 4
+    },
+    {
+      "archive": "Not yet",
+      "predicted": "Pass",
+      "count": 1
+    },
+    {
+      "archive": "Merit",
+      "predicted": "Pass",
+      "count": 1
+    },
+    {
+      "archive": "Merit",
+      "predicted": null,
+      "count": 1
+    },
+    {
+      "archive": "Pass",
+      "predicted": "Not yet",
+      "count": 2
+    }
+  ]
+}

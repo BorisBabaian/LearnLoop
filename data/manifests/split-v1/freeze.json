@@ -1,0 +1,53 @@
+{
+  "local_sha256": {
+    "challenge.inputs.jsonl": "369d9db11bf5e4a33ccb9e4685c06a18abc6501ed46025b6c7383d1fd84216f5",
+    "challenge.targets.jsonl": "07644473259f1352ff0be3995d206477dca2d2dc6b4ff0728e7d07bb6c312ad5",
+    "dev.inputs.jsonl": "af2f90a0c876643d0a1104a4aad96fcff9d0a6050b580cc4f0d60613f1fd48a4",
+    "dev.targets.jsonl": "6a888d1dfbddd7ce929c38b854d83cd1d75a13b014410c28545f0c0ca4000596",
+    "test.inputs.jsonl": "064d56cf02890ca13a8dfdff97605c4508e74659cb9b8a41efff614f05be091e",
+    "test.targets.jsonl": "4a5c3390d8d0c95d6922d9e2c76e724eaaf54050dc529c4533e721884b4c3ced",
+    "train.inputs.jsonl": "442ff28dfeb1df93b979a2b4b3fb9701e5742a4d7e412a599e70f1379ccb46a4",
+    "train.targets.jsonl": "b221afb4b4a63dced49693819a1c37d99339b5b53a9ea8ec2c59ed8ea6796c6b"
+  },
+  "manifest_sha256": {
+    "challenge.json": "04e749ee700641322b758ab1f302445b76783953fd637cc387845a43d6f7a400",
+    "challenge_screening.json": "d3614558f8d72784bb70f3bf6022d2fa3f698020f29b818056b4f8c6a39f43ce",
+    "demo.json": "c46ff81ffeae4d10a1e4b733e7cdca4aeabfda7751cb69af7532b42f20339ff1",
+    "dev.json": "0bf4830e5f5d4025166ceca6499357f2c74614e926e48d06daae6be982205a08",
+    "evaluation_protocol.md": "8e14f535bb8594229cc1bab1467d6d5466435e46595b2f0d14100d254a71a064",
+    "pilot_proxy.json": "b8a20008ec40f9b2c3cc7a6dfc770eeffb06661f5c438fc4fd60e4c2d983aafe",
+    "summary.json": "9dc56a9fbe2de397f93a06013f2d3c22cd4af1b8e21e7312b5d07ba57ff74ce2",
+    "summary.md": "57237a8ae8643e1f687164e038484c7684f1fddf0408914eead5b9a5086bdf87",
+    "test.json": "cebd9238cd62e284a65041cd5400712c0291db510542951a3b171e070cf3b725",
+    "train.json": "1ef854d9d623d648419256a32a29c7bc93f74744991a8828c5bd7f95e07ddb31"
+  },
+  "policy": "Never overwrite. Changed membership after result access requires a new protocol; original results remain reportable.",
+  "previous_versions": [],
+  "protocol_note": "",
+  "request": {
+    "config": {
+      "course": "AN",
+      "course_reason": "AN has the largest valid human main-candidate count in the audited source (539); no model performance used.",
+      "demo_examples": 3,
+      "dev_fraction_of_remaining_groups": 0.25,
+      "min_train_examples_per_class": 5,
+      "min_train_examples_per_criterion": 20,
+      "seed": 1729,
+      "test_group_fraction": 0.2,
+      "version": "split-v1"
+    },
+    "grouping_version": "student-fulltext-whitespace-components-v1",
+    "preparation_version": "data-audit-1",
+    "prepared_checksums": {
+      "metadata.json": "f9129474f29a6a7bfc4218edd31e01096fae20cb7ad657d8782e2a398befdf27",
+      "quarantine.json": "20fa69a7730667fe61a20c4e9e35ce1f623289d272d1846bd76d8c5dcea75187",
+      "records.jsonl": "c0ac621e63c286a4db19a7a155cb31c2e0d7b578374d6d8c113b90d80fd59581",
+      "source_README.md": "33e3a2e9f4efa8be1181d34b2b27d16fee64ce8c3af32cdc4659cacf010d9bb9",
+      "subsets.json": "8fd83510284611687ab8dc18e356cc9cf4d24e80ff4e20e1152db1458a40c46a"
+    },
+    "protocol_sha256": "8e14f535bb8594229cc1bab1467d6d5466435e46595b2f0d14100d254a71a064",
+    "source_hash": "0b08f019e3c3a24efafd788e363a4dd86eac0f6bdfecdac7cf481378eebb4129",
+    "split_policy_version": "group-split-1"
+  },
+  "test_manifest_sha256": "cebd9238cd62e284a65041cd5400712c0291db510542951a3b171e070cf3b725"
+}

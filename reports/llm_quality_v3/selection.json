@@ -1,0 +1,8 @@
+{
+  "condition": null,
+  "config": null,
+  "eligible": [],
+  "tuning_metrics_sha256": "435c4cd3a652eda33e9558b061b94034f1966ca41610312b542d0ae2cefef3fc",
+  "selected_before_confirmation": true,
+  "test_data_used": false
+}

@@ -1,0 +1,95 @@
+{
+  "status": "installed_and_pinned",
+  "runtime_version": "0.40.21",
+  "runtime_url": "https://github.com/ollama/ollama/releases/download/v0.40.21/ollama-darwin.tgz",
+  "published_runtime_sha256": "f6eb3742fafa6ed9bfe337ddcb8047a4fc369bb75f4eb4097761624e19c012ac",
+  "checksum_source": "https://github.com/ollama/ollama/releases/expanded_assets/v0.40.21",
+  "pre_install_resources": {
+    "checked_at": "2026-12-05T21:15:10.805219+00:00",
+    "platform": "Darwin",
+    "physical_memory_bytes": 17179869184,
+    "memory_pressure_free_percent": 38,
+    "memory_note": "macOS pressure indicator, not guaranteed model-available RAM; free pages alone are misleading",
+    "disk_free_bytes": 11722612736,
+    "disk_total_bytes": 494384795648,
+    "ollama_cli_found": false,
+    "ollama_app_found": false,
+    "default_model_directory_exists": false,
+    "server_version": null,
+    "installed_models": null,
+    "server_error": "connection_refused",
+    "source_reviewed_server_versions": [
+      "0.40.21"
+    ],
+    "downloads_performed": false,
+    "generation_performed": false
+  },
+  "scope": "project-local CLI/runtime and one model; no login startup or global PATH change",
+  "model": "qwen2.5:1.5b-instruct-q4_K_M",
+  "model_license": "Apache-2.0",
+  "prompt_version": "learnloop-rubric-v1",
+  "context_budget_change_reason": "Full L1/L2 plus five-criterion reserved dev input exceed old conservative byte estimate; 12288 fixed before live generation, no truncation.",
+  "runtime_sha256": "f6eb3742fafa6ed9bfe337ddcb8047a4fc369bb75f4eb4097761624e19c012ac",
+  "runtime_checksum_verified": true,
+  "runtime_directory": "artifacts/ollama/runtime/0.40.21",
+  "runtime_unpacked_bytes": 622078237,
+  "installed_at": "2026-12-06T00:25:38.055012+03:00",
+  "server_version": "0.40.21",
+  "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+  "weights_sha256": "183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4",
+  "weights_file_hash_verified": true,
+  "quantization": "Q4_K_M",
+  "model_size_bytes": 986061892,
+  "chat_template_sha256": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+  "context_length": 32768,
+  "cloud_enabled": false,
+  "listen_address": "127.0.0.1:11434",
+  "model_directory": "artifacts/ollama/models",
+  "global_path_changed": false,
+  "login_startup_added": false,
+  "test_data_used": false,
+  "active_prompt_version": "learnloop-rubric-v2",
+  "models_downloaded": 1,
+  "download_performed": true,
+  "post_install_resources": {
+    "checked_at": "2026-12-05T21:33:47.992220+00:00",
+    "platform": "Darwin",
+    "physical_memory_bytes": 17179869184,
+    "memory_pressure_free_percent": 47,
+    "memory_note": "macOS pressure indicator, not guaranteed model-available RAM; free pages alone are misleading",
+    "disk_free_bytes": 10063376384,
+    "disk_total_bytes": 494384795648,
+    "ollama_cli_found": false,
+    "project_runtime_found": true,
+    "project_model_directory_exists": true,
+    "ollama_app_found": false,
+    "default_model_directory_exists": false,
+    "server_version": "0.40.21",
+    "installed_models": [
+      {
+        "name": "qwen2.5:1.5b-instruct-q4_K_M",
+        "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+        "size": 986061892,
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "1.5B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 32768,
+          "embedding_length": 1536,
+          "runner": "ggml"
+        }
+      }
+    ],
+    "server_error": null,
+    "source_reviewed_server_versions": [
+      "0.40.21"
+    ],
+    "downloads_performed": false,
+    "generation_performed": false
+  }
+}

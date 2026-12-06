@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "missing_material",
+  "submission_id": "legacy-missing_material",
+  "text": "Table A shows a 20 percent increase, so option B is best. Its benefit exceeds its cost.",
+  "text_hash": "35eeed91bdba809767d786c25c6c1f509967ea59acee31ae92c4c9abfb6b3780",
+  "assignment_id": "legacy-unversioned",
+  "prompt": "Verify the correctness of the recommendation, reasoning and numerical evidence against Table A. Table A is NOT supplied. Each rubric criterion explicitly requires checking that table, not just evaluating writing style.",
+  "rubric_version": "legacy-unversioned",
+  "rubric_hash": "1336418459cd471cdd35f0b42836a97cb76b5d9b96c963b024adfeba607c285a",
+  "criteria": [
+    {
+      "criterion": "position",
+      "name": "position",
+      "descriptors": [
+        {
+          "band": 1,
+          "descriptor": "Band 1: after checking the unavailable Table A, the student makes a comparison contradicted by its values."
+        },
+        {
+          "band": 2,
+          "descriptor": "Band 2: after checking the unavailable Table A, the student makes a partly incorrect comparison of its values."
+        },
+        {
+          "band": 3,
+          "descriptor": "Band 3: after checking the unavailable Table A, the student makes a mostly correct comparison of its values."
+        },
+        {
+          "band": 4,
+          "descriptor": "Band 4: after checking the unavailable Table A, the student makes a completely correct comparison of its values."
+        }
+      ]
+    },
+    {
+      "criterion": "reasoning",
+      "name": "reasoning",
+      "descriptors": [
+        {
+          "band": 1,
+          "descriptor": "Band 1: after checking the unavailable Table A, the student makes a comparison contradicted by its values."
+        },
+        {
+          "band": 2,
+          "descriptor": "Band 2: after checking the unavailable Table A, the student makes a partly incorrect comparison of its values."
+        },
+        {
+          "band": 3,
+          "descriptor": "Band 3: after checking the unavailable Table A, the student makes a mostly correct comparison of its values."
+        },
+        {
+          "band": 4,
+          "descriptor": "Band 4: after checking the unavailable Table A, the student makes a completely correct comparison of its values."
+        }
+      ]
+    },
+    {
+      "criterion": "evidence",
+      "name": "evidence",
+      "descriptors": [
+        {
+          "band": 1,
+          "descriptor": "Band 1: after checking the unavailable Table A, the student makes a comparison contradicted by its values."
+        },
+        {
+          "band": 2,
+          "descriptor": "Band 2: after checking the unavailable Table A, the student makes a partly incorrect comparison of its values."
+        },
+        {
+          "band": 3,
+          "descriptor": "Band 3: after checking the unavailable Table A, the student makes a mostly correct comparison of its values."
+        },
+        {
+          "band": 4,
+          "descriptor": "Band 4: after checking the unavailable Table A, the student makes a completely correct comparison of its values."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$id": "urn:learnloop:contracts:1.2.0:ReviewFinalize",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "expected_revision": {
+      "minimum": 0,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "human_feedback_confirmed": {
+      "title": "Human Feedback Confirmed",
+      "type": "boolean"
+    },
+    "idempotency_key": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Idempotency Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "idempotency_key",
+    "expected_revision",
+    "human_feedback_confirmed"
+  ],
+  "title": "ReviewFinalize",
+  "type": "object"
+}

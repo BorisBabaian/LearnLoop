@@ -9,3 +9,25 @@
 /data/raw/
 /data/local/
 /runs/
+
+# Python development environment
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Machine-specific diagnostic report
+/environment_check.txt
+
+# Build outputs and local runtime state
+build/
+dist/
+*.egg-info/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+/artifacts/*
+!/artifacts/.gitkeep
+/reports/local/

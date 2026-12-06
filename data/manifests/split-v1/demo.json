@@ -1,0 +1,44 @@
+[
+  {
+    "course": "AN",
+    "group_id": "g-35253c4e9df2a1b738eec66110cacf6c10291302d1b8bd783e30970d2f84b942",
+    "inclusion_reason": "validated_human_archive_main_candidate",
+    "preparation_version": "data-audit-1",
+    "row_ref": "submissions:759",
+    "seed": 1729,
+    "source_hash": "0b08f019e3c3a24efafd788e363a4dd86eac0f6bdfecdac7cf481378eebb4129",
+    "split_version": "split-v1",
+    "student_id": "U158417",
+    "submission_id": "S4896247",
+    "text_group": "18d4e027453497a2631f638a818c2c9b1387b0dd7d3ba54d57995ca9253182c5",
+    "text_hash": "18d4e027453497a2631f638a818c2c9b1387b0dd7d3ba54d57995ca9253182c5"
+  },
+  {
+    "course": "AN",
+    "group_id": "g-820949d69f259f4c10e62ccab5c99b27897f0a93055eab82e3ffef32e190759b",
+    "inclusion_reason": "validated_human_archive_main_candidate",
+    "preparation_version": "data-audit-1",
+    "row_ref": "submissions:837",
+    "seed": 1729,
+    "source_hash": "0b08f019e3c3a24efafd788e363a4dd86eac0f6bdfecdac7cf481378eebb4129",
+    "split_version": "split-v1",
+    "student_id": "U918944",
+    "submission_id": "S8168094",
+    "text_group": "2c263ba3de151bcaf6a9b0e623c0312065b0b416a01b0de5700c0b7a023ef74c",
+    "text_hash": "9bde22afd1e7e3cd18801fa186e0458dba524d2ef394165bfb5c79ff4c8ed4db"
+  },
+  {
+    "course": "AN",
+    "group_id": "g-2e71749adb8d2814cd25321a4ee77e92583ba02eda8a68690af8465f648b3a32",
+    "inclusion_reason": "validated_human_archive_main_candidate",
+    "preparation_version": "data-audit-1",
+    "row_ref": "submissions:1679",
+    "seed": 1729,
+    "source_hash": "0b08f019e3c3a24efafd788e363a4dd86eac0f6bdfecdac7cf481378eebb4129",
+    "split_version": "split-v1",
+    "student_id": "U849136",
+    "submission_id": "S2511872",
+    "text_group": "40b7a2c2245709a7c13b32a7e7de89d243c225d585fb2ac16cf6fc8c2370c632",
+    "text_hash": "40b7a2c2245709a7c13b32a7e7de89d243c225d585fb2ac16cf6fc8c2370c632"
+  }
+]

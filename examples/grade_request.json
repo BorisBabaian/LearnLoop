@@ -1,0 +1,87 @@
+{
+  "text": "Compare retention using randomly assigned groups. In this synthetic example, 72 of 100 learners returned in the treatment group and 61 of 100 in control. The difference is 11 percentage points. Check missing observations and uncertainty before recommending rollout.",
+  "assignment": {
+    "title": "Synthetic API smoke example",
+    "prompt": "Explain a retention comparison and its limitations."
+  },
+  "rubric": [
+    {
+      "criterion": "position",
+      "name": "Position",
+      "levels": [
+        {
+          "band": 1,
+          "label": "1",
+          "descriptor": "No clear answer"
+        },
+        {
+          "band": 2,
+          "label": "2",
+          "descriptor": "Partial answer"
+        },
+        {
+          "band": 3,
+          "label": "3",
+          "descriptor": "Supported answer"
+        },
+        {
+          "band": 4,
+          "label": "4",
+          "descriptor": "Supported answer with limitations"
+        }
+      ]
+    },
+    {
+      "criterion": "reasoning",
+      "name": "Reasoning",
+      "levels": [
+        {
+          "band": 1,
+          "label": "1",
+          "descriptor": "No clear answer"
+        },
+        {
+          "band": 2,
+          "label": "2",
+          "descriptor": "Partial answer"
+        },
+        {
+          "band": 3,
+          "label": "3",
+          "descriptor": "Supported answer"
+        },
+        {
+          "band": 4,
+          "label": "4",
+          "descriptor": "Supported answer with limitations"
+        }
+      ]
+    },
+    {
+      "criterion": "evidence",
+      "name": "Evidence",
+      "levels": [
+        {
+          "band": 1,
+          "label": "1",
+          "descriptor": "No clear answer"
+        },
+        {
+          "band": 2,
+          "label": "2",
+          "descriptor": "Partial answer"
+        },
+        {
+          "band": 3,
+          "label": "3",
+          "descriptor": "Supported answer"
+        },
+        {
+          "band": 4,
+          "label": "4",
+          "descriptor": "Supported answer with limitations"
+        }
+      ]
+    }
+  ]
+}

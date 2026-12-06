@@ -1,0 +1,636 @@
+{
+  "scope": "tuning",
+  "test_data_used": false,
+  "target_hashes": {
+    "dev.json": "0bf4830e5f5d4025166ceca6499357f2c74614e926e48d06daae6be982205a08",
+    "dev.targets.jsonl": "6a888d1dfbddd7ce929c38b854d83cd1d75a13b014410c28545f0c0ca4000596"
+  },
+  "prediction_hashes": {
+    "Q-controls": "6655341e5af8efbf4defc5a4af37f6fbde81b997f8a2cebd98845971eb81badb",
+    "Q-tuning": "ba0f3715dd96864e1156e99ba972f2e51934b143288885804ac4089393bbb1f3",
+    "R-controls": "0947beae44a34c217d409a01d83e74543c36e89b5124683263276d0f3ff6881a",
+    "R-tuning": "10318c7cb68ee6b91de67bc523282103850e1bc01e1c0a9883c8ea0ca2b8e805",
+    "S-controls": "c8bdf2c43d305b440504f4efcc1a0253fc8403196d1fada5c69c5e341b99c705",
+    "S-tuning": "be57b08b3342fa763f68dfa67e82ea1ef8f2d2e919921cd440593d144bed0504",
+    "G-demo.json": "c8b70f1ab077794c10fb0347991cf4c8a9be0fe1d43515057e03718f9ff2ae50",
+    "G-additional.json": "0193cadfd1a550617d44284f6a00204b4db7e8c7c99b337b428551823ef34974"
+  },
+  "conditions": {
+    "Q": {
+      "metrics": {
+        "works": 12,
+        "valid_works": 12,
+        "band_matches": 4,
+        "band_accuracy_all": 0.3333333333333333,
+        "band_accuracy_valid": 0.3333333333333333,
+        "coverage": 1.0,
+        "failure_reasons": {},
+        "criterion_accuracy_all": 0.42857142857142855,
+        "criterion_opportunities": 49,
+        "criteria": {
+          "evidence": {
+            "opportunities": 12,
+            "valid_pairs": 12,
+            "matches": 4,
+            "absolute_error_sum": 10,
+            "accuracy_all": 0.3333333333333333,
+            "coverage": 1.0,
+            "mae_valid": 0.8333333333333334
+          },
+          "independent_thinking": {
+            "opportunities": 3,
+            "valid_pairs": 3,
+            "matches": 1,
+            "absolute_error_sum": 3,
+            "accuracy_all": 0.3333333333333333,
+            "coverage": 1.0,
+            "mae_valid": 1.0
+          },
+          "language": {
+            "opportunities": 4,
+            "valid_pairs": 4,
+            "matches": 3,
+            "absolute_error_sum": 1,
+            "accuracy_all": 0.75,
+            "coverage": 1.0,
+            "mae_valid": 0.25
+          },
+          "position": {
+            "opportunities": 11,
+            "valid_pairs": 11,
+            "matches": 6,
+            "absolute_error_sum": 5,
+            "accuracy_all": 0.5454545454545454,
+            "coverage": 1.0,
+            "mae_valid": 0.45454545454545453
+          },
+          "reasoning": {
+            "opportunities": 12,
+            "valid_pairs": 12,
+            "matches": 5,
+            "absolute_error_sum": 8,
+            "accuracy_all": 0.4166666666666667,
+            "coverage": 1.0,
+            "mae_valid": 0.6666666666666666
+          },
+          "structure": {
+            "opportunities": 7,
+            "valid_pairs": 7,
+            "matches": 2,
+            "absolute_error_sum": 5,
+            "accuracy_all": 0.2857142857142857,
+            "coverage": 1.0,
+            "mae_valid": 0.7142857142857143
+          }
+        }
+      },
+      "operational": {
+        "works": 12,
+        "full_grades": 12,
+        "rejected": 0,
+        "scored_criteria": 49,
+        "criterion_opportunities": 49,
+        "abstained_criteria": 0,
+        "verified_quotes": 58,
+        "raw_quote_errors": 0,
+        "generation_attempts": 12,
+        "median_latency_ms_accepted": 26339.47258297121,
+        "model_fee_usd": null,
+        "input_tokens": 13914,
+        "output_tokens": 3798
+      },
+      "criterion_bias_valid": {
+        "evidence": {
+          "n": 12,
+          "mean_signed_error": -0.6666666666666666,
+          "mae": 0.8333333333333334
+        },
+        "independent_thinking": {
+          "n": 3,
+          "mean_signed_error": -1.0,
+          "mae": 1.0
+        },
+        "language": {
+          "n": 4,
+          "mean_signed_error": -0.25,
+          "mae": 0.25
+        },
+        "position": {
+          "n": 11,
+          "mean_signed_error": -0.45454545454545453,
+          "mae": 0.45454545454545453
+        },
+        "reasoning": {
+          "n": 12,
+          "mean_signed_error": -0.16666666666666666,
+          "mae": 0.6666666666666666
+        },
+        "structure": {
+          "n": 7,
+          "mean_signed_error": -0.42857142857142855,
+          "mae": 0.7142857142857143
+        }
+      },
+      "mae_valid": 0.6530612244897959,
+      "confusion": [
+        {
+          "archive": "Distinction",
+          "predicted": "Merit",
+          "count": 6
+        },
+        {
+          "archive": "Distinction",
+          "predicted": "Pass",
+          "count": 1
+        },
+        {
+          "archive": "Merit",
+          "predicted": "Merit",
+          "count": 1
+        },
+        {
+          "archive": "Not yet",
+          "predicted": "Not yet",
+          "count": 2
+        },
+        {
+          "archive": "Pass",
+          "predicted": "Merit",
+          "count": 1
+        },
+        {
+          "archive": "Pass",
+          "predicted": "Pass",
+          "count": 1
+        }
+      ],
+      "latency_all_outcomes": {
+        "n": 12,
+        "median_ms": 26345.815458509605
+      }
+    },
+    "R": {
+      "metrics": {
+        "works": 12,
+        "valid_works": 12,
+        "band_matches": 4,
+        "band_accuracy_all": 0.3333333333333333,
+        "band_accuracy_valid": 0.3333333333333333,
+        "coverage": 1.0,
+        "failure_reasons": {},
+        "criterion_accuracy_all": 0.40816326530612246,
+        "criterion_opportunities": 49,
+        "criteria": {
+          "evidence": {
+            "opportunities": 12,
+            "valid_pairs": 12,
+            "matches": 2,
+            "absolute_error_sum": 11,
+            "accuracy_all": 0.16666666666666666,
+            "coverage": 1.0,
+            "mae_valid": 0.9166666666666666
+          },
+          "independent_thinking": {
+            "opportunities": 3,
+            "valid_pairs": 3,
+            "matches": 1,
+            "absolute_error_sum": 3,
+            "accuracy_all": 0.3333333333333333,
+            "coverage": 1.0,
+            "mae_valid": 1.0
+          },
+          "language": {
+            "opportunities": 4,
+            "valid_pairs": 4,
+            "matches": 3,
+            "absolute_error_sum": 1,
+            "accuracy_all": 0.75,
+            "coverage": 1.0,
+            "mae_valid": 0.25
+          },
+          "position": {
+            "opportunities": 11,
+            "valid_pairs": 11,
+            "matches": 7,
+            "absolute_error_sum": 4,
+            "accuracy_all": 0.6363636363636364,
+            "coverage": 1.0,
+            "mae_valid": 0.36363636363636365
+          },
+          "reasoning": {
+            "opportunities": 12,
+            "valid_pairs": 12,
+            "matches": 5,
+            "absolute_error_sum": 8,
+            "accuracy_all": 0.4166666666666667,
+            "coverage": 1.0,
+            "mae_valid": 0.6666666666666666
+          },
+          "structure": {
+            "opportunities": 7,
+            "valid_pairs": 7,
+            "matches": 2,
+            "absolute_error_sum": 5,
+            "accuracy_all": 0.2857142857142857,
+            "coverage": 1.0,
+            "mae_valid": 0.7142857142857143
+          }
+        }
+      },
+      "operational": {
+        "works": 12,
+        "full_grades": 12,
+        "rejected": 0,
+        "scored_criteria": 49,
+        "criterion_opportunities": 49,
+        "abstained_criteria": 0,
+        "verified_quotes": 80,
+        "raw_quote_errors": 0,
+        "generation_attempts": 12,
+        "median_latency_ms_accepted": 27595.67195805721,
+        "model_fee_usd": null,
+        "input_tokens": 18150,
+        "output_tokens": 4090
+      },
+      "criterion_bias_valid": {
+        "evidence": {
+          "n": 12,
+          "mean_signed_error": -0.5833333333333334,
+          "mae": 0.9166666666666666
+        },
+        "independent_thinking": {
+          "n": 3,
+          "mean_signed_error": -1.0,
+          "mae": 1.0
+        },
+        "language": {
+          "n": 4,
+          "mean_signed_error": -0.25,
+          "mae": 0.25
+        },
+        "position": {
+          "n": 11,
+          "mean_signed_error": -0.36363636363636365,
+          "mae": 0.36363636363636365
+        },
+        "reasoning": {
+          "n": 12,
+          "mean_signed_error": -0.16666666666666666,
+          "mae": 0.6666666666666666
+        },
+        "structure": {
+          "n": 7,
+          "mean_signed_error": -0.42857142857142855,
+          "mae": 0.7142857142857143
+        }
+      },
+      "mae_valid": 0.6530612244897959,
+      "confusion": [
+        {
+          "archive": "Distinction",
+          "predicted": "Merit",
+          "count": 6
+        },
+        {
+          "archive": "Distinction",
+          "predicted": "Pass",
+          "count": 1
+        },
+        {
+          "archive": "Merit",
+          "predicted": "Merit",
+          "count": 1
+        },
+        {
+          "archive": "Not yet",
+          "predicted": "Not yet",
+          "count": 2
+        },
+        {
+          "archive": "Pass",
+          "predicted": "Merit",
+          "count": 1
+        },
+        {
+          "archive": "Pass",
+          "predicted": "Pass",
+          "count": 1
+        }
+      ],
+      "latency_all_outcomes": {
+        "n": 12,
+        "median_ms": 27605.287229525857
+      }
+    },
+    "S": {
+      "metrics": {
+        "works": 12,
+        "valid_works": 12,
+        "band_matches": 8,
+        "band_accuracy_all": 0.6666666666666666,
+        "band_accuracy_valid": 0.6666666666666666,
+        "coverage": 1.0,
+        "failure_reasons": {},
+        "criterion_accuracy_all": 0.5306122448979592,
+        "criterion_opportunities": 49,
+        "criteria": {
+          "evidence": {
+            "opportunities": 12,
+            "valid_pairs": 12,
+            "matches": 5,
+            "absolute_error_sum": 7,
+            "accuracy_all": 0.4166666666666667,
+            "coverage": 1.0,
+            "mae_valid": 0.5833333333333334
+          },
+          "independent_thinking": {
+            "opportunities": 3,
+            "valid_pairs": 3,
+            "matches": 1,
+            "absolute_error_sum": 2,
+            "accuracy_all": 0.3333333333333333,
+            "coverage": 1.0,
+            "mae_valid": 0.6666666666666666
+          },
+          "language": {
+            "opportunities": 4,
+            "valid_pairs": 4,
+            "matches": 3,
+            "absolute_error_sum": 1,
+            "accuracy_all": 0.75,
+            "coverage": 1.0,
+            "mae_valid": 0.25
+          },
+          "position": {
+            "opportunities": 11,
+            "valid_pairs": 11,
+            "matches": 7,
+            "absolute_error_sum": 4,
+            "accuracy_all": 0.6363636363636364,
+            "coverage": 1.0,
+            "mae_valid": 0.36363636363636365
+          },
+          "reasoning": {
+            "opportunities": 12,
+            "valid_pairs": 12,
+            "matches": 8,
+            "absolute_error_sum": 6,
+            "accuracy_all": 0.6666666666666666,
+            "coverage": 1.0,
+            "mae_valid": 0.5
+          },
+          "structure": {
+            "opportunities": 7,
+            "valid_pairs": 7,
+            "matches": 2,
+            "absolute_error_sum": 7,
+            "accuracy_all": 0.2857142857142857,
+            "coverage": 1.0,
+            "mae_valid": 1.0
+          }
+        }
+      },
+      "operational": {
+        "works": 12,
+        "full_grades": 12,
+        "rejected": 0,
+        "scored_criteria": 49,
+        "criterion_opportunities": 49,
+        "abstained_criteria": 0,
+        "verified_quotes": 80,
+        "raw_quote_errors": 0,
+        "generation_attempts": 12,
+        "median_latency_ms_accepted": 28066.853562486358,
+        "model_fee_usd": null,
+        "input_tokens": 16482,
+        "output_tokens": 5099
+      },
+      "criterion_bias_valid": {
+        "evidence": {
+          "n": 12,
+          "mean_signed_error": -0.08333333333333333,
+          "mae": 0.5833333333333334
+        },
+        "independent_thinking": {
+          "n": 3,
+          "mean_signed_error": -0.6666666666666666,
+          "mae": 0.6666666666666666
+        },
+        "language": {
+          "n": 4,
+          "mean_signed_error": -0.25,
+          "mae": 0.25
+        },
+        "position": {
+          "n": 11,
+          "mean_signed_error": 0.0,
+          "mae": 0.36363636363636365
+        },
+        "reasoning": {
+          "n": 12,
+          "mean_signed_error": 0.3333333333333333,
+          "mae": 0.5
+        },
+        "structure": {
+          "n": 7,
+          "mean_signed_error": -0.14285714285714285,
+          "mae": 1.0
+        }
+      },
+      "mae_valid": 0.5510204081632653,
+      "confusion": [
+        {
+          "archive": "Distinction",
+          "predicted": "Distinction",
+          "count": 4
+        },
+        {
+          "archive": "Distinction",
+          "predicted": "Merit",
+          "count": 3
+        },
+        {
+          "archive": "Merit",
+          "predicted": "Merit",
+          "count": 1
+        },
+        {
+          "archive": "Not yet",
+          "predicted": "Not yet",
+          "count": 2
+        },
+        {
+          "archive": "Pass",
+          "predicted": "Distinction",
+          "count": 1
+        },
+        {
+          "archive": "Pass",
+          "predicted": "Pass",
+          "count": 1
+        }
+      ],
+      "latency_all_outcomes": {
+        "n": 12,
+        "median_ms": 28075.247604516335
+      }
+    },
+    "G": {
+      "metrics": {
+        "works": 12,
+        "valid_works": 6,
+        "band_matches": 2,
+        "band_accuracy_all": 0.16666666666666666,
+        "band_accuracy_valid": 0.3333333333333333,
+        "coverage": 0.5,
+        "failure_reasons": {
+          "rejected": 6
+        },
+        "criterion_accuracy_all": 0.24489795918367346,
+        "criterion_opportunities": 49,
+        "criteria": {
+          "evidence": {
+            "opportunities": 12,
+            "valid_pairs": 6,
+            "matches": 2,
+            "absolute_error_sum": 5,
+            "accuracy_all": 0.16666666666666666,
+            "coverage": 0.5,
+            "mae_valid": 0.8333333333333334
+          },
+          "independent_thinking": {
+            "opportunities": 3,
+            "valid_pairs": 3,
+            "matches": 1,
+            "absolute_error_sum": 3,
+            "accuracy_all": 0.3333333333333333,
+            "coverage": 1.0,
+            "mae_valid": 1.0
+          },
+          "language": {
+            "opportunities": 4,
+            "valid_pairs": 1,
+            "matches": 1,
+            "absolute_error_sum": 0,
+            "accuracy_all": 0.25,
+            "coverage": 0.25,
+            "mae_valid": 0.0
+          },
+          "position": {
+            "opportunities": 11,
+            "valid_pairs": 6,
+            "matches": 4,
+            "absolute_error_sum": 2,
+            "accuracy_all": 0.36363636363636365,
+            "coverage": 0.5454545454545454,
+            "mae_valid": 0.3333333333333333
+          },
+          "reasoning": {
+            "opportunities": 12,
+            "valid_pairs": 6,
+            "matches": 2,
+            "absolute_error_sum": 4,
+            "accuracy_all": 0.16666666666666666,
+            "coverage": 0.5,
+            "mae_valid": 0.6666666666666666
+          },
+          "structure": {
+            "opportunities": 7,
+            "valid_pairs": 4,
+            "matches": 2,
+            "absolute_error_sum": 2,
+            "accuracy_all": 0.2857142857142857,
+            "coverage": 0.5714285714285714,
+            "mae_valid": 0.5
+          }
+        }
+      },
+      "operational": {
+        "works": 12,
+        "full_grades": 6,
+        "rejected": 6,
+        "scored_criteria": 26,
+        "criterion_opportunities": 49,
+        "abstained_criteria": 0,
+        "verified_quotes": 45,
+        "raw_quote_errors": 34,
+        "generation_attempts": 19,
+        "median_latency_ms_accepted": 25931.301874981727,
+        "model_fee_usd": null,
+        "input_tokens": 22106,
+        "output_tokens": 5808
+      },
+      "criterion_bias_valid": {
+        "evidence": {
+          "n": 6,
+          "mean_signed_error": -0.8333333333333334,
+          "mae": 0.8333333333333334
+        },
+        "independent_thinking": {
+          "n": 3,
+          "mean_signed_error": -1.0,
+          "mae": 1.0
+        },
+        "language": {
+          "n": 1,
+          "mean_signed_error": 0.0,
+          "mae": 0.0
+        },
+        "position": {
+          "n": 6,
+          "mean_signed_error": -0.3333333333333333,
+          "mae": 0.3333333333333333
+        },
+        "reasoning": {
+          "n": 6,
+          "mean_signed_error": -0.6666666666666666,
+          "mae": 0.6666666666666666
+        },
+        "structure": {
+          "n": 4,
+          "mean_signed_error": -0.5,
+          "mae": 0.5
+        }
+      },
+      "mae_valid": 0.6153846153846154,
+      "confusion": [
+        {
+          "archive": "Distinction",
+          "predicted": "Merit",
+          "count": 3
+        },
+        {
+          "archive": "Distinction",
+          "predicted": "Pass",
+          "count": 1
+        },
+        {
+          "archive": "Distinction",
+          "predicted": "rejected",
+          "count": 3
+        },
+        {
+          "archive": "Merit",
+          "predicted": "rejected",
+          "count": 1
+        },
+        {
+          "archive": "Not yet",
+          "predicted": "Not yet",
+          "count": 2
+        },
+        {
+          "archive": "Pass",
+          "predicted": "rejected",
+          "count": 2
+        }
+      ],
+      "latency_all_outcomes": {
+        "n": 0,
+        "median_ms": null
+      }
+    }
+  },
+  "skipped": {},
+  "evaluated_at": "2026-12-05T23:16:01.526870+00:00"
+}

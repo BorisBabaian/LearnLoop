@@ -1,0 +1,496 @@
+{
+  "source": "original condition G, fixed 12 development works; no new generation",
+  "test_data_used": false,
+  "accepted_band_matches": 2,
+  "works": 12,
+  "raw_score_matches_without_quote_gate": 4,
+  "note": "Counterfactual diagnosis only; rejected raw scores remain rejected in production and original metrics.",
+  "failure_partition": {
+    "matched": 2,
+    "score_and_quotes": 4,
+    "score_only": 4,
+    "quote_rejection_only": 2
+  },
+  "raw_quote_errors": 34,
+  "quote_error_types": {
+    "extra_comma_prefix": 23,
+    "other_nonverbatim": 9,
+    "case_changed": 2
+  },
+  "last_raw_score_bias": {
+    "position": {
+      "n": 11,
+      "mean_signed_error": -0.45454545454545453,
+      "below": 5,
+      "above": 0,
+      "equal": 6
+    },
+    "reasoning": {
+      "n": 12,
+      "mean_signed_error": -0.16666666666666666,
+      "below": 5,
+      "above": 2,
+      "equal": 5
+    },
+    "evidence": {
+      "n": 12,
+      "mean_signed_error": -0.8333333333333334,
+      "below": 8,
+      "above": 0,
+      "equal": 4
+    },
+    "independent_thinking": {
+      "n": 3,
+      "mean_signed_error": -1.0,
+      "below": 2,
+      "above": 0,
+      "equal": 1
+    },
+    "structure": {
+      "n": 7,
+      "mean_signed_error": -0.42857142857142855,
+      "below": 4,
+      "above": 1,
+      "equal": 2
+    },
+    "language": {
+      "n": 4,
+      "mean_signed_error": -0.25,
+      "below": 1,
+      "above": 0,
+      "equal": 3
+    }
+  },
+  "target_band_counts": {
+    "Not yet": 2,
+    "Distinction": 7,
+    "Pass": 2,
+    "Merit": 1
+  },
+  "rubric_check": {
+    "all_input_targets_have_same_criteria": true,
+    "four_unique_levels_per_criterion": true,
+    "manual_observation": "S1202485 contains courier costs $19/$14 and an own-practice example; the model says case material is not used. Original rubric awards 3 for specific own-practice OR case details, not only case facts."
+  },
+  "cases": [
+    {
+      "submission_id": "S4896247",
+      "accepted_band": "Not yet",
+      "target_band": "Not yet",
+      "target_scores": {
+        "evidence": 2,
+        "independent_thinking": 1,
+        "position": 1,
+        "reasoning": 1,
+        "structure": 1
+      },
+      "last_raw_scores_diagnostic_only": {
+        "position": 1,
+        "reasoning": 1,
+        "evidence": 1,
+        "independent_thinking": 1,
+        "structure": 1
+      },
+      "last_raw_band_diagnostic_only": "Not yet",
+      "category": "matched",
+      "quote_errors": []
+    },
+    {
+      "submission_id": "S8168094",
+      "accepted_band": null,
+      "target_band": "Distinction",
+      "target_scores": {
+        "evidence": 3,
+        "position": 4,
+        "reasoning": 3,
+        "structure": 4
+      },
+      "last_raw_scores_diagnostic_only": {
+        "position": 3,
+        "reasoning": 3,
+        "evidence": 2,
+        "structure": 3
+      },
+      "last_raw_band_diagnostic_only": "Merit",
+      "category": "score_and_quotes",
+      "quote_errors": [
+        {
+          "attempt": 1,
+          "criterion": "position",
+          "kind": "extra_comma_prefix"
+        },
+        {
+          "attempt": 1,
+          "criterion": "reasoning",
+          "kind": "extra_comma_prefix"
+        },
+        {
+          "attempt": 1,
+          "criterion": "evidence",
+          "kind": "extra_comma_prefix"
+        },
+        {
+          "attempt": 1,
+          "criterion": "structure",
+          "kind": "extra_comma_prefix"
+        },
+        {
+          "attempt": 2,
+          "criterion": "position",
+          "kind": "extra_comma_prefix"
+        },
+        {
+          "attempt": 2,
+          "criterion": "reasoning",
+          "kind": "extra_comma_prefix"
+        },
+        {
+          "attempt": 2,
+          "criterion": "evidence",
+          "kind": "extra_comma_prefix"
+        },
+        {
+          "attempt": 2,
+          "criterion": "structure",
+          "kind": "extra_comma_prefix"
+        }
+      ]
+    },
+    {
+      "submission_id": "S2511872",
+      "accepted_band": "Not yet",
+      "target_band": "Not yet",
+      "target_scores": {
+        "evidence": 1,
+        "position": 2,
+        "reasoning": 1
+      },
+      "last_raw_scores_diagnostic_only": {
+        "position": 2,
+        "reasoning": 1,
+        "evidence": 1
+      },
+      "last_raw_band_diagnostic_only": "Not yet",
+      "category": "matched",
+      "quote_errors": []
+    },
+    {
+      "submission_id": "S1160177",
+      "accepted_band": null,
+      "target_band": "Distinction",
+      "target_scores": {
+        "evidence": 4,
+        "position": 4,
+        "reasoning": 4,
+        "structure": 4
+      },
+      "last_raw_scores_diagnostic_only": {
+        "position": 3,
+        "reasoning": 3,
+        "evidence": 2,
+        "structure": 3
+      },
+      "last_raw_band_diagnostic_only": "Merit",
+      "category": "score_and_quotes",
+      "quote_errors": [
+        {
+          "attempt": 1,
+          "criterion": "reasoning",
+          "kind": "other_nonverbatim"
+        },
+        {
+          "attempt": 1,
+          "criterion": "evidence",
+          "kind": "extra_comma_prefix"
+        },
+        {
+          "attempt": 2,
+          "criterion": "position",
+          "kind": "case_changed"
+        }
+      ]
+    },
+    {
+      "submission_id": "S1202485",
+      "accepted_band": "Pass",
+      "target_band": "Distinction",
+      "target_scores": {
+        "evidence": 4,
+        "independent_thinking": 4,
+        "position": 4,
+        "reasoning": 3,
+        "structure": 4
+      },
+      "last_raw_scores_diagnostic_only": {
+        "position": 3,
+        "reasoning": 2,
+        "evidence": 2,
+        "independent_thinking": 2,
+        "structure": 3
+      },
+      "last_raw_band_diagnostic_only": "Pass",
+      "category": "score_only",
+      "quote_errors": []
+    },
+    {
+      "submission_id": "S1285284",
+      "accepted_band": "Merit",
+      "target_band": "Distinction",
+      "target_scores": {
+        "evidence": 4,
+        "position": 4,
+        "reasoning": 4,
+        "structure": 4
+      },
+      "last_raw_scores_diagnostic_only": {
+        "position": 4,
+        "reasoning": 3,
+        "evidence": 3,
+        "structure": 3
+      },
+      "last_raw_band_diagnostic_only": "Merit",
+      "category": "score_only",
+      "quote_errors": []
+    },
+    {
+      "submission_id": "S1372328",
+      "accepted_band": "Merit",
+      "target_band": "Distinction",
+      "target_scores": {
+        "evidence": 2,
+        "independent_thinking": 4,
+        "position": 4,
+        "reasoning": 4,
+        "structure": 3
+      },
+      "last_raw_scores_diagnostic_only": {
+        "position": 3,
+        "reasoning": 3,
+        "evidence": 2,
+        "independent_thinking": 3,
+        "structure": 3
+      },
+      "last_raw_band_diagnostic_only": "Merit",
+      "category": "score_only",
+      "quote_errors": [
+        {
+          "attempt": 1,
+          "criterion": "independent_thinking",
+          "kind": "case_changed"
+        }
+      ]
+    },
+    {
+      "submission_id": "S1395663",
+      "accepted_band": null,
+      "target_band": "Pass",
+      "target_scores": {
+        "evidence": 2,
+        "language": 3,
+        "reasoning": 1
+      },
+      "last_raw_scores_diagnostic_only": {
+        "reasoning": 2,
+        "evidence": 1,
+        "language": 3
+      },
+      "last_raw_band_diagnostic_only": "Pass",
+      "category": "quote_rejection_only",
+      "quote_errors": [
+        {
+          "attempt": 1,
+          "criterion": "evidence",
+          "kind": "other_nonverbatim"
+        },
+        {
+          "attempt": 2,
+          "criterion": "evidence",
+          "kind": "other_nonverbatim"
+        }
+      ]
+    },
+    {
+      "submission_id": "S1576886",
+      "accepted_band": null,
+      "target_band": "Pass",
+      "target_scores": {
+        "evidence": 2,
+        "position": 3,
+        "reasoning": 1,
+        "structure": 2
+      },
+      "last_raw_scores_diagnostic_only": {
+        "position": 3,
+        "reasoning": 3,
+        "evidence": 2,
+        "structure": 3
+      },
+      "last_raw_band_diagnostic_only": "Merit",
+      "category": "score_and_quotes",
+      "quote_errors": [
+        {
+          "attempt": 1,
+          "criterion": "position",
+          "kind": "extra_comma_prefix"
+        },
+        {
+          "attempt": 1,
+          "criterion": "reasoning",
+          "kind": "extra_comma_prefix"
+        },
+        {
+          "attempt": 1,
+          "criterion": "evidence",
+          "kind": "extra_comma_prefix"
+        },
+        {
+          "attempt": 1,
+          "criterion": "structure",
+          "kind": "extra_comma_prefix"
+        },
+        {
+          "attempt": 2,
+          "criterion": "position",
+          "kind": "extra_comma_prefix"
+        },
+        {
+          "attempt": 2,
+          "criterion": "reasoning",
+          "kind": "extra_comma_prefix"
+        },
+        {
+          "attempt": 2,
+          "criterion": "evidence",
+          "kind": "extra_comma_prefix"
+        },
+        {
+          "attempt": 2,
+          "criterion": "structure",
+          "kind": "extra_comma_prefix"
+        }
+      ]
+    },
+    {
+      "submission_id": "S1796394",
+      "accepted_band": null,
+      "target_band": "Merit",
+      "target_scores": {
+        "evidence": 2,
+        "language": 3,
+        "position": 3,
+        "reasoning": 3
+      },
+      "last_raw_scores_diagnostic_only": {
+        "position": 3,
+        "reasoning": 3,
+        "evidence": 2,
+        "language": 3
+      },
+      "last_raw_band_diagnostic_only": "Merit",
+      "category": "quote_rejection_only",
+      "quote_errors": [
+        {
+          "attempt": 1,
+          "criterion": "reasoning",
+          "kind": "other_nonverbatim"
+        },
+        {
+          "attempt": 1,
+          "criterion": "evidence",
+          "kind": "other_nonverbatim"
+        },
+        {
+          "attempt": 2,
+          "criterion": "reasoning",
+          "kind": "other_nonverbatim"
+        },
+        {
+          "attempt": 2,
+          "criterion": "evidence",
+          "kind": "other_nonverbatim"
+        }
+      ]
+    },
+    {
+      "submission_id": "S1799018",
+      "accepted_band": "Merit",
+      "target_band": "Distinction",
+      "target_scores": {
+        "evidence": 4,
+        "language": 3,
+        "position": 4,
+        "reasoning": 4
+      },
+      "last_raw_scores_diagnostic_only": {
+        "position": 4,
+        "reasoning": 3,
+        "evidence": 3,
+        "language": 3
+      },
+      "last_raw_band_diagnostic_only": "Merit",
+      "category": "score_only",
+      "quote_errors": []
+    },
+    {
+      "submission_id": "S1856855",
+      "accepted_band": null,
+      "target_band": "Distinction",
+      "target_scores": {
+        "evidence": 3,
+        "language": 4,
+        "position": 4,
+        "reasoning": 3
+      },
+      "last_raw_scores_diagnostic_only": {
+        "position": 3,
+        "reasoning": 3,
+        "evidence": 2,
+        "language": 3
+      },
+      "last_raw_band_diagnostic_only": "Merit",
+      "category": "score_and_quotes",
+      "quote_errors": [
+        {
+          "attempt": 1,
+          "criterion": "position",
+          "kind": "extra_comma_prefix"
+        },
+        {
+          "attempt": 1,
+          "criterion": "reasoning",
+          "kind": "extra_comma_prefix"
+        },
+        {
+          "attempt": 1,
+          "criterion": "evidence",
+          "kind": "extra_comma_prefix"
+        },
+        {
+          "attempt": 1,
+          "criterion": "language",
+          "kind": "extra_comma_prefix"
+        },
+        {
+          "attempt": 2,
+          "criterion": "position",
+          "kind": "extra_comma_prefix"
+        },
+        {
+          "attempt": 2,
+          "criterion": "reasoning",
+          "kind": "other_nonverbatim"
+        },
+        {
+          "attempt": 2,
+          "criterion": "evidence",
+          "kind": "other_nonverbatim"
+        },
+        {
+          "attempt": 2,
+          "criterion": "language",
+          "kind": "extra_comma_prefix"
+        }
+      ]
+    }
+  ]
+}

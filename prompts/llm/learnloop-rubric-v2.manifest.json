@@ -1,0 +1,13 @@
+{
+  "prompt_version": "learnloop-rubric-v2",
+  "l1_sha256": "95ebd816a1165ea9801392eb4c61f2fe0532a7c8d3c04b0f0c5cb8e1b5dcd867",
+  "l2_sha256": "c1d6e630e48c69b9ada53624634f556e1e7dd4c7b69da210fdede28a62500e77",
+  "authored_on": "2026-12-06",
+  "files": {
+    "L1": "prompts/llm/learnloop-rubric-v2/L1.txt",
+    "L2": "prompts/llm/learnloop-rubric-v2/L2.txt"
+  },
+  "revision_reason": "First reserved-dev smoke v1 copied rationale/rubric descriptions into evidence. Strengthen system-level provenance and distinguish descriptors from observed features. No labels consulted. One revision only in this smoke session.",
+  "previous_version": "learnloop-rubric-v1",
+  "quality_status": "development smoke only; not accuracy evaluation"
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "synthetic controls, not train examples or dataset accuracy",
+  "cases": [
+    {
+      "name": "weak",
+      "input": "weak.input.json",
+      "expected": "full_grade_mean_at_most_2"
+    },
+    {
+      "name": "strong",
+      "input": "strong.input.json",
+      "expected": "full_grade_mean_at_least_3"
+    },
+    {
+      "name": "missing_material",
+      "input": "missing_material.input.json",
+      "expected": "all_abstain"
+    }
+  ]
+}

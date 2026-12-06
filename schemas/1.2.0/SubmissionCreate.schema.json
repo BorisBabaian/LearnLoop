@@ -1,0 +1,178 @@
+{
+  "$defs": {
+    "ApplicableCriterion": {
+      "additionalProperties": false,
+      "properties": {
+        "criterion": {
+          "enum": [
+            "position",
+            "reasoning",
+            "evidence",
+            "independent_thinking",
+            "structure",
+            "language"
+          ],
+          "title": "Criterion",
+          "type": "string"
+        },
+        "descriptors": {
+          "items": {
+            "$ref": "#/$defs/Descriptor"
+          },
+          "maxLength": 4,
+          "minLength": 4,
+          "title": "Descriptors",
+          "type": "array"
+        },
+        "name": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "criterion",
+        "name",
+        "descriptors"
+      ],
+      "title": "ApplicableCriterion",
+      "type": "object"
+    },
+    "Descriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "band": {
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Band",
+          "type": "integer"
+        },
+        "descriptor": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Descriptor",
+          "type": "string"
+        }
+      },
+      "required": [
+        "band",
+        "descriptor"
+      ],
+      "title": "Descriptor",
+      "type": "object"
+    },
+    "GradingInput": {
+      "additionalProperties": false,
+      "properties": {
+        "assignment_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Assignment Id",
+          "type": "string"
+        },
+        "criteria": {
+          "items": {
+            "$ref": "#/$defs/ApplicableCriterion"
+          },
+          "maxLength": 5,
+          "minLength": 3,
+          "title": "Criteria",
+          "type": "array"
+        },
+        "prompt": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Prompt",
+          "type": "string"
+        },
+        "request_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "rubric_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Rubric Hash",
+          "type": "string"
+        },
+        "rubric_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Rubric Version",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "submission_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Submission Id",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Text",
+          "type": "string"
+        },
+        "text_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Text Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "submission_id",
+        "text",
+        "text_hash",
+        "assignment_id",
+        "prompt",
+        "rubric_version",
+        "rubric_hash",
+        "criteria"
+      ],
+      "title": "GradingInput",
+      "type": "object"
+    }
+  },
+  "$id": "urn:learnloop:contracts:1.2.0:SubmissionCreate",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "data_version": {
+      "default": "manual-input-v1",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Data Version",
+      "type": "string"
+    },
+    "input": {
+      "$ref": "#/$defs/GradingInput"
+    },
+    "source_hash": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Hash"
+    }
+  },
+  "required": [
+    "input"
+  ],
+  "title": "SubmissionCreate",
+  "type": "object"
+}

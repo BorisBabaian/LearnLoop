@@ -1,0 +1,5 @@
+# Exact installed versions; verified on CPython 3.12 / macOS arm64.
+# Other platforms require a separate installation check.
+packaging==26.4
+setuptools==84.2.1
+wheel==0.48.0

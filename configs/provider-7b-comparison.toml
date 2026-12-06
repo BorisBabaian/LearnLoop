@@ -1,0 +1,15 @@
+# User explicitly approved this single additional model on 2026-12-06.
+# No model/server installation or download is performed by the application.
+provider = "ollama"
+base_url = "http://127.0.0.1:11434"
+model = "qwen2.5:7b-instruct-q4_K_M"
+timeout = 90.0
+max_output_tokens = 1024
+# Full L1/L2 + five-criterion dev input exceed the conservative 8192 byte estimate.
+context_budget = 12288
+temperature = 0.0
+seed = 1729
+pin_path = "artifacts/ollama/qwen2.5-7b-q4km.pin.json"
+l1_path = "prompts/llm/learnloop-rubric-v2/L1.txt"
+l2_path = "prompts/llm/learnloop-rubric-v2/L2.txt"
+prompt_version = "learnloop-rubric-v2"

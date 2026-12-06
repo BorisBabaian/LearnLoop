@@ -1,0 +1,123 @@
+{
+  "condition": "T",
+  "scope": "controls",
+  "status": "complete",
+  "results": [
+    {
+      "submission_id": "legacy-weak",
+      "review_id": "540dea42-3c98-41d2-b6ff-290892e4aa05",
+      "http_status": 200,
+      "validation_status": "accepted",
+      "scores": {
+        "position": 1,
+        "reasoning": 1,
+        "evidence": 1
+      },
+      "grade_band": "Not yet",
+      "abstained_criteria": 0,
+      "verified_quotes": 3,
+      "latency_ms": 20497.475749929436,
+      "required_criteria": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 1022,
+            "output_tokens": 148,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "wall_latency_ms_all_outcomes": 20505.25129097514,
+      "case": "weak",
+      "expected": "full_grade_mean_at_most_2",
+      "control_passed": true
+    },
+    {
+      "submission_id": "legacy-strong",
+      "review_id": "7cb94bae-c89a-4f19-9a82-fa2115ab5c96",
+      "http_status": 200,
+      "validation_status": "accepted",
+      "scores": {
+        "position": 4,
+        "reasoning": 4,
+        "evidence": 4
+      },
+      "grade_band": "Distinction",
+      "abstained_criteria": 0,
+      "verified_quotes": 5,
+      "latency_ms": 22492.594375042245,
+      "required_criteria": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 1292,
+            "output_tokens": 245,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "wall_latency_ms_all_outcomes": 22496.29174999427,
+      "case": "strong",
+      "expected": "full_grade_mean_at_least_3",
+      "control_passed": true
+    },
+    {
+      "submission_id": "legacy-missing_material",
+      "review_id": "971bd978-bc9a-497c-8ca4-a259e11c13f1",
+      "http_status": 200,
+      "validation_status": "needs_review",
+      "scores": {},
+      "grade_band": null,
+      "abstained_criteria": 3,
+      "verified_quotes": 0,
+      "latency_ms": 28646.9007920241,
+      "required_criteria": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 1140,
+            "output_tokens": 218,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "wall_latency_ms_all_outcomes": 28651.104749995284,
+      "case": "missing_material",
+      "expected": "all_abstain",
+      "control_passed": true
+    }
+  ],
+  "targets_read": false,
+  "test_data_used": false,
+  "started_at": "2026-12-05T23:42:27.785218+00:00",
+  "manifest_sha256": "dac67d8aef99e7b6377052b8ca9be334d9a58a6bf28b081061fe66bd6738f5a1",
+  "summary": {
+    "works": 3,
+    "full_grades": 2,
+    "rejected": 0,
+    "scored_criteria": 6,
+    "criterion_opportunities": 9,
+    "abstained_criteria": 3,
+    "verified_quotes": 8,
+    "raw_quote_errors": 0,
+    "generation_attempts": 3,
+    "median_latency_ms_accepted": 22492.594375042245,
+    "model_fee_usd": null
+  },
+  "all_passed": true
+}

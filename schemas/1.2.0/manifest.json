@@ -1,0 +1,12 @@
+{
+  "component_contract_version": "1.0.0",
+  "contract_version": "1.2.0",
+  "semantic_validation": "WorkflowStore enforces revision, full applicable criteria, human confirmation, correction reasons and idempotency; JSON Schema alone is insufficient",
+  "sha256": {
+    "AnalysisStart.schema.json": "db7e2a36e096da1b5f8202c8b79b630fe403cc1bb42d4e4afa81e8bd34caa254",
+    "ReviewDraft.schema.json": "a3285466da25f7f0bf7aad02b05b21052000c3d4507eaa4e8588a7c8c7e669fd",
+    "ReviewFinalize.schema.json": "868f057e71aab7690ee6ec73d67c478c776830bc98ecd169c93cb85b5da052c9",
+    "ReviewStart.schema.json": "35294048ea904b72e8e7889bffaa18812eb86b814ec22ddae24a06cca9266939",
+    "SubmissionCreate.schema.json": "774e58936647be3b9512e229d5a57c9ec2be0b6187959e8ccacfc3bdc44fec20"
+  }
+}

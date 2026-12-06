@@ -1,0 +1,9 @@
+{
+  "scores": {
+    "position": 3,
+    "reasoning": 3,
+    "evidence": 2
+  },
+  "feedback": "Teacher note: quantify the uncertainty before making a rollout decision.",
+  "expected_revision": 0
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LearnLoop — кабинет преподавателя</title>
+  <link rel="stylesheet" href="/static/cabinet.css">
+  <script type="module" src="/static/cabinet.mjs"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/" aria-label="LearnLoop, главная"><span class="brand-icon">L</span>LearnLoop</a><span class="product-label">Кабинет преподавателя</span><span class="local-label">Локальная версия</span></header>
+  <div class="app-layout">
+    <aside class="sidebar" aria-label="Список работ">
+      <div class="sidebar-heading"><h1>Работы</h1><button id="refresh-list" class="icon-button" title="Обновить список" aria-label="Обновить список">↻</button></div>
+      <p class="muted" id="list-count">Загрузка списка…</p>
+      <label class="search-label" for="search">Поиск по номеру работы</label><input id="search" type="search" placeholder="Найти работу…">
+      <div id="submission-list" class="submission-list"></div>
+      <button id="load-more" class="secondary" hidden>Ещё работы</button>
+      <div class="sidebar-footer"><p>Нужен пример для знакомства?</p><button id="add-example" class="secondary">Добавить учебный пример</button><small>Синтетический текст. Не входит в оценку качества.</small></div>
+    </aside>
+    <main id="main">
+      <div id="notice" role="status" aria-live="polite" hidden></div>
+      <div id="welcome" class="welcome"><span class="eyebrow">Внимание — работе студента</span><h2>Проверяйте с опорой<br>на текст и рубрику.</h2><p>Откройте работу из списка. Модель предложит баллы,<br>а решение и отзыв останутся за вами.</p><div class="welcome-steps"><span>Изучите работу</span><span>Проверьте подсказки</span><span>Сохраните решение</span></div></div>
+      <section id="workspace" hidden>
+        <div class="work-heading"><div><span class="eyebrow">Проверка работы</span><h2 id="work-title"></h2><p id="work-meta" class="muted"></p></div><button id="open-history" class="secondary">История проверки</button></div>
+        <div class="analysis-toolbar"><div><label for="mode">Способ анализа</label><select id="mode"><option value="local_ml">Локальная ML</option><option value="llm">LLM</option><option value="hybrid">Гибрид: LLM + ML</option></select></div><button id="analyze" class="primary">Запустить анализ</button><p id="mode-help">Локальная модель предлагает баллы без цитат.</p></div>
+        <div id="run-status" class="run-status" aria-live="polite"></div>
+        <div class="review-grid">
+          <article class="paper-panel"><div class="panel-heading"><h3>Работа студента</h3><button id="clear-highlight" class="text-button">Снять подсветку</button></div><details class="assignment"><summary>Задание и версия рубрики</summary><p id="assignment-text"></p><small id="rubric-version"></small></details><div id="highlight-note" class="highlight-note" aria-live="polite">Цитаты из подсказок можно выделить в тексте.</div><div id="essay" class="essay"></div></article>
+          <section class="decision-panel" aria-label="Оценка и отзыв">
+            <div class="panel-heading"><h3>Критерии и подсказки</h3><span class="pill">Решение за вами</span></div>
+            <div id="suggestions"></div>
+            <div id="review-start" class="review-start"><h3>Ваше решение</h3><p class="muted">Откройте сессию проверки после запуска анализа. Ошибка модели не мешает оценить работу вручную.</p><label for="reviewer">Ваш псевдоним</label><input id="reviewer" maxlength="64" placeholder="Например, teacher_01" autocomplete="off"><button id="start-review" class="secondary">Начать проверку</button></div>
+            <form id="review-form" hidden>
+              <div class="panel-heading"><h3>Ваше решение</h3><span id="review-state" class="pill"></span></div><p id="review-meta" class="muted"></p>
+              <button id="copy-scores" type="button" class="secondary">Перенести предложенные баллы</button>
+              <div id="score-fields"></div>
+              <label for="feedback">Ваш feedback студенту</label><textarea id="feedback" rows="6" maxlength="20000" placeholder="Напишите собственный отзыв: что получилось и что стоит улучшить."></textarea>
+              <p id="save-state" class="muted" aria-live="polite"></p>
+              <div id="conflict" class="conflict" hidden><p>На сервере есть другая ревизия. Ваш ввод сохранён в этой вкладке. Скопируйте нужные правки перед загрузкой.</p><button id="reload-review" type="button" class="secondary">Загрузить серверную ревизию</button></div>
+              <label class="confirmation"><input id="human-confirm" type="checkbox"><span>Я проверил(а) все баллы и написал(а) feedback самостоятельно.</span></label>
+              <div class="review-actions"><button id="save-draft" type="button" class="secondary">Сохранить черновик</button><button id="finalize" type="submit" class="primary">Утвердить решение</button></div><p id="final-band" class="final-band" hidden></p>
+            </form>
+          </section>
+        </div>
+        <section id="history-panel" class="history-panel" hidden><div class="panel-heading"><h3>История проверки</h3><button id="close-history" class="text-button">Закрыть</button></div><p class="muted">Запуски модели и решения преподавателя сохраняются отдельно.</p><div id="history-content"></div></section>
+      </section>
+      <footer class="page-footer">LearnLoop · Подсказка модели требует проверки преподавателем. Отправки студентам нет.</footer>
+    </main>
+  </div>
+</body>
+</html>

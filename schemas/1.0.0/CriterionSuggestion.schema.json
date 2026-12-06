@@ -1,0 +1,100 @@
+{
+  "$id": "urn:learnloop:contracts:1.0.0:CriterionSuggestion",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "else": {
+        "properties": {
+          "score": {
+            "maximum": 4,
+            "minimum": 1,
+            "type": "integer"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "abstain"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "score": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "criterion": {
+      "enum": [
+        "position",
+        "reasoning",
+        "evidence",
+        "independent_thinking",
+        "structure",
+        "language"
+      ],
+      "title": "Criterion",
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "score": {
+      "anyOf": [
+        {
+          "maximum": 4,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Score"
+    },
+    "short_rationale": {
+      "maxLength": 2000,
+      "title": "Short Rationale",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "scored",
+        "abstain"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "criterion",
+    "score",
+    "short_rationale",
+    "evidence",
+    "status",
+    "warnings"
+  ],
+  "title": "CriterionSuggestion",
+  "type": "object"
+}

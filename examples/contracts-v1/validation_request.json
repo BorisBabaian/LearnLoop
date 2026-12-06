@@ -1,0 +1,82 @@
+{
+  "input": {
+    "schema_version": "1.0.0",
+    "request_id": "example-request-001",
+    "submission_id": "synthetic-example-001",
+    "text": "😀 «Довод»: сравним две случайные группы.\nВ первой вернулись 72 из 100, во второй — 61 из 100.\n«Довод» требует проверки неопределённости; слово \"точно\" здесь неуместно.",
+    "text_hash": "d9ddd0862d25edf4f4f5810ff8015dacf622412f6609639fbcaef8456abe34f3",
+    "assignment_id": "synthetic-AN-example",
+    "prompt": "Explain a retention comparison and its limitations.",
+    "rubric_version": "synthetic-rubric-v1",
+    "rubric_hash": "87288b5966a5a7c359cee4d3fdba1898154c3268ac86823d5cd5aef8a05a9f3b",
+    "criteria": [
+      {
+        "criterion": "position",
+        "name": "Position",
+        "descriptors": [
+          {
+            "band": 1,
+            "descriptor": "No clear answer"
+          },
+          {
+            "band": 2,
+            "descriptor": "Partial answer"
+          },
+          {
+            "band": 3,
+            "descriptor": "Supported answer"
+          },
+          {
+            "band": 4,
+            "descriptor": "Supported answer with limitations"
+          }
+        ]
+      },
+      {
+        "criterion": "reasoning",
+        "name": "Reasoning",
+        "descriptors": [
+          {
+            "band": 1,
+            "descriptor": "No clear answer"
+          },
+          {
+            "band": 2,
+            "descriptor": "Partial answer"
+          },
+          {
+            "band": 3,
+            "descriptor": "Supported answer"
+          },
+          {
+            "band": 4,
+            "descriptor": "Supported answer with limitations"
+          }
+        ]
+      },
+      {
+        "criterion": "evidence",
+        "name": "Evidence",
+        "descriptors": [
+          {
+            "band": 1,
+            "descriptor": "No clear answer"
+          },
+          {
+            "band": 2,
+            "descriptor": "Partial answer"
+          },
+          {
+            "band": 3,
+            "descriptor": "Supported answer"
+          },
+          {
+            "band": 4,
+            "descriptor": "Supported answer with limitations"
+          }
+        ]
+      }
+    ]
+  },
+  "raw_response": "{\n  \"criteria\": [\n    {\n      \"criterion\": \"position\",\n      \"score\": 3,\n      \"short_rationale\": \"Synthetic fixture for provenance validation only; not a human quality judgment.\",\n      \"evidence\": [\n        \"«Довод»\"\n      ],\n      \"status\": \"scored\",\n      \"warnings\": []\n    },\n    {\n      \"criterion\": \"reasoning\",\n      \"score\": 3,\n      \"short_rationale\": \"Synthetic fixture for provenance validation only; not a human quality judgment.\",\n      \"evidence\": [\n        \"«Довод»\"\n      ],\n      \"status\": \"scored\",\n      \"warnings\": []\n    },\n    {\n      \"criterion\": \"evidence\",\n      \"score\": 3,\n      \"short_rationale\": \"Synthetic fixture for provenance validation only; not a human quality judgment.\",\n      \"evidence\": [\n        \"«Довод»\"\n      ],\n      \"status\": \"scored\",\n      \"warnings\": []\n    }\n  ]\n}"
+}

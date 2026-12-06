@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "active_config_unchanged": true,
+    "active_config_matches_incumbent": true,
+    "domain_validator_unchanged": true,
+    "historical_predictions_unchanged": true,
+    "frozen_experiment_sources_unchanged": true,
+    "fresh_confirmation_not_run": true
+  },
+  "fixture_tests": {
+    "command": ".venv/bin/python -m pytest -q",
+    "passed": 205,
+    "warnings": 3,
+    "note": "Synthetic code fixtures, not scoring the held-out test dataset"
+  },
+  "git_head": "c1c1fc7ee72164562d455d90d151f386b802b1ef",
+  "git_branch": "codex/setup-vscode",
+  "test_data_used": false,
+  "commits_created": false,
+  "push_performed": false,
+  "provider_promoted": false,
+  "http_api_repeated_this_round": false,
+  "note": "Live provider was exercised through common runner/validator/storage; API/config unchanged. No model downloads or dependency changes."
+}

@@ -1,0 +1,7 @@
+{
+  "condition": "S",
+  "eligible_for_promotion": true,
+  "confirmation_metrics_sha256": "a6429791ace9f85f73bf9d2d748bc7951b8c50f65bdd0186d97d5cb284e0d546",
+  "test_data_used": false,
+  "note": "Development confirmation only; no post-confirmation tuning."
+}

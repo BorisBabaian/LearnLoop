@@ -1,0 +1,34 @@
+{
+  "criteria": [
+    {
+      "criterion": "position",
+      "score": 3,
+      "short_rationale": "Synthetic fixture for provenance validation only; not a human quality judgment.",
+      "evidence": [
+        "«Довод»"
+      ],
+      "status": "scored",
+      "warnings": []
+    },
+    {
+      "criterion": "reasoning",
+      "score": 3,
+      "short_rationale": "Synthetic fixture for provenance validation only; not a human quality judgment.",
+      "evidence": [
+        "«Довод»"
+      ],
+      "status": "scored",
+      "warnings": []
+    },
+    {
+      "criterion": "evidence",
+      "score": 3,
+      "short_rationale": "Synthetic fixture for provenance validation only; not a human quality judgment.",
+      "evidence": [
+        "«Довод»"
+      ],
+      "status": "scored",
+      "warnings": []
+    }
+  ]
+}

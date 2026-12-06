@@ -1,0 +1,689 @@
+{
+  "AN_reference": {
+    "actual": 539,
+    "delta": 0,
+    "expected_preliminary": 539
+  },
+  "archive": {
+    "extra_members": [],
+    "matches_reference": true,
+    "members": {
+      "README.md": {
+        "bytes": 7888,
+        "sha256_decoded_bytes": "33e3a2e9f4efa8be1181d34b2b27d16fee64ce8c3af32cdc4659cacf010d9bb9"
+      },
+      "appeals.csv": {
+        "bytes": 212306,
+        "sha256_decoded_bytes": "d75bc25500d5d5ff78bc7f1cdf10d33e409528dd78a8298fbc0944c69a06ddee"
+      },
+      "assignments.csv": {
+        "bytes": 13337,
+        "sha256_decoded_bytes": "e0654b4f2ff41d3654072d4a06b44b30c92c63eeaf0201d5e9307699e955c725"
+      },
+      "calibration_pairs.csv": {
+        "bytes": 376912,
+        "sha256_decoded_bytes": "7d022c7727393be48c121e1d95515309976d1cf531f58079d13e9609fd876691"
+      },
+      "cohorts.csv": {
+        "bytes": 8335,
+        "sha256_decoded_bytes": "6171830a4ea870640b90d7ea6fd3bf82101a60f297bb430eedadf5728928c1aa"
+      },
+      "instructors.csv": {
+        "bytes": 3824,
+        "sha256_decoded_bytes": "93d5ce5120a07d03505f0122ccd05a642cb8fd1bcc25ec6349f5c13488a3c379"
+      },
+      "platform_monthly.csv": {
+        "bytes": 1218,
+        "sha256_decoded_bytes": "6cece6ffc515a98d92ffc6abe42672affcd923b5693192bdaefcbccbec1d3265"
+      },
+      "rubrics.csv": {
+        "bytes": 87162,
+        "sha256_decoded_bytes": "cf7214528c3892b8c4b7a57606c846488e65ec80f5b26ea3b41c60c4ce2d6cfc"
+      },
+      "submissions.csv.gz": {
+        "bytes": 4909186,
+        "sha256_decoded_bytes": "5908c45134e3ec764201f169b870faecffead235a64ee938ef66c81ece1bb4dc"
+      }
+    },
+    "readme_title": "# LearnLoop data pack v1 (synthetic)",
+    "reference_sha256": "0b08f019e3c3a24efafd788e363a4dd86eac0f6bdfecdac7cf481378eebb4129",
+    "schema_differences": {
+      "appeals": {
+        "extra_columns": []
+      },
+      "assignments": {
+        "extra_columns": []
+      },
+      "calibration": {
+        "extra_columns": []
+      },
+      "cohorts": {
+        "extra_columns": []
+      },
+      "instructors": {
+        "extra_columns": []
+      },
+      "platform_monthly": {
+        "extra_columns": []
+      },
+      "rubrics": {
+        "extra_columns": []
+      },
+      "submissions": {
+        "extra_columns": []
+      }
+    },
+    "sha256": "0b08f019e3c3a24efafd788e363a4dd86eac0f6bdfecdac7cf481378eebb4129"
+  },
+  "audit_version": "data-audit-1",
+  "duplicate_text_groups": {
+    "569cee2d4200cddb4432ea0a47c76e62ca542dfa60f9d0eb8a7c6d655df967f3": [
+      "submissions:2050",
+      "submissions:2598"
+    ],
+    "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08": [
+      "submissions:549",
+      "submissions:793"
+    ],
+    "b1bd73591e68902461488683970f3ea208f6219c289366780e6f208a8cdc0ae1": [
+      "submissions:724",
+      "submissions:1881"
+    ],
+    "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8": [
+      "submissions:1698",
+      "submissions:2398"
+    ],
+    "e48125e2871cb68419e6b57f27cec9cd7c9c5d2921ee41c00fcf4b1c337fb081": [
+      "submissions:2851",
+      "submissions:2954"
+    ]
+  },
+  "main_archive_appealed_retained": 82,
+  "main_candidates_by_course": {
+    "AN": 539,
+    "FN": 178,
+    "MK": 429,
+    "PL": 356,
+    "PM": 484,
+    "UX": 380
+  },
+  "main_exclusions": {
+    "denominator_after_exact_dedup": 3003,
+    "exact_reason_combinations": {
+      "empty_text": 2,
+      "legacy_pilot": 55,
+      "legacy_pilot & not_main_archive": 49,
+      "no_human_instructor & ungraded": 59,
+      "not_main_archive": 459,
+      "not_main_archive & rubric_scores:invalid_scores_json": 1,
+      "rubric_scores:invalid_scores_json": 12
+    },
+    "excluded_union": 637,
+    "included": 2366,
+    "pairwise_intersections": {
+      "legacy_pilot & not_main_archive": 49,
+      "no_human_instructor & ungraded": 59,
+      "not_main_archive & rubric_scores:invalid_scores_json": 1
+    },
+    "reasons": {
+      "empty_text": {
+        "count": 2,
+        "denominator": 3003,
+        "example_ids": [
+          [
+            "S9937130"
+          ],
+          [
+            "S8966293"
+          ]
+        ],
+        "example_row_refs": [
+          "submissions:2213",
+          "submissions:2511"
+        ]
+      },
+      "legacy_pilot": {
+        "count": 104,
+        "denominator": 3003,
+        "example_ids": [
+          [
+            "S7244337"
+          ],
+          [
+            "S1631655"
+          ],
+          [
+            "S3516347"
+          ],
+          [
+            "S3605172"
+          ],
+          [
+            "S2955127"
+          ]
+        ],
+        "example_row_refs": [
+          "submissions:1467",
+          "submissions:1468",
+          "submissions:1469",
+          "submissions:1470",
+          "submissions:1471"
+        ]
+      },
+      "no_human_instructor": {
+        "count": 59,
+        "denominator": 3003,
+        "example_ids": [
+          [
+            "S5292543"
+          ],
+          [
+            "S8351621"
+          ],
+          [
+            "S5660661"
+          ],
+          [
+            "S9380717"
+          ],
+          [
+            "S9540915"
+          ]
+        ],
+        "example_row_refs": [
+          "submissions:2879",
+          "submissions:2924",
+          "submissions:2931",
+          "submissions:2934",
+          "submissions:2945"
+        ]
+      },
+      "not_main_archive": {
+        "count": 509,
+        "denominator": 3003,
+        "example_ids": [
+          [
+            "S7628382"
+          ],
+          [
+            "S5170703"
+          ],
+          [
+            "S3452096"
+          ],
+          [
+            "S1886388"
+          ],
+          [
+            "S2120973"
+          ]
+        ],
+        "example_row_refs": [
+          "submissions:27",
+          "submissions:37",
+          "submissions:38",
+          "submissions:42",
+          "submissions:49"
+        ]
+      },
+      "rubric_scores:invalid_scores_json": {
+        "count": 13,
+        "denominator": 3003,
+        "example_ids": [
+          [
+            "S7204718"
+          ],
+          [
+            "S7153334"
+          ],
+          [
+            "S3267442"
+          ],
+          [
+            "S3642747"
+          ],
+          [
+            "S5584822"
+          ]
+        ],
+        "example_row_refs": [
+          "submissions:810",
+          "submissions:1010",
+          "submissions:1133",
+          "submissions:1157",
+          "submissions:1411"
+        ]
+      },
+      "ungraded": {
+        "count": 59,
+        "denominator": 3003,
+        "example_ids": [
+          [
+            "S5292543"
+          ],
+          [
+            "S8351621"
+          ],
+          [
+            "S5660661"
+          ],
+          [
+            "S9380717"
+          ],
+          [
+            "S9540915"
+          ]
+        ],
+        "example_row_refs": [
+          "submissions:2879",
+          "submissions:2924",
+          "submissions:2931",
+          "submissions:2934",
+          "submissions:2945"
+        ]
+      }
+    },
+    "reconciles": true
+  },
+  "model_trained": false,
+  "policies": {
+    "conflicts": "All rows of a conflicting key quarantined; dependants fail reference validation.",
+    "exact_duplicates": "Equality of every raw CSV value within the full key; source-order first row represents identical copies only.",
+    "reference_counts": "Advisory comparison only, not validation gates.",
+    "scores": "Strict JSON, no repair. Strict int 1..4 excluding bool; exact criterion set.",
+    "subsets": "Reference views, possibly overlapping; challenge/pilot/ungraded/calibration can contain quarantined rows. Only main_candidates are validated human archive labels. Never use raw rows as feature dictionaries.",
+    "text": "Exact CSV-decoded text preserved; SHA-256 of UTF-8 bytes; no strip/Unicode/newline rewriting."
+  },
+  "reference_comparison": {
+    "appeals": {
+      "actual_after_exact_dedup": 600,
+      "actual_raw": 606,
+      "dedup_delta": 0,
+      "expected_after_exact_dedup": 600,
+      "expected_raw": 606,
+      "raw_delta": 0
+    },
+    "assignments": {
+      "actual_after_exact_dedup": 44,
+      "actual_raw": 44,
+      "dedup_delta": 0,
+      "expected_after_exact_dedup": 44,
+      "expected_raw": 44,
+      "raw_delta": 0
+    },
+    "calibration": {
+      "actual_after_exact_dedup": 300,
+      "actual_raw": 302,
+      "dedup_delta": 0,
+      "expected_after_exact_dedup": 300,
+      "expected_raw": 302,
+      "raw_delta": 0
+    },
+    "cohorts": {
+      "actual_after_exact_dedup": 127,
+      "actual_raw": 127,
+      "dedup_delta": 0,
+      "expected_after_exact_dedup": 127,
+      "expected_raw": 127,
+      "raw_delta": 0
+    },
+    "instructors": {
+      "actual_after_exact_dedup": 118,
+      "actual_raw": 118,
+      "dedup_delta": 0,
+      "expected_after_exact_dedup": 118,
+      "expected_raw": 118,
+      "raw_delta": 0
+    },
+    "platform_monthly": {
+      "actual_after_exact_dedup": 24,
+      "actual_raw": 24,
+      "dedup_delta": 0,
+      "expected_after_exact_dedup": 24,
+      "expected_raw": 24,
+      "raw_delta": 0
+    },
+    "rubrics": {
+      "actual_after_exact_dedup": 644,
+      "actual_raw": 644,
+      "dedup_delta": 0,
+      "expected_after_exact_dedup": 644,
+      "expected_raw": 644,
+      "raw_delta": 0
+    },
+    "submissions": {
+      "actual_after_exact_dedup": 3003,
+      "actual_raw": 3011,
+      "dedup_delta": 0,
+      "expected_after_exact_dedup": 3003,
+      "expected_raw": 3011,
+      "raw_delta": 0
+    }
+  },
+  "splits_created": false,
+  "subsets": {
+    "appeal_challenge": {
+      "quarantine_rows": 1,
+      "rows": 509
+    },
+    "calibration": {
+      "quarantine_rows": 0,
+      "rows": 300
+    },
+    "legacy_pilot": {
+      "quarantine_rows": 0,
+      "rows": 104
+    },
+    "main_candidates": {
+      "quarantine_rows": 0,
+      "rows": 2366
+    },
+    "ungraded": {
+      "quarantine_rows": 0,
+      "rows": 59
+    }
+  },
+  "tables": {
+    "appeals": {
+      "accounted_for": true,
+      "after_exact_dedup": 600,
+      "conflicting_rows": 0,
+      "duplicate_log": [
+        {
+          "duplicate_of": "appeals:165",
+          "id": [
+            "P9329391"
+          ],
+          "row_ref": "appeals:166"
+        },
+        {
+          "duplicate_of": "appeals:301",
+          "id": [
+            "P4520140"
+          ],
+          "row_ref": "appeals:302"
+        },
+        {
+          "duplicate_of": "appeals:515",
+          "id": [
+            "P6356439"
+          ],
+          "row_ref": "appeals:516"
+        },
+        {
+          "duplicate_of": "appeals:529",
+          "id": [
+            "P8215936"
+          ],
+          "row_ref": "appeals:530"
+        },
+        {
+          "duplicate_of": "appeals:542",
+          "id": [
+            "P4603987"
+          ],
+          "row_ref": "appeals:543"
+        },
+        {
+          "duplicate_of": "appeals:583",
+          "id": [
+            "P1787251"
+          ],
+          "row_ref": "appeals:584"
+        }
+      ],
+      "errors_after_dedup": {},
+      "exact_duplicates_removed": 6,
+      "normalizations": {},
+      "quarantine_rows": 0,
+      "raw_rows": 606,
+      "retained_rows": 600,
+      "warnings_after_dedup": {}
+    },
+    "assignments": {
+      "accounted_for": true,
+      "after_exact_dedup": 44,
+      "conflicting_rows": 0,
+      "duplicate_log": [],
+      "errors_after_dedup": {},
+      "exact_duplicates_removed": 0,
+      "normalizations": {
+        "course": 0
+      },
+      "quarantine_rows": 0,
+      "raw_rows": 44,
+      "retained_rows": 44,
+      "warnings_after_dedup": {}
+    },
+    "calibration": {
+      "accounted_for": true,
+      "after_exact_dedup": 300,
+      "conflicting_rows": 0,
+      "duplicate_log": [
+        {
+          "duplicate_of": "calibration:16",
+          "id": [
+            "K1543755"
+          ],
+          "row_ref": "calibration:17"
+        },
+        {
+          "duplicate_of": "calibration:149",
+          "id": [
+            "K5212047"
+          ],
+          "row_ref": "calibration:150"
+        }
+      ],
+      "errors_after_dedup": {},
+      "exact_duplicates_removed": 2,
+      "label_checks": {
+        "rubric_scores_a": {
+          "denominator_after_dedup": 300,
+          "matches_archive": 300,
+          "mismatches_archive": 0,
+          "recomputed": 300,
+          "source_scores_present": 300
+        },
+        "rubric_scores_b": {
+          "denominator_after_dedup": 300,
+          "matches_archive": 300,
+          "mismatches_archive": 0,
+          "recomputed": 300,
+          "source_scores_present": 300
+        }
+      },
+      "normalizations": {
+        "course": 0
+      },
+      "quarantine_rows": 0,
+      "raw_rows": 302,
+      "retained_rows": 300,
+      "warnings_after_dedup": {}
+    },
+    "cohorts": {
+      "accounted_for": true,
+      "after_exact_dedup": 127,
+      "conflicting_rows": 0,
+      "duplicate_log": [],
+      "errors_after_dedup": {},
+      "exact_duplicates_removed": 0,
+      "normalizations": {
+        "course": 0
+      },
+      "quarantine_rows": 0,
+      "raw_rows": 127,
+      "retained_rows": 127,
+      "warnings_after_dedup": {}
+    },
+    "instructors": {
+      "accounted_for": true,
+      "after_exact_dedup": 118,
+      "conflicting_rows": 0,
+      "duplicate_log": [],
+      "errors_after_dedup": {},
+      "exact_duplicates_removed": 0,
+      "normalizations": {
+        "course": 0
+      },
+      "quarantine_rows": 0,
+      "raw_rows": 118,
+      "retained_rows": 118,
+      "warnings_after_dedup": {}
+    },
+    "platform_monthly": {
+      "accounted_for": true,
+      "after_exact_dedup": 24,
+      "conflicting_rows": 0,
+      "duplicate_log": [],
+      "errors_after_dedup": {},
+      "exact_duplicates_removed": 0,
+      "normalizations": {},
+      "quarantine_rows": 0,
+      "raw_rows": 24,
+      "retained_rows": 24,
+      "warnings_after_dedup": {}
+    },
+    "rubrics": {
+      "accounted_for": true,
+      "after_exact_dedup": 644,
+      "conflicting_rows": 0,
+      "duplicate_log": [],
+      "errors_after_dedup": {},
+      "exact_duplicates_removed": 0,
+      "normalizations": {},
+      "quarantine_rows": 0,
+      "raw_rows": 644,
+      "retained_rows": 644,
+      "warnings_after_dedup": {}
+    },
+    "submissions": {
+      "accounted_for": true,
+      "after_exact_dedup": 3003,
+      "conflicting_rows": 0,
+      "duplicate_log": [
+        {
+          "duplicate_of": "submissions:34",
+          "id": [
+            "S9474969"
+          ],
+          "row_ref": "submissions:35"
+        },
+        {
+          "duplicate_of": "submissions:82",
+          "id": [
+            "S6371646"
+          ],
+          "row_ref": "submissions:83"
+        },
+        {
+          "duplicate_of": "submissions:880",
+          "id": [
+            "S7249366"
+          ],
+          "row_ref": "submissions:881"
+        },
+        {
+          "duplicate_of": "submissions:992",
+          "id": [
+            "S4824703"
+          ],
+          "row_ref": "submissions:993"
+        },
+        {
+          "duplicate_of": "submissions:994",
+          "id": [
+            "S8240725"
+          ],
+          "row_ref": "submissions:995"
+        },
+        {
+          "duplicate_of": "submissions:1383",
+          "id": [
+            "S6850995"
+          ],
+          "row_ref": "submissions:1384"
+        },
+        {
+          "duplicate_of": "submissions:1436",
+          "id": [
+            "S5397223"
+          ],
+          "row_ref": "submissions:1437"
+        },
+        {
+          "duplicate_of": "submissions:1451",
+          "id": [
+            "S3315274"
+          ],
+          "row_ref": "submissions:1452"
+        }
+      ],
+      "errors_after_dedup": {
+        "empty_text": {
+          "count": 2,
+          "denominator": 3003,
+          "example_ids": [
+            [
+              "S9937130"
+            ],
+            [
+              "S8966293"
+            ]
+          ],
+          "example_row_refs": [
+            "submissions:2213",
+            "submissions:2511"
+          ]
+        },
+        "rubric_scores:invalid_scores_json": {
+          "count": 13,
+          "denominator": 3003,
+          "example_ids": [
+            [
+              "S7204718"
+            ],
+            [
+              "S7153334"
+            ],
+            [
+              "S3267442"
+            ],
+            [
+              "S3642747"
+            ],
+            [
+              "S5584822"
+            ]
+          ],
+          "example_row_refs": [
+            "submissions:810",
+            "submissions:1010",
+            "submissions:1133",
+            "submissions:1157",
+            "submissions:1411"
+          ]
+        }
+      },
+      "exact_duplicates_removed": 8,
+      "label_checks": {
+        "rubric_scores": {
+          "denominator_after_dedup": 3003,
+          "matches_archive": 2931,
+          "mismatches_archive": 0,
+          "recomputed": 2931,
+          "source_scores_present": 2944
+        }
+      },
+      "normalizations": {
+        "course": 8,
+        "grade_band": 64
+      },
+      "quarantine_rows": 15,
+      "raw_rows": 3011,
+      "retained_rows": 2988,
+      "warnings_after_dedup": {}
+    }
+  },
+  "time_semantics": "Naive source times stay timezone-unspecified; no Moscow/UTC attachment. Explicit offsets preserved. Date-only active_to includes the whole calendar day. Mixed naive/aware timestamp comparisons are quarantined. Months are first-day anchors with precision retained; 'before' is a bound, not a joined-at date."
+}

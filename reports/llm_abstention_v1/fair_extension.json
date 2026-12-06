@@ -1,0 +1,27 @@
+{
+  "config": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen2.5:1.5b-instruct-q4_K_M",
+    "timeout": 90.0,
+    "max_output_tokens": 1024,
+    "context_budget": 12288,
+    "temperature": 0.0,
+    "seed": 1729,
+    "pin_path": "artifacts/ollama/qwen2.5-1.5b-q4km.pin.json",
+    "l1_path": "prompts/llm/learnloop-rubric-v4/L1.txt",
+    "l2_path": "prompts/llm/learnloop-rubric-v4/L2.txt",
+    "prompt_version": "learnloop-rubric-v4",
+    "prompt_assembly": "system_instructions_v2",
+    "wire_schema_version": "scored_or_abstained_v2"
+  },
+  "prompt": {
+    "prompt_version": "learnloop-rubric-v4",
+    "l1_sha256": "7ddc320d7fd0ebc27ad1d86dfbe02f2d7416a64f96130b9834cc8cad9494eb15",
+    "l2_sha256": "9e0ab5bf211df6b1e300faca9c173744569872dcac43f061f3a8078ef3420270",
+    "assembly_version": "system_instructions_v2"
+  },
+  "base_manifest_sha256": "9bddbb10524fe892f656a95f00d31be182636c2a5e59e69bef9714de2b6e1b68",
+  "protocol_sha256": "3c183aab4a26bfe4c332adbd33b5998a6d05a70fd9ecf115520c233f943fbb92",
+  "pin_sha256": "e81bd44dcd85a30b346d5fc2de7f3b6d70ef858445a21a312b816a0f7a60efe9"
+}

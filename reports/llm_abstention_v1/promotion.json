@@ -1,0 +1,61 @@
+{
+  "promoted_at": "2026-12-06T01:42:13.952000+03:00",
+  "condition": "G",
+  "status": "enabled_experimental_teacher_assistance",
+  "config": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "timeout": 90.0,
+    "max_output_tokens": 1024,
+    "context_budget": 12288,
+    "temperature": 0.0,
+    "seed": 1729,
+    "pin_path": "artifacts/ollama/qwen2.5-7b-q4km.pin.json",
+    "l1_path": "prompts/llm/learnloop-rubric-v4/L1.txt",
+    "l2_path": "prompts/llm/learnloop-rubric-v4/L2.txt",
+    "prompt_version": "learnloop-rubric-v4",
+    "prompt_assembly": "system_instructions_v2",
+    "wire_schema_version": "scored_or_abstained_v2"
+  },
+  "grounds": "Matched G/H controls and three-demo comparison favor 7B; not a production quality gate",
+  "limits": {
+    "test_data_used": false,
+    "training_performed": false,
+    "commits_or_push": false,
+    "archive_band_matches": 2,
+    "dev_works": 12,
+    "full_grades": 6,
+    "raw_quote_errors": 34,
+    "quality_goal_achieved": false,
+    "human_semantic_audit_performed": false,
+    "cost_usd": null,
+    "matched_twelve_work_comparison_performed": false,
+    "why_H_not_extended": "Failed predeclared weak-work control; retained the failed result"
+  },
+  "checks": {
+    "pytest_full_passed": 187,
+    "pytest_after_config_passed": 42,
+    "public_schema_export": "verified unchanged 1.0.0",
+    "live_http_api": "passed"
+  },
+  "sha256": {
+    "configs/provider.toml": "d28bbaf86d8c9f2f23f677cb1b128b9331f992bc259d1506c58425b88b2065d7",
+    "src/learnloop/providers/wire_schema.py": "b700a9c930d7682f41ee79effbafae882dc53469db73bab54b91d2cea125879f",
+    "src/learnloop/providers/base.py": "22b025708c6477b442b1efc3662d9807ef38bab6e8f17b09b9b2864fbcefb859",
+    "src/learnloop/providers/prompts.py": "ce47adfae99d404dcee8816be68fcd14858f1a9e58658bab374f00b435681a51",
+    "src/learnloop/providers/ollama.py": "d3f17f7aab8ce5812b6aefcc5e40bd8f62186d46066ddd5777a8a781ec620a55",
+    "src/learnloop/providers/runner.py": "35455a2e14fa3eefeeeb24a7ff3be89618c76ad4e6e6361c60dff37b0f6c9229",
+    "src/learnloop/domain/validation.py": "df172c619d203b20527abaa6fb4a1f0892d2674051116627af6400ca931e5b86",
+    "scripts/investigate_llm.py": "53e792fb838ada6ed190fd93476d970c6de7d34c3316012f421fbf19c2058d2e",
+    "scripts/evaluate_llm_dev.py": "5bef76d8c88f6d8fc30bbc74778052eed00fce6615320d9ffa48bd7137bd5613",
+    "scripts/probe_ollama_api.py": "c5cb0560a3e789a331e78a646e728660d14366e8e1176eb2c22220d95a06fd40",
+    "reports/llm_abstention_v1/manifest.json": "9bddbb10524fe892f656a95f00d31be182636c2a5e59e69bef9714de2b6e1b68",
+    "reports/llm_abstention_v1/selection.json": "d16cde6f9776357dba877e3ba624c2785ef7ef823375c7464f352a8cd1d21f6b",
+    "reports/llm_abstention_v1/schema_extension.json": "23969b3a3df565348f8cdc6d4338307680d56ea8053b50cd33a8075a81ce3430",
+    "reports/llm_abstention_v1/fair_extension.json": "842e65fc097fd5ccf32d8d063f699947756365272e4774bf3cb56a990b64ce4f",
+    "reports/llm_abstention_v1/dev_metrics.json": "356b1590c796e3dd823587507714afd41c00d52e9b296d5e593d5da66950b892",
+    "reports/llm_abstention_v1/api_integration.json": "dbac22ab483995468ef2c00d9193c6c6125f8c3bacffc310ed5d186f419a5af6",
+    "reports/llm_abstention_v1/model_extension.json": "43d3d55af575af756e3b6291aa9aad71cdf85991a0d1ebd03366c5c896dca9c3"
+  }
+}

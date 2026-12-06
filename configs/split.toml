@@ -1,0 +1,10 @@
+# Chosen before splitting, fitting or evaluating any model; do not search seeds.
+course = "AN"
+seed = 1729
+version = "split-v1"
+course_reason = "AN has the largest valid human main-candidate count in the audited source (539); no model performance used."
+test_group_fraction = 0.20
+dev_fraction_of_remaining_groups = 0.25
+demo_examples = 3
+min_train_examples_per_criterion = 20
+min_train_examples_per_class = 5

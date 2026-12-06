@@ -1,0 +1,781 @@
+# Handoff publication prepared — 2026-12-06
+
+Yana explicitly authorized publication of the current code and then specified `main`.
+This supersedes earlier no-commit/push restrictions for this handoff only. Test scoring
+remains unauthorized. Two detailed Russian DOCX documents and a teammate checklist
+are in docs/handoff. A checksum-described ~1 MB trusted local model pack is delivered
+separately, without datasets, DBs or large LLM weights. Full clean-machine release
+is still pending; see START_HERE.md and runtime_model_manifest.json.
+
+Approximate readiness: 80% technical MVP / 65% entire HW6 scope, a planning estimate
+not an accuracy result or grade prediction. Teacher cabinet/backend implemented;
+Director UI, portable release, final evaluation and business/demo materials remain.
+Historical reports below describe earlier states and their then-current no-push scope.
+
+---
+
+# Project state — teacher cabinet implemented, 2026-12-06
+
+- FastAPI root now serves the teacher cabinet and local static assets; same existing
+  /api client/workflow, no new data loader or browser provider calls. No frontend build.
+- Catalog/search/pagination, assignment/rubric, analysis/polling with honest modes,
+  primary vs independent/partial suggestions, exact repeated-quote highlights using
+  code-point offsets, own scores/feedback/reasons, draft save and confirmed finalization.
+- Human form stays intact during polling. Stable operation keys prevent duplicate
+  calls; stale-tab conflict keeps inputs and requires explicit server-version reload.
+  Tab-local recovery copies complement durable SQLite drafts. Finalized form is read-only.
+- History exposes original runs and immutable teacher revisions separately. Archive
+  references are never fetched by this UI. Text-only DOM rendering and root/static CSP.
+- 256 Python tests + 5 Node tests passed. Browser verified save/reload, quotes with emoji,
+  HTML-like text remaining literal, two-tab conflict, finalization/history, failed LLM
+  manual path and partial validated results. Real trusted ML worked on an authored
+  synthetic example. LLM UI cases used controlled fixtures, not live model evaluation.
+- Actual 1067px browser layout inspected; mobile override was ineffective, so 390px
+  visual QA is unverified. Responsive CSS is present. Director visual dashboard pending.
+- No held-out test data/labels, training, prompt/weights changes, commits or push.
+  QA used a separate synthetic database; production default DB was not modified by QA.
+
+Guide: docs/teacher_cabinet.md. Report: reports/teacher_cabinet/verification.json.
+Restart the API and open http://127.0.0.1:8000/ (127.0.0.1, one worker).
+Next scope: visual director analytics, then planned final demo/release work.
+
+---
+
+# Historical state — SQLite workflow implemented, 2026-12-06
+
+- Schema 6 migration uses a private consistent backup, process lock and one SQLite
+  transaction for DDL/backfill/version/integrity checks. Failed migration rolls back;
+  legacy user records/raw audits remain, newer unknown schema versions are rejected.
+- Catalog, assignment/rubric snapshots, inference_runs view over canonical run store,
+  normalized criterion suggestions/exact spans, review sessions/revisions and events.
+  Legacy attribution is explicitly unknown; native sessions require a concrete run.
+- `/api` supports catalog/detail, analysis/status, draft, finalize, histories and summary.
+  Strict scores, full applicable criteria, nonblank human-confirmed feedback, reasons
+  for changed primary scores; manual completion works after LLM failure. Optimistic
+  revision and transactional idempotency prevent stale overwrite/duplicate decisions.
+- Separate optional archive-reference SQLite store; labels absent from model/runtime
+  projections and blocked before native finalization, regardless of navigation role.
+  No actual archive labels imported/read in this stage; synthetic reference fixtures only.
+- Summary reports actual mode/state counts, correction denominators, elapsed review
+  time including pauses, and known/unknown provider fees. No accuracy/savings claims.
+- Immutable schemas 1.0.0/1.1.0 verified; 1.2.0 workflow write schemas added.
+  Tested frontend API client provided; teacher/director visual pages remain pending.
+- 255 Python tests + 2 Node client tests passed. Real HTTP process-restart smoke with
+  authored synthetic input and DisabledProvider passed draft persistence, stale/unknown
+  IDs, duplicate run/finalize and manual completion. This is not a user/quality study.
+- No held-out test data access, training, prompt/model changes, downloads, commits or
+  push. Default user DB not opened for migration by the isolated live probe. Existing
+  API must restart to load this code/migration. Localhost/one worker only; no auth.
+
+Details: docs/storage_api.md. Reports: reports/storage_v6/live_workflow.json and
+verification.json. Next integration: teacher UI using web/static/api.mjs.
+
+---
+
+# Historical state — unified GradingService implemented, 2026-12-06
+
+Implemented /v1/runs for local_ml, llm and hybrid. GradingService delegates persistent
+orchestration to RunCoordinator/RunStore while reusing the existing local model,
+ProviderRunner (two attempts maximum), public input contract and shared validator.
+Active Qwen2.5-7B/v6 configuration, model weights, training and data splits unchanged.
+No test access/scoring, commits, push, extra downloads or student delivery.
+
+- Contracts 1.0.0 verified byte-identical. New 1.1.0 run envelope and draft schemas
+  exported; strict mode/result consistency. Primary is always a full validated
+  component; requested/effective run modes are separate from intrinsic component modes.
+- local_ml never initializes/requires LLM configuration. llm failures become manual.
+  Hybrid retains valid LLM as primary, ML as independent comparison; explicit
+  local_ml_fallback with warning if LLM incomplete, manual/no primary if neither full.
+- Disagreement policy v1 is an engineering assumption before test: any criterion
+  delta >=2 or different complete bands. Partial comparisons use only independently
+  valid shared criteria; never majority voting, confidence or proof of error.
+- A rejected raw response stays rejected. Its good criteria can be displayed as
+  separate valid_parts using the SAME per-criterion validator; no partial aggregate
+  and no pruning a bad quote to accept that criterion. Raw attempts remain in SQLite.
+- SQLite v5 migration adds immutable run snapshots, component results, state events,
+  versioned drafts and parent links for validation attempts. Input/draft saved before
+  provider execution. request_id is persistent idempotency; explicit rerun uses a
+  new request_id and run_id on the same review. Human decisions remain separate.
+- States queued/running/succeeded/needs_manual_review/failed; bounded single-process
+  execution and overall timeout. Late results cannot rewrite a terminal run or human
+  decisions. Restart recovers interrupted work without provider replay.
+- API adds run polling/snapshot/events/history, draft GET/PUT, and evaluation export
+  retaining failures and both modes. Synchronous /v1/grade and /v1/grade/llm use the
+  same coordinator; /grade remains deprecated model-only compatibility.
+- 233 fixture tests passed (3 known warnings), including all requested failure/race/
+  persistence/mode scenarios. Real loopback hybrid on one old reserved dev demo passed:
+  both methods produced full results, structure differed by 2, state needs_manual_review,
+  effective_mode=hybrid, LLM primary. Duplicate POST returned one run, one LLM attempt;
+  work/draft/events/export survived, no human decision created. Temporary API stopped.
+- Teacher web UI and director dashboards remain pending. The service is localhost-only,
+  one process/one operator; no production auth/distributed queue guarantees.
+
+Documentation: docs/grading_service.md; example: examples/runs/local_ml.json.
+Reports: reports/grading_service/live_integration.json and verification.json.
+An existing Uvicorn process must restart to load these routes/migration. Default:
+python -m uvicorn learnloop.api:create_app --factory --host 127.0.0.1 --port 8000 --workers 1
+
+---
+
+# Historical state — bounded dev round 3 completed without promotion, 2026-12-06
+
+Active provider remains S: pinned Qwen2.5-7B Q4_K_M / v6 / system_instructions_v2 /
+source_observation_first_v4. No changes to active config, labels, grading formula,
+public contracts, local ML, dependencies or model weights. No test access/commits/push.
+
+- Diagnosed all nine remaining category mismatches in the known 24 dev works.
+  Main issues: missed figures/paragraph roles, cross-criterion impressions, excessive
+  low scores, overgrading reasoning and an unjustified evidence abstention. Potential
+  reference issues are assistant notes for human audit, not corrected labels.
+- Frozen T/U candidates before generation. T adds source_layout_v3 and local-feature
+  rubric order with context 16384; U adds longer v7. T passed 3/3 controls; U failed
+  weak and missing-source controls and never advanced to dev evaluation.
+- Same 24 known works: S 15/24 (62.5%), T 8/24 (33.3%); full grades 23/24 versus
+  24/24; criterion matches 48/96 versus 33/96. T fixed two categories and regressed
+  nine. No candidate meets >=16/24 gate. Active S retained; no 66% achievement.
+- Reserved 24 fresh group-disjoint dev inputs before generation; no predictions or
+  evaluation on them because selection failed. Previously used confirmation works
+  are now explicitly tuning data; old reports/predictions remain unchanged.
+- 30 real provider requests, no retries, 156 raw evidence strings audited, zero
+  nonverbatim/empty quotes, no unparseable answers. Provenance is not semantic truth.
+- 205 fixture tests passed (3 known warnings); fixed-denominator and incomplete-
+  comparison target-read guards added. Common backend runner/validator/storage used
+  live; HTTP API was not independently repeated this round (config unchanged).
+- Historical incumbent sources/config preserved at artifacts/llm_quality_v3/
+  pre_experiment_sources. Runtime code and experiment inputs/prompts/configs hashed.
+  v7 and source_layout_v3 are experimental, not active. No requirement to restart API
+  for a promoted model: no promotion occurred. Teacher review remains mandatory.
+
+Reports: reports/llm_quality_v3/final_report.md, diagnosis.md/.json,
+paired_error_analysis.json, tuning_metrics.json, quote_provenance_audit.json,
+selection.json, verification.json. Protocol: docs/llm_quality_v3_protocol.md.
+Next unperformed option: human-reviewed train-only rubric exemplars under a separate
+protocol, then frozen fresh-dev comparison. No assumption that this will reach 66%.
+
+---
+
+# Historical state — dev quality improvement confirmed, 2026-12-06
+
+Active optional LLM: Qwen2.5-7B Q4_K_M, prompt v6, system_instructions_v2,
+source_observation_first_v4, condition S. Same weights/seed/temperature/context/output/
+timeout; no test, target edits, retraining, downloads, commits or push.
+
+- Root cause diagnosis: original 12 had 2 accepted matches, 2 further raw matches
+  rejected for quotes, 4 score-only and 4 combined errors. 23/34 quote errors were
+  comma prefixes; rubric inputs/levels match targets structurally. Semantic scoring
+  errors and a suspected reference-label inconsistency are documented, not relabelled.
+- Q quote selection alone: 4/12 matches, 12/12 full grades. R detailed v5: 4/12,
+  but failed missing-source control. One declared extension S emits brief observation/
+  evidence before score and prioritizes assessability: 8/12 matches, all controls pass.
+- Selected S frozen before a preselected 12-work, group-disjoint dev confirmation:
+  G 3/12 → S 7/12 matches (58.3%); full grades 7/12 → 11/12; quote errors 27 → 0.
+  One S criterion abstained and its work stays in the all-work denominator. No tuning
+  after confirmation. The 66% target is NOT met on this additional sample.
+- All raw S quote strings on both dev sets are exact source choices; this constrains
+  provenance, not semantic truth. Semantic errors remain. Four assistant diagnostic
+  notes are not a completed human SemanticAudit. Rationale language remains unreliable.
+- Common contracts/validator/grade function unchanged. Native catalog caps fail
+  explicitly without truncation. Wire hash records generation field order for v4.
+  Old provider sources preserved in artifacts/llm_quality_v2/pre_s_sources.
+- 199 full fixture tests passed (3 known warnings); 54 relevant tests after promotion.
+  Public schemas exported unchanged. Live HTTP API passed on the first reserved dev
+  work with v6; stored input/result/manual-review flag verified. Own temporary API stopped.
+- local_ml remains separate on /v1/grade; frontend/hybrid pending. Existing API
+  processes must restart to load the new config. Prior config saved in
+  configs/provider-before-quality-v2.toml. No fallback or automatic student feedback.
+
+Reports: reports/llm_quality_v2/final_report.md, diagnosis.json, tuning_metrics.json,
+confirmation_metrics.json, quote_provenance_audit.json, semantic_diagnostics.json,
+promotion.json, verification.json, api_integration.json. Frozen protocols in docs/
+llm_quality_v2_protocol.md and llm_quality_v2_extension.md. Earlier sections are historical.
+
+---
+
+# Historical state — Qwen2.5‑7B compared and connected, 2026-12-06
+
+User explicitly authorized the single additional 7B download and adoption if better.
+Qwen2.5‑7B‑Instruct Q4_K_M downloaded (~4.7 GB), weights hash verified, model/template/
+server pinned. Old 1.5B retained; no other models, training, test access, commits/push.
+
+- Active optional LLM config: condition G, v4 L1/L2, system_instructions_v2,
+  scored_or_abstained_v2. Public schemas/common validators remain unchanged.
+  Native grammar now mirrors the existing scored-with-evidence/abstain rules.
+- Matched three-dev comparison G/H: 7B 2/3 archive band matches, 1.5B 0/3 with the
+  same prompts/schema. Both produced two full grades; only 7B passed the weak control.
+  All three synthetic controls passed for G; H was not advanced to additional works.
+- Extended fixed sample: **6/12 full grades, 2/12 band matches (16.7%)**, six quote
+  rejections, 34 raw quote errors/19 attempts; median accepted latency 25.9 s.
+  Candidate/config and all 12 predictions frozen before separate dev-target reading.
+  No post-label tuning. No 66%/zero-fabrication/production-readiness claim.
+- Real HTTP API with selected active config returned 1/1/1/1/1 and Not yet for the
+  first reserved dev work; GET confirmed persisted input/result and manual review.
+  Repeated integration result is not added to accuracy denominators. Temporary API stopped.
+- 187 fixture tests passed; after config promotion 42 relevant tests passed again.
+  Public schema export unchanged. Model fees null; no peak-RAM or semantic audit claim.
+- local_ml remains separate on /v1/grade, not retrained; /v1/grade/llm uses 7B.
+  Existing API processes need restart to read the new config. Teacher UI/hybrid pending.
+
+Current report: reports/llm_abstention_v1/final_findings.md, dev_metrics.json,
+api_integration.json, resources_after.json and promotion.json. The interim files
+and sections below are historical; their pending-approval status is superseded.
+
+---
+
+# Historical state — abstention investigation, model comparison awaiting approval
+
+2026-12-06: user requested diagnosis and a fix without test/commits/push. Current
+stage uses only verified dev inputs and synthetic controls, not train/test or dev
+targets. Active provider remains 1.5B/v2 until a candidate passes quality controls.
+
+- Frozen protocols and a label-blind 12-dev manifest are in docs/llm_abstention_protocol.md
+  and reports/llm_abstention_v1. A/B/C on the original three demos all abstained on all
+  12 criteria. v3 clarifies low quality versus missing information; moving its L2 to
+  system did not fix the issue. Original prompts/manifests remain unchanged.
+- Explicitly documented extension D uses shorter v4 instructions. Two of three dev
+  works yielded full grades, but all eight accepted scores were 3. The weak synthetic
+  control failed (2/3/3); strong (3/4/4) and unavailable-material controls passed.
+  D is not adopted. Raw failures and quote errors remain in the private SQLite audit.
+- Two separate diagnostics show the same model can copy the source exactly and emit
+  score integers with the original nullable schema. Those are not accepted grading
+  results (the minimal grading response omitted criteria), nor quality measurements.
+- Prompt assembly now has a versioned choice (legacy JSON instructions / system L2),
+  included in provider metadata and prompt identity. Public schemas and the shared
+  validator are unchanged. Shared load_dev_inputs/dev_grading_input replaces duplicate
+  smoke loading and reads no targets/train/test. Offline tests cover both assemblies,
+  exact data preservation, historical prompt hashes and dev checksum enforcement.
+- Full suite: 185 passed, same three known warnings; public schemas verified unchanged.
+- One justified larger comparison is prepared (Qwen2.5-7B Q4_K_M, Apache-2.0, ~4.7GB).
+  Rechecked 16 GiB RAM / ~10 GB free disk. Auto-review rejected download because the
+  previous user constraint specified one small model. Explicit approval requested
+  asynchronously; no new model weights downloaded, no E/F inference run.
+- Pending work after approval: download only that model, pin it separately, freeze
+  E/F config/protocol hashes, run the same demos and controls, then remaining nine
+  preselected dev inputs only if controls pass. Evaluate dev labels separately only
+  after choosing/freezing a passing configuration. No test access or model claims.
+
+Current findings: reports/llm_abstention_v1/findings.md and interim_findings.json.
+No model/config promoted, no validator weakened, no grade substitution, no commits/push.
+
+---
+
+# Historical state — L1/L2, local Ollama installation and real smoke
+
+Current stage: 2026-12-06 (Europe/Moscow). User explicitly authorized authoring L1/L2,
+installing Ollama, downloading the selected single model and performing real dev smoke.
+No commits/push, training, labels/test access or test scoring. Notes below are historical.
+
+## Completed in this stage
+
+- Authored learnloop-rubric-v1 from adopted requirements and supplied project summary.
+  Preserved its exact L1.txt/L2.txt and manifest. One announced revision, v2, separates
+  rubric descriptions from observations and prohibits putting explanations in quotes.
+  Active config points to prompts/llm/learnloop-rubric-v2/{L1,L2}.txt with exact hashes.
+  No labelled examples, ML scores or archived feedback in either version.
+- Checked memory/disk/model inventory before downloads. Downloaded the official
+  Ollama 0.40.21 macOS runtime; verified GitHub-published archive SHA-256. Installed
+  in ignored artifacts/ollama/runtime/0.40.21 with no global PATH/login-startup change.
+  scripts/ollama_local.py provides CLI/serve, fixes localhost, model storage, one
+  parallel inference and OLLAMA_NO_CLOUD=1. Metal detects Apple M1 Pro.
+- Downloaded ONLY qwen2.5:1.5b-instruct-q4_K_M (986,061,892 bytes per local metadata),
+  Apache-2.0. Full model manifest digest, file-verified weights hash, quantization,
+  chat template/hash and server version are pinned and recorded in ollama_install.json.
+- Enabled provider=ollama. Context budget 12,288 fixed before the first live run,
+  because full instructions + five-criterion dev input exceeded the former conservative
+  estimate. No truncation. Temperature 0, seed 1729, output 1024, timeout 90 unchanged.
+- Real native Ollama calls and common validation/SQLite audit completed. Smoke keeps
+  every run in reports/ollama_smoke_history, records attempts and supports only the
+  three pre-reserved dev indexes. No successful-example search or silent replay.
+- Real Uvicorn GET probe: health/provider/review routes work, needs_review and manual
+  access preserved, raw response not exposed. Temporary probe backend stopped.
+  Correct startup command uses learnloop.api:create_app --factory (there is no app
+  attribute). Project-local Ollama daemon remains running; no loaded model kept alive.
+
+## Observed results and limits — do not call this successful grading
+
+Four requests / five generation attempts, all retained in private SQLite:
+
+| Prompt | Fixed dev work(s) | Result |
+|---|---|---|
+| v1 | First reserved work | Both attempts rejected; respectively 4 and 6 quote_not_in_essay issues |
+| v2 | Same first work | Valid abstention on all 5 criteria; no grade/quotes; 6.43 seconds |
+| v2 | Remaining reserved work 2 | Valid abstention on all 4 criteria; no grade/quotes; 5.10 seconds |
+| v2 | Remaining reserved work 3 | Valid abstention on all 3 criteria; no grade/quotes; 3.72 seconds |
+
+Useful graded results for v2: **0/3**, with 12/12 criteria abstained. This is a working
+transport/validation/manual path, not usable model grading or an accuracy estimate.
+Zero accepted quotes is not evidence that citation quality is good. v1 fabricated
+quotes remain visible in the report. Explanations were English despite requested
+Russian; instruction following and excessive abstention remain unresolved. No human
+semantic audit, >=66% result, measured model fee or peak-RAM claim. Cost stays null.
+
+Tests: 182 passed (including prompt assembly/hash preservation); three known warnings.
+Public JSON Schema 1.0.0 unchanged. Reports: ollama_install.json, ollama_live_session.json,
+ollama_smoke.json/history, ollama_api_probe.json, live_setup_check.json.
+
+## Next steps
+
+Use the existing local_ml route for actual score suggestions. Before claiming useful
+LLM grading, separately study abstention vs low-score handling and instruction following
+on dev, then freeze prompts/config before any final test. No larger model or extra
+prompt search was performed here. UI/hybrid and accuracy evaluation remain future work.
+Start Ollama after reboot with python scripts/ollama_local.py serve. Commands and
+the observed limitations are documented in docs/providers.md and README.md.
+
+---
+
+# Historical state — after optional provider integration
+
+Current stage: 2026-12-06 (Europe/Moscow). No commits/push, training, test scoring
+or test-data access. Previous contracts, split manifests and local model were not
+regenerated. The sections below this provider update are historical stage records.
+
+## Provider stage completed
+
+- GradingProvider / ProviderResponse, DisabledProvider and native Ollama adapter.
+  Server-owned TOML defaults to disabled; no installation, pull or API key. Model
+  input is prompt/rubric/original text only; no IDs, labels, feedback or ML outputs.
+- Native schema-constrained chat (stream=false), then shared Pydantic/contextual
+  validation. Source-reviewed server version 0.40.21; unknown versions fail closed
+  pending review, especially because no-truncation flags must actually be supported.
+- Full model digest pin, optional weights hash, quantization, server version, chat
+  template/hash and per-attempt prompt hashes/settings. Before/after tag checks.
+- One retry coordinator, maximum two attempts across transport and validation.
+  Every attempt saves raw, wire, issues, usage and metadata in private SQLite v4.
+  Unknown usage/cost stays null; prior fabricated quotes remain in the audit even
+  after a valid retry. Accepted latency/usage cover all attempts.
+- POST /v1/grade/llm, GET /v1/provider-status; existing local_ml route unchanged.
+  Failures preserve the review and enable teacher decisions; v1 review returns a
+  sanitized explanation. No automatic fallback, frontend-to-Ollama call or hybrid.
+- provider-doctor (read-only resources/list), provider-pin (immutable local metadata),
+  scripts/smoke_ollama.py (explicit real-provider dev-only smoke), installation and
+  operating instructions in docs/providers.md. llama.cpp deliberately deferred.
+
+## Provider checks actually run
+
+- Editable install --no-deps --no-build-isolation: passed in project Python 3.12.
+  HTTPX 0.29.0 moved to runtime pins; installed dependencies satisfy pip check.
+- Full pytest: **181 passed**, three existing warnings; includes **36 adapter/API
+  fixture tests** without server/weights. These are not LLM quality measurements.
+- export-schemas: verified 1.0.0 unchanged.
+- provider-doctor: 16 GiB physical RAM; ~10.9 GiB disk free; pressure indicator 46%
+  on the recorded check. CLI/app/default model folder absent; local server refused
+  connection. Server model inventory therefore unknown, not a fabricated empty list.
+- Real smoke command executed, result **skipped** (exit 2): provider disabled,
+  connection refused, model not pinned, prompts missing. No generation/data loading
+  or downloads occurred. reports/ollama_smoke.json distinguishes this from passed.
+- Reports: reports/provider_check.json and reports/provider_environment.json.
+
+## Outstanding before real LLM smoke
+
+The requested L1/L2 sections were absent from the message and repository; exact text
+has been requested. No production prompt was invented. Supply approved L1/L2 and
+version, install a supported Ollama server, recheck resources, download only the
+proposed Qwen2.5-1.5B-Instruct Q4_K_M, inspect/pin real metadata, enable Ollama and run
+the separate smoke command. Live speed, memory, final local weights hash and quality
+are still unknown. No promise of ≥66%. Candidate/license/source links and exact steps
+are in docs/providers.md. Teacher UI, hybrid, independent quality campaign and
+semantic audit remain future stages.
+
+---
+
+# Historical state — after contracts v1.0.0
+
+Current notes supersede historical stages below. No commits/push; branch remains
+`codex/setup-vscode`, base `c1c1fc7`. No training, held-out data scoring/access or
+human semantic-quality study in this stage. Existing model/splits are unchanged.
+
+## Completed
+
+- Public immutable GradingInput in `domain/contracts.py`: request/submission IDs,
+  original text/hash, assignment/prompt, rubric version/hash and applicable criteria
+  with four descriptors each. Legacy model-only input remains compatible with frozen
+  exports and weights; explicit adapter excludes IDs/hashes/grading metadata.
+- Strict CriterionSuggestion/ModelResponse and server-created OverallResult plus
+  validation envelopes, usage/timestamps and SemanticAudit. Unknown fields, invalid
+  scores, bools and provider offsets/overall grades are rejected.
+- One common contextual validator in `domain/validation.py`, used through shared
+  `validation_service.py` by CLI, v1 HTTP and legacy HTTP. Exact criterion membership,
+  exact quotes in saved text, all overlapping/duplicate occurrences, Python code-point
+  offsets, escaped segments for JS. No fuzzy repair or silent evidence deletion.
+- Fabricated evidence rejects the entire raw response. Explicit abstention with null
+  score/empty evidence is allowed and leaves the aggregate null. local_ml still
+  returns no rationale/quotes and unavailable_in_local_ml; no fake explanations.
+- JSON Schema 1.0.0 in `schemas/1.0.0/`, combined schema and hashes. Re-export verifies
+  identical files and refuses silent changes within a version. Context checks remain
+  mandatory beyond JSON Schema. `export-schemas` and `validate-response` CLI work.
+- SQLite migration 1→2→3 preserves old review/decision rows. New canonical request,
+  raw response, issues, accepted result and run metadata are separated. Failed runs
+  retain usage/timing too. Raw responses are private/local and never returned in API
+  or CLI validation output. Unexpected runtime failures do not echo secrets/tracebacks.
+- `/v1/grade`, `/v1/validate`, `/v1/reviews/{id}`, `/v1/semantic-audits`. `/grade` stays
+  deprecated compatibility; new UI must use v1. External validation is explicitly
+  validation_only with external_unverified versions, not a live LLM call.
+- Separate human audit form/schema/endpoint. Exact provenance is not evidence
+  sufficiency; global-absence judgments need whole-essay review. No automatic human
+  audit or fabricated semantic metric is claimed.
+
+## Verification
+
+- Full suite: **145 passed**, 3 known warnings (two dependency deprecations, one
+  deliberate duplicate ZIP entry fixture).
+- Re-export verifies unchanged schema bytes/checksums. Unit tests cover all requested
+  score/membership/evidence/Unicode/abstention/overall-label errors and migration.
+- CLI/HTTP validator results match except run IDs and independently measured timing.
+  Raw JSON CR/LF preserved; invalid quote retained in raw with accepted_result=null.
+- Real loopback HTTP smoke used the actual local-ml-v1 and authored synthetic input,
+  exercised v1 grade, v1 validation/CLI equivalence, OpenAPI, persisted raw, and prior
+  manual review/restart recovery. Temporary servers stopped; temporary DB removed.
+  No existing user server replaced. Binding localhost required sandbox permission.
+
+Evidence: [contracts_check.json](../reports/contracts_check.json),
+[api_check.json](../reports/api_check.json). Policy and examples:
+[contracts.md](contracts.md), [semantic_audit.md](semantic_audit.md),
+`examples/contracts-v1/`. New modules: `domain/contracts.py`, `domain/validation.py`,
+`domain/schemas.py`, `validation_service.py`; API/store/service/CLI adapters updated.
+
+## Next
+
+Implement the teacher UI against `/v1/grade` and the exported contract. Use safe
+segments instead of JS slicing with Python offsets. Manual decision endpoint remains
+`/reviews/{id}/decision`; final approval is human. No LLM adapter, live pilot or final
+test campaign exists. Keep the 53.51% selection-dev result honest; test stays untouched.
+
+## Historical state — after local API integration (superseded where noted above)
+
+
+No commits or push. Branch `codex/setup-vscode`, base `c1c1fc7`. Current state
+supersedes historical stage notes below. Frozen data, trained artifacts and selection
+results were not changed. No training or test scoring was performed in this stage.
+
+## Completed
+
+- POST /grade accepts strict GradingInput (work, assignment, rubric), saves the
+  original input, invokes the trusted local-ml-v1 artifact and returns applicable
+  criterion scores and the shared-domain aggregate band. No IDs/targets/features
+  are added, no LLM/quotes/probabilities or automatic final approval.
+- Model loaded once at startup. Missing/corrupt/incompatible artifact leaves API
+  available for manual review. Prediction validation checks applicable criteria.
+  One bounded inference slot; 5-second timeout; late results discarded. Busy,
+  timeout, unsupported criteria and prediction failure do not invent grades.
+- POST /reviews/manual starts without a model. GET /reviews/{id} reads saved work.
+  POST /reviews/{id}/decision accepts strict criterion scores, teacher feedback and
+  expected_revision. Aggregate computed centrally. Decisions append to history;
+  original suggestions/errors and prior decisions remain unchanged. Revision
+  conflicts return 409 rather than overwriting unseen changes.
+- SQLite schema v1, local ignored database, transactionally saved decisions. Restart
+  recovers interrupted processing for manual review. Single process/operator only;
+  no authentication, student delivery or production deployment added.
+- Stable error codes and manual-review URLs; validation errors do not echo private
+  input. Storage failures are explicit, not fake successful saves. Health separates
+  model/storage availability from full product readiness. Interactive /docs enabled.
+
+## Implementation and checks
+
+Files: `api.py`, `grading_service.py`, `reviews.py`, CLI status wording, `.env.example`,
+`tests/test_api.py`, updated health test, synthetic `examples/*.json`,
+`scripts/smoke_api.py`, [API guide](api.md) and status/architecture documentation.
+
+- Full pytest suite: 115 passed, 3 known warnings. Covers model errors, invalid/missing
+  output, unsupported criteria, invalid input/scores, stale revisions, persistence,
+  timeout/busy behavior, late-result isolation, unavailable DB and restart recovery.
+- Real Uvicorn/HTTP with real local-ml-v1 and newly authored synthetic work: /grade
+  200 (position 4, reasoning 3, evidence 2, Merit); manual decision 200; original
+  proposal preserved; after process restart history identical. Missing model:
+  /grade 503 with saved work, successful manual decision; direct manual creation 201.
+  /docs 200. This is functionality verification, not a quality evaluation.
+- Socket binding needed a sandbox exception for loopback only. Smoke servers were
+  stopped and temporary DB removed. No existing user server was stopped/replaced.
+  Full HTTP result: [api_check.json](../reports/api_check.json).
+
+## Run and next stage
+
+Activate `.venv`, restart the existing Uvicorn if needed:
+`python -m uvicorn learnloop.api:create_app --factory --host 127.0.0.1 --port 8000 --workers 1`.
+Open `/docs`. Default DB: `data/local/reviews.sqlite3`; optional exported
+LEARNLOOP_DATABASE_PATH and LEARNLOOP_MODEL_ID. No automatic .env loading.
+
+Teacher website, incomplete-draft autosave, director/event analytics and final demo
+remain pending. application_ready stays false. Model remains 53.51% on selection dev,
+below the 66% target; test quality unknown. Do not tune or score test. Do not retrain
+implicitly while adding UI/API features. `evaluate` and `demo` remain placeholders.
+
+## Historical state — after Prompt 04 (superseded where noted above)
+
+
+Updated: 2026-12-05. No commits or push. Branch `codex/setup-vscode`, base `c1c1fc7`.
+Current status supersedes historical notes below; preserve all existing local work.
+
+## Prompt 04 completed
+
+- Prespecified `configs/baseline.toml` and `docs/training_protocol.md` before model
+  results: Dummy plus exactly three ordered TF-IDF/LogisticRegression candidates.
+  Seed 1729, text-only features, one native numeric thread, train-only fitting.
+- Canonical verified export reader opens only train/dev manifests, inputs, targets
+  and freeze metadata. No test/challenge data or raw ledger is used in training.
+- Six criterion models; each fitted only where its valid target exists. No zero
+  imputation. Single-class criteria use logged Dummy fallback; missing models or
+  empty vocabulary return unsupported_criterion and no aggregate band. No fallback
+  or fitting warnings occurred on this real train set.
+- Strict local prediction: only applicable scores, shared exact-mean grade function,
+  manual review required, evidence=[] and unavailable_in_local_ml. No heuristic
+  quotes, probability/confidence claims or target lookup. No model downloads.
+- Selected global ML config by dev overall-band agreement, then pooled criterion
+  accuracy and prespecified order: word (1,2), C=4. Dummy remains separate.
+- Trusted local registry checks metadata/model hashes and runtime versions before
+  deserialization. Artifact ID only; no web upload or arbitrary request path.
+  Local artifacts are ignored, not published or bundled into a team release yet.
+
+## Observed development results
+
+| Attempt | Dev band matches | Agreement | Coverage |
+|---|---:|---:|---:|
+| Dummy most_frequent | 36 / 114 | 31.58% | 100% |
+| Word (1,2), C=1 | 49 / 114 | 42.98% | 100% |
+| Word (1,2), C=4, selected | 61 / 114 | 53.51% | 100% |
+| Character (3,5), C=1 | 55 / 114 | 48.25% | 100% |
+
+Below 66% pitch target; no extra candidates or threshold changes were tried. Dev
+was used for selection, so these are not unbiased test or live-pilot estimates.
+Per-criterion denominators/accuracy/MAE and all attempts are in the
+[report](../reports/baseline/local-ml-v1.md) and its JSON sibling.
+Selected artifact 2,622,695 bytes; Dummy 1,968 bytes. Warm local selected latency:
+median 2.041 ms, p95 2.568 ms across 114 works, excludes HTTP and model loading.
+Timing is hardware/run dependent, not a production SLA or cost-saving result.
+
+## Checks actually run
+
+- `python -m learnloop train`: completed local-ml-v1. Repeat in a fresh process:
+  local-ml-v1-repeat, identical fixed search. Both runs preserved with all attempts.
+- `python scripts/verify_baseline.py`: exact learned vocabulary/IDF/coefficients,
+  classes/priors, selected config, all dev metrics/predictions and three new-text
+  predictions match. Serialized bytes differ; each artifact has its own integrity
+  hash. Canonical learned-state hashes are in reproducibility.json.
+- Interpreter file-open audit on complete repeat: only train/dev exports/manifests
+  and freeze metadata; test/challenge never opened. Artifact loading and predictions
+  on three newly authored texts work with ALL dataset access denied.
+- `python -m pytest -q`: 98 passed, 3 known warnings (two dependency deprecations,
+  one deliberate duplicate ZIP fixture). Tests include train-only vocabulary/IDF,
+  missing targets, single-class fallback, unsupported/empty-vocabulary handling,
+  unrounded 3/4/5-criterion grades, ID rejection and pre-unpickle tamper checks.
+- Editable package reinstalled without dependencies or new downloads; existing
+  installed numpy 2.5.5 and threadpoolctl 3.8.0 are now direct declared dependencies.
+
+Implementation: `data/model_exports.py`, `models/{baseline,metrics,artifacts,training}.py`,
+CLI train, `tests/test_baseline.py`, updated CLI test, `scripts/verify_baseline.py`.
+Models/registry/dev predictions: ignored `artifacts/local_ml/`. Shareable numeric
+reports/metadata: `reports/baseline/`. Inputs/targets and frozen split untouched.
+
+## Next stage and remaining limits
+
+Integrate `load_trusted("local-ml-v1").predict(GradingInput)` into grading API/manual
+review storage. `evaluate` and `demo` still fail explicitly as not implemented;
+health stays scaffold-only. No LLM, UI, student send, live pilot or final test campaign.
+Test scoring remains prohibited at this stage. Future test campaign needs all modes,
+attempt budgets and configurations registered first. No additional tuning under the
+fixed baseline-policy-1 without a documented new development policy.
+
+## Historical state — after Prompt 03 (superseded where noted above)
+
+
+Updated: 2026-12-05. Current state supersedes historical notes below. No commit/push
+has been performed; branch `codex/setup-vscode`, base `c1c1fc7`. All work stays local.
+
+## Prompt 03 completed
+
+- AN selected for 539 valid human archive examples before modeling; seed 1729 fixed
+  in `configs/split.toml`. No seed search, training or test predictions.
+- Connected components join student IDs and complete whitespace-normalized texts;
+  excluded/other-course submissions can bridge components without entering training.
+  AN has 288 components; largest selected size 6. Globally, five components join
+  different students; none touches the selected AN course. Synthetic tests cover
+  transitive cross-student overlap.
+- Frozen `split-v1`: train 318 works / 172 groups; dev 114 / 58; test 107 / 58.
+  Test SHA-256: `cebd9238cd62e284a65041cd5400712c0291db510542951a3b171e070cf3b725`.
+  All six criteria and classes 1–4 have train support above predefined thresholds.
+- Three label-blind dev demo IDs: S4896247, S8168094, S2511872. These are reservations,
+  not yet rehearsed normal/hard/failure scenarios. All 98 AN appeal_extra candidates
+  pass disjointness/eligibility checks and form a separate biased challenge set.
+- No unused representative same-course archive remains for an independent pilot
+  proxy. UX testing is interface testing, not independent quality measurement.
+- `GradingInput` accepts only text, assignment and rubric; nested extra fields fail.
+  Routing IDs are outside model input. Labels are exported separately. The boundary
+  is procedural, not cryptographic secrecy from the repository owner.
+- Protocol fixes denominators, refusal/failure accounting, mode separation,
+  development-only tuning and final-test gates. A frozen snapshot accompanies IDs,
+  hashes and inclusion reasons. Existing versions cannot be silently overwritten.
+
+## Prompt 03 files and checks
+
+Implementation: `domain/inputs.py`, `data/prepared.py`, `data/grouping.py`,
+`data/splitting.py`, CLI `split`, `configs/split.toml`, `tests/test_splitting.py`.
+Policy: [evaluation_protocol.md](evaluation_protocol.md). Frozen outputs:
+`data/manifests/split-v1/`; separate full input/target exports under ignored
+`data/local/evaluation/split-v1/`. These are dataset artifacts, not predictions.
+
+| Check actually run | Result |
+|---|---|
+| First `python -m learnloop split` | Created split-v1, no fitting/predictions |
+| Repeated CLI invocation | Exit 0; all frozen bytes and modification times unchanged |
+| Real split ID/student/text/component overlap | No overlap across train/dev/test/challenge |
+| Every exported inference/target row | Strict contracts valid; matching IDs and counts |
+| `python -m pytest -q` | 85 passed; 3 known warnings |
+| Tampering, changed seed/protocol, missing new-version rationale | Rejected by tests; no silent repair |
+
+Full evidence: [split verification](../reports/split_verification.json) and
+[summary](../data/manifests/split-v1/summary.md). Warnings are two existing dependency
+deprecations and one intentional duplicate ZIP-entry fixture warning.
+
+## Next stage
+
+Implement local ML training using train inputs/targets; fit TF-IDF only within train,
+choose hyperparameters on dev. Reuse shared input and grade functions. Keep the
+frozen test untouched until all mode configurations and evaluation rules are ready.
+`train`, `evaluate`, `demo` still fail explicitly as not implemented. Health remains
+scaffold-only. No grading quality, user benefit, model cost or pilot result is known.
+
+## Historical state — after Prompt 02 (superseded where noted above)
+
+Current state supersedes the historical Prompt 01 notes below. No commit/push has
+been performed; the user prohibition remains in force. Branch `codex/setup-vscode`,
+base `c1c1fc7`. Existing local work is preserved.
+
+## Prompt 02 completed
+
+- One deterministic, bounded ZIP/CSV reader in `learnloop.data.archive`; no extraction
+  or changes to the archive. Reads README plus all eight tables, identifies schema
+  differences, computes actual ZIP SHA-256 and member hashes.
+- `prepare --data-archive` or exported `LEARNLOOP_DATA_ARCHIVE`, with CLI precedence.
+  Optional output/report directories. No user paths embedded in code or team config.
+- Normalization preserves raw values, text, line endings and UTF-8 text hashes.
+  Courses/grade names use explicit rules; parsed dates retain original timezone
+  semantics. Date comparisons use typed values and inclusive date-only validity.
+- Exact duplicate-key rows collapse with references; conflicting variants are all
+  quarantined. Strict JSON/int/criterion checks, grade recomputation, joins, rubric
+  completeness and assignment validity. No repaired or guessed scores.
+- Lossless ledger, quarantine references and five possibly overlapping cohort views;
+  data-quality JSON/Markdown report with counts, denominators, overlap and example IDs.
+- No split, course choice or training; candidate sets are not train/test sets.
+
+## Prompt 02 files
+
+`src/learnloop/data/{archive,parsing,audit,prepare}.py`, data namespace exports,
+`src/learnloop/cli.py`, `.env.example`, `tests/test_data.py`, updated CLI placeholder
+test, README, architecture/requirements/data documentation and this state file.
+Reports: `reports/data_quality.json`, `reports/data_quality.md`,
+`reports/data_verification.json`. Full raw/normalized ledger is under ignored
+`data/local/prepared/<archive-sha256>/data-audit-1/`; source data are not added to Git.
+
+## Prompt 02 checks actually run
+
+| Check | Result |
+|---|---|
+| `python -m learnloop prepare --data-archive <local ZIP>` | Exit 0; all eight tables audited |
+| Two calls to the same canonical prepare_archive used by CLI | All produced files byte-identical; JSON reports equal |
+| ZIP hash before/after | Unchanged: `0b08f019e3c3a24efafd788e363a4dd86eac0f6bdfecdac7cf481378eebb4129` |
+| Row conservation | All 4876 input records in ledger; per-table dispositions reconcile; main included/excluded reconcile |
+| `python -m pytest -q` | 60 passed; 3 warnings (two pre-existing dependency deprecations, one deliberately duplicated ZIP entry fixture) |
+| Real CLI with environment variable, CLI override and missing-path cases | Tested on synthetic pack; correct exit codes |
+| Unsafe/duplicate/symlink ZIP paths and bounded gzip expansion | Rejected in tests |
+
+Submissions 3011 → 3003, calibration 302 → 300, appeals 606 → 600 after exact dedup.
+Main candidates: 2366 (AN 539, FN 178, MK 429, PL 356, PM 484, UX 380).
+13 invalid JSON labels and 2 empty texts are quarantined. Ungraded 59; legacy pilot
+104; appeal challenge 509 (one quarantined); calibration 300. Views overlap: 49
+legacy pilot records are also appeal_extra. Ordinary appealed archive records are
+not dropped: 82 remain in main. All 2931 recomputed submission bands match the
+normalized archive; 59 missing labels and 13 invalid JSON labels are not imputed.
+Five repeated-text groups are reported for later grouping. These are audit counts,
+not evidence of model accuracy.
+
+## Next stage
+
+Choose one course with a recorded rationale; build grouped student/equal-text
+train/dev/test manifests before modeling. Freeze data/audit version and checksums.
+Keep the single loader and domain grade function. Build an explicit feature allowlist;
+the audit ledger contains post-grading fields and must never be fed wholesale to a
+model. No UI, model evaluation or split is claimed complete here.
+
+Current limitations: schema-changing packs fail explicitly; larger-than-policy
+archives need a deliberate limit change; timezone-unspecified source dates remain
+unspecified; no original assignment case files. Full policy: [data_policy.md](data_policy.md).
+
+## Historical state — after Prompt 01 (superseded where noted above)
+
+Updated: 2026-12-05. Branch: `codex/setup-vscode`, base commit `c1c1fc7`.
+All Prompt 00/01 changes remain uncommitted. **No commits or push for any subsequent
+prompt until the user explicitly authorizes them.** Do not discard existing changes.
+
+## Completed
+
+- Prompt M and all six supplied source files inspected; source hashes and limitations
+  recorded. No completed HW5 architecture was supplied, only assignment/template.
+- Requirements separated into HW6, pitch/data constraints, selected extras and future
+  ideas. Four owner slots A–D and integration sequence documented.
+- Installable `src/learnloop` package, runtime/development/build version pins, `.env.example`.
+- Working `doctor` and FastAPI factory with `/health`; false application readiness is explicit.
+- `prepare`, `train`, `evaluate`, `demo` registered but fail with exit 2 and NOT IMPLEMENTED.
+- One domain grade-band function implements source-pack boundaries without rounding.
+- Requested folders exist: src/learnloop, web/templates, web/static, tests, configs,
+  prompts, artifacts, reports, data/manifests, data/evaluation, scripts, docs.
+- Existing VS Code configuration and environment checks preserved.
+- No models downloaded, no API key requested, no source documents/data published.
+
+## Files changed in Prompt 01
+
+- `AGENTS.md`: persistent user no-commit instruction and canonical implementation rules.
+- `README.md`, `.gitignore`, `.env.example`, `pyproject.toml`, `requirements.txt`,
+  `requirements-dev.txt`, `requirements-build.txt`: status/setup/configuration/packaging.
+- `src/learnloop/{__init__,__main__,cli,doctor,api}.py`: install, CLI and health-only API.
+- `src/learnloop/domain/{__init__,grading}.py`: single aggregation function.
+- `src/learnloop/data/__init__.py`: namespace reserved for next-stage shared loader.
+- `tests/test_scaffold.py`: CLI/HTTP/aggregation tests; prior environment tests retained.
+- `docs/{requirements,architecture,sources,project_state}.md`: requirements/design/provenance.
+- `docs/vscode_setup.md`: package installation and next-step instructions.
+- `configs/README.md`, `prompts/README.md`, requested empty-directory markers.
+- `reports/scaffold_check.json`: observed runtime check results, versions and warnings.
+
+## Checks actually run
+
+| Check | Result |
+|---|---|
+| Editable install in the project Python 3.12 `.venv` | Passed; learnloop 0.1.0 |
+| Import package, including CLI from outside repository in pytest | Passed |
+| `python -m pip --no-cache-dir check` | No broken requirements |
+| `python -m pip install --no-index -r requirements-dev.txt` | All exact pins already satisfied; not a clean-machine test |
+| `python -m learnloop doctor --json` | status ok; application_ready false |
+| `python -m pytest -q` | 23 passed, 2 dependency deprecation warnings |
+| FastAPI TestClient GET /health | 200 with scaffold/false readiness |
+| Real Uvicorn GET /health on 127.0.0.1:8765 | 200, expected JSON; server stopped afterward |
+| Jinja2 rendering / Pydantic serialization / scikit-learn synthetic fit-predict | Passed; compatibility only, not a grading model |
+
+Sandbox network/binding restrictions required approval for package download and the
+loopback HTTP check. No public listener was started. Test warnings concern FastAPI's
+OpenTelemetry _logs import and Starlette's deprecated httpx TestClient transport.
+They were not suppressed. Tested platform: macOS arm64, CPython 3.12.0. No second-team
+rerun or Linux/Windows validation has occurred. Full record: [check report](../reports/scaffold_check.json).
+
+## Limits and decisions not yet made
+
+No chosen course, shared loader, record-level audit, frozen train/dev/test manifests,
+trained grading model, inference pipeline, evaluation results, persistent review
+database or web pages. `.env.example` is a reserved interface, not active config.
+The independent ML model is a new architecture component; its quality is unknown.
+Pitch thresholds are targets only. Model, prompt and dataset-result versions do not
+exist yet. Installed scikit-learn is not an implemented local_ml baseline.
+Directory markers are not data/manifests or model stand-ins. Only synthetic unit
+fixtures were used in checks. Role slots A–D still need names assigned by the team.
+
+## Next stage — Prompt 02: shared data layer
+
+1. Use the available local archive or ask a teammate only for a missing local path.
+   Never hardcode Yana's path; implement central path/config handling once.
+2. Audit keys, duplicate IDs/text, course/assignment/criteria joins, validity dates,
+   missing labels and the source README's sampling limitations.
+3. Choose one course without test-result selection; explicitly handle archive,
+   appeal_extra, PILOT and ungraded rows with counts/reasons.
+4. Define typed input/label/reference contracts and allowlist, then group students
+   and duplicate text before splitting and freezing manifest checksums.
+5. Reuse `domain.grading.grade_band_from_scores`; do not write another threshold
+   implementation. Add meaningful loader/leakage checks before modeling or UI.
+
+Do not implement decorative pages or claim HW6 completion at this stage.

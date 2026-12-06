@@ -1,0 +1,126 @@
+{
+  "scope": "purposive diagnostic review of four already-inspected tuning cases, not a population metric",
+  "reviewer_kind": "assistant",
+  "human_semantic_audit_completed": false,
+  "targets_changed": false,
+  "test_data_used": false,
+  "confirmation_data_used": false,
+  "notes": [
+    {
+      "submission_id": "S1202485",
+      "source_text_sha256": "ec9e0607887b34990dbfe39faa7e8ebe46aae7e42b41456196175694466a74df",
+      "review_id": "e5e31435-a11e-41a7-8b76-6594bb3a7b2b",
+      "title": "Observed improvement but unsupported rationale remains",
+      "assistant_observation": "evidence rises from 2 to 3 and acknowledges case figures. Position rationale still says the position is only implied despite the explicit first-paragraph central claim. Structure rationale misses numbered signposting.",
+      "suggestions": [
+        {
+          "criterion": "position",
+          "score": 3,
+          "short_rationale": "The essay takes a clear position on evening delivery at Kitro, but the position is not directly stated and is implied through recommendations."
+        },
+        {
+          "criterion": "reasoning",
+          "score": 3,
+          "short_rationale": "The claims are supported with reasons, but some objections are ignored."
+        },
+        {
+          "criterion": "evidence",
+          "score": 3,
+          "short_rationale": "The essay uses specific figures and details from the case, but some points are not directly supported by the case material."
+        },
+        {
+          "criterion": "independent_thinking",
+          "score": 3,
+          "short_rationale": "The essay goes beyond the standard points by providing an own example and an acknowledged objection."
+        },
+        {
+          "criterion": "structure",
+          "score": 3,
+          "short_rationale": "The essay has an introduction, a body, and a conclusion, but the order is not clearly signposted."
+        }
+      ]
+    },
+    {
+      "submission_id": "S8168094",
+      "source_text_sha256": "9bde22afd1e7e3cd18801fa186e0458dba524d2ef394165bfb5c79ff4c8ed4db",
+      "review_id": "5ba04303-7dff-4aaa-953e-6d778c56983f",
+      "title": "Unsupported structure judgment",
+      "assistant_observation": "structure=2 and rationale says body lacks signposting, while paragraphs begin One central consideration / Another important factor / Additionally and end In summary. Exact quotes do not establish this rationale.",
+      "suggestions": [
+        {
+          "criterion": "position",
+          "score": 4,
+          "short_rationale": "The essay clearly states the position that Tunely should first describe who leaves and when before building any churn model."
+        },
+        {
+          "criterion": "reasoning",
+          "score": 3,
+          "short_rationale": "The essay provides reasons for the position, including the importance of defining the problem and the role of survival curves and churn definitions."
+        },
+        {
+          "criterion": "evidence",
+          "score": 2,
+          "short_rationale": "The essay uses examples and definitions to support the claims, but does not provide specific figures or case details from the Tunely case study."
+        },
+        {
+          "criterion": "structure",
+          "score": 2,
+          "short_rationale": "The essay has a clear introduction and conclusion, but the body lacks signposting and is not clearly ordered."
+        }
+      ]
+    },
+    {
+      "submission_id": "S1576886",
+      "source_text_sha256": "b0e35a9a0ad81cfecbb493c353fcaa45528fe85c7d053b882b50cfcc958ae804",
+      "review_id": "a8c609b3-c561-46fb-8512-dd1a388637e6",
+      "title": "Potential overgrading and unresolved contradiction",
+      "assistant_observation": "S changes the category from the old raw Merit to Distinction against archived Pass. Reasoning=4 claims an objection is answered; the ending says the CEO asked for a model and should get one. This needs teacher review, not automatic acceptance.",
+      "suggestions": [
+        {
+          "criterion": "position",
+          "score": 4,
+          "short_rationale": "The essay takes a clear position on the churn analysis at Tunely, focusing on defining churn and identifying who leaves and when before building a model."
+        },
+        {
+          "criterion": "reasoning",
+          "score": 4,
+          "short_rationale": "The claims are argued with reasons, and an objection is stated fairly and answered."
+        },
+        {
+          "criterion": "evidence",
+          "score": 3,
+          "short_rationale": "The essay uses specific figures and details from the student's own practice to support the argument."
+        },
+        {
+          "criterion": "structure",
+          "score": 4,
+          "short_rationale": "The essay has an introduction, a clearly ordered body, and a conclusion, with paragraphs each doing one job."
+        }
+      ]
+    },
+    {
+      "submission_id": "S2511872",
+      "source_text_sha256": "40b7a2c2245709a7c13b32a7e7de89d243c225d585fb2ac16cf6fc8c2370c632",
+      "review_id": "99acc7a6-575e-4f8f-afb6-37e1d5f3ce83",
+      "title": "Potential reference-label inconsistency",
+      "assistant_observation": "Archived evidence=1 says no figure/detail, but the essay contains required 40,000 versus obtained 26,000 visitors. The model also returns evidence=1 and claims no specific figures. Do not silently relabel or count this as verified semantic correctness.",
+      "suggestions": [
+        {
+          "criterion": "position",
+          "score": 2,
+          "short_rationale": "The essay hints at a position but does not clearly state it, and most points are about color psychology and sample size, not the test results."
+        },
+        {
+          "criterion": "reasoning",
+          "score": 1,
+          "short_rationale": "The essay asserts some claims but does not provide reasons to support them, and does not acknowledge any objections."
+        },
+        {
+          "criterion": "evidence",
+          "score": 1,
+          "short_rationale": "The essay does not use any specific figures or details from the case or the student's own practice to support the argument."
+        }
+      ]
+    }
+  ]
+}

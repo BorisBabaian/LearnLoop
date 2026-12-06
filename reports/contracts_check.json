@@ -1,0 +1,40 @@
+{
+  "contract_version": "1.0.0",
+  "pytest": {
+    "passed": 145,
+    "warnings": 3,
+    "exit_code": 0,
+    "command": "python -m pytest -q"
+  },
+  "schema_reexport_unchanged": true,
+  "schema_hashes": {
+    "CriterionSuggestion.schema.json": "e36dade3460cbab33ed7e016669f7729f98f33f7242119dfcf122c8e0bb33131",
+    "GradingInput.schema.json": "531666c9ef8904c7c3eda20cd7d0ca67e2ebf01709a5cd78c7f51ac74fc3b6b9",
+    "GradingResponse.schema.json": "c1604c2eaa057a8e72f608d445bfd749a525307938e361102be4216435cb34c4",
+    "ModelResponse.schema.json": "2b2cd300f4100ef4c57a7bde64ef820d76bbdbfda673602ff5652c2257f7e689",
+    "OverallResult.schema.json": "171914221898587f0cb0c7916b0c212c10a4e673bce4ef1aa90a5d196c7b3270",
+    "SemanticAudit.schema.json": "3be0ad81496dc38a6ea24af843c14696bf38c31d124aed957fb623da5b6180bb",
+    "ValidationOutcome.schema.json": "c05e379ff56be10c9ea41655491a59d20020d751f180d8e073070ad29986dab1",
+    "ValidationRequest.schema.json": "82ad9766ccbf3ef910a1ad2884bf76da53f033fbd4297deb1a3bb4ef78a88d9c",
+    "contracts.schema.json": "2ec2d5c3663197d4c29de676479f5339670e1e904a94861c840a682834f85f54"
+  },
+  "cases": [
+    "missing/extra/duplicate criterion",
+    "score 0/5/bool/float/string rejected",
+    "assignment-only/fabricated/empty quote rejected",
+    "all exact and overlapping occurrences",
+    "emoji/Cyrillic/quotes/newlines",
+    "abstain null; no overall grade on abstain",
+    "local_ml evidence unavailable",
+    "inconsistent overall grade rejected",
+    "unknown fields/provider offsets rejected",
+    "raw CRLF preserved",
+    "CLI/HTTP equivalence",
+    "non-destructive DB migration",
+    "sanitized runtime errors"
+  ],
+  "test_dataset_used": false,
+  "model_retrained": false,
+  "human_semantic_audit_performed": false,
+  "commits_or_push": false
+}

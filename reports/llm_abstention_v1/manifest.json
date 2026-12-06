@@ -1,0 +1,96 @@
+{
+  "protocol_sha256": "71addbdb759df213f3cca7c1c23e483cd28eba7db85b2cf3e909a664f09a5f61",
+  "input_hashes": {
+    "dev.json": "0bf4830e5f5d4025166ceca6499357f2c74614e926e48d06daae6be982205a08",
+    "demo.json": "c46ff81ffeae4d10a1e4b733e7cdca4aeabfda7751cb69af7532b42f20339ff1",
+    "dev.inputs.jsonl": "af2f90a0c876643d0a1104a4aad96fcff9d0a6050b580cc4f0d60613f1fd48a4"
+  },
+  "selected_dev_ids": [
+    "S4896247",
+    "S8168094",
+    "S2511872",
+    "S1160177",
+    "S1202485",
+    "S1285284",
+    "S1372328",
+    "S1395663",
+    "S1576886",
+    "S1796394",
+    "S1799018",
+    "S1856855"
+  ],
+  "demo_ids": [
+    "S4896247",
+    "S8168094",
+    "S2511872"
+  ],
+  "test_data_used": false,
+  "configs": {
+    "A": {
+      "provider": "ollama",
+      "base_url": "http://127.0.0.1:11434",
+      "model": "qwen2.5:1.5b-instruct-q4_K_M",
+      "timeout": 90.0,
+      "max_output_tokens": 1024,
+      "context_budget": 12288,
+      "temperature": 0.0,
+      "seed": 1729,
+      "pin_path": "artifacts/ollama/qwen2.5-1.5b-q4km.pin.json",
+      "l1_path": "prompts/llm/learnloop-rubric-v2/L1.txt",
+      "l2_path": "prompts/llm/learnloop-rubric-v2/L2.txt",
+      "prompt_version": "learnloop-rubric-v2",
+      "prompt_assembly": "json_instructions_v1"
+    },
+    "B": {
+      "provider": "ollama",
+      "base_url": "http://127.0.0.1:11434",
+      "model": "qwen2.5:1.5b-instruct-q4_K_M",
+      "timeout": 90.0,
+      "max_output_tokens": 1024,
+      "context_budget": 12288,
+      "temperature": 0.0,
+      "seed": 1729,
+      "pin_path": "artifacts/ollama/qwen2.5-1.5b-q4km.pin.json",
+      "l1_path": "prompts/llm/learnloop-rubric-v3/L1.txt",
+      "l2_path": "prompts/llm/learnloop-rubric-v3/L2.txt",
+      "prompt_version": "learnloop-rubric-v3",
+      "prompt_assembly": "json_instructions_v1"
+    },
+    "C": {
+      "provider": "ollama",
+      "base_url": "http://127.0.0.1:11434",
+      "model": "qwen2.5:1.5b-instruct-q4_K_M",
+      "timeout": 90.0,
+      "max_output_tokens": 1024,
+      "context_budget": 12288,
+      "temperature": 0.0,
+      "seed": 1729,
+      "pin_path": "artifacts/ollama/qwen2.5-1.5b-q4km.pin.json",
+      "l1_path": "prompts/llm/learnloop-rubric-v3/L1.txt",
+      "l2_path": "prompts/llm/learnloop-rubric-v3/L2.txt",
+      "prompt_version": "learnloop-rubric-v3",
+      "prompt_assembly": "system_instructions_v2"
+    }
+  },
+  "prompts": {
+    "A": {
+      "prompt_version": "learnloop-rubric-v2",
+      "l1_sha256": "95ebd816a1165ea9801392eb4c61f2fe0532a7c8d3c04b0f0c5cb8e1b5dcd867",
+      "l2_sha256": "c1d6e630e48c69b9ada53624634f556e1e7dd4c7b69da210fdede28a62500e77",
+      "assembly_version": "json_instructions_v1"
+    },
+    "B": {
+      "prompt_version": "learnloop-rubric-v3",
+      "l1_sha256": "d4ecb4d8eda36bfa6914adc7de83e752c1209de67a508e11beb48ab3b63433c3",
+      "l2_sha256": "28143a0ce53ba426b73800261441bccd2116ff06e9ce26e8566c8558f5631be8",
+      "assembly_version": "json_instructions_v1"
+    },
+    "C": {
+      "prompt_version": "learnloop-rubric-v3",
+      "l1_sha256": "d4ecb4d8eda36bfa6914adc7de83e752c1209de67a508e11beb48ab3b63433c3",
+      "l2_sha256": "28143a0ce53ba426b73800261441bccd2116ff06e9ce26e8566c8558f5631be8",
+      "assembly_version": "system_instructions_v2"
+    }
+  },
+  "pin_sha256": "e81bd44dcd85a30b346d5fc2de7f3b6d70ef858445a21a312b816a0f7a60efe9"
+}

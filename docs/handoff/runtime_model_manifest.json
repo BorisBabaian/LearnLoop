@@ -1,0 +1,16 @@
+{
+  "filename": "LearnLoop-local-ml-v1.zip",
+  "sha256": "2d6cfc4164bc411344d98ceb2c2524fbb1ae36ddcabae27662e8902068f85cd2",
+  "bytes": 979088,
+  "contains": "trusted local-ml-v1 selected/Dummy/metadata/config/protocol, scoped registry and Qwen metadata pin only",
+  "excludes": [
+    "essays",
+    "archive labels",
+    "dev predictions",
+    "SQLite databases",
+    "Ollama executable",
+    "LLM weights"
+  ],
+  "runtime": "Exact runtime versions checked by artifacts/local_ml/local-ml-v1/metadata.json; originally CPython 3.12.0",
+  "distribution": "Separate team transfer; do not upload untrusted model archives via web; no default registry overwrite"
+}

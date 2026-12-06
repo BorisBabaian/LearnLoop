@@ -1,0 +1,12 @@
+{
+  "prompt_version": "learnloop-rubric-v5",
+  "l1_sha256": "ba666a3d0f7515877658048a754ef071bcf39598b5923f6cfe89a9ab6550b571",
+  "l2_sha256": "34cc0e143d236b78373d56acc29fc758fec07f79c38c3e22b40e2f028a145a63",
+  "assembly_version": "system_instructions_v2",
+  "files": {
+    "L1": "prompts/llm/learnloop-rubric-v5/L1.txt",
+    "L2": "prompts/llm/learnloop-rubric-v5/L2.txt"
+  },
+  "authored_on": "2026-12-06",
+  "reason": "Whole-text descriptor matching after dev-only error analysis; no embedded labels or grade adjustment"
+}

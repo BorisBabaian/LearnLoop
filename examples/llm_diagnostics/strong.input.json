@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "strong",
+  "submission_id": "legacy-strong",
+  "text": "I recommend continuing the later hours for another limited trial, because the evidence indicates a useful access benefit at a measurable cost. The 400 pounds for 80 additional visits means 5 pounds per extra visit. Also, 60 out of 80 surveyed visitors preferred later hours, or 75 percent. These figures support demand, though they do not prove that the service is worth any price. Some may object that we should spend the money on books instead. That is a fair opportunity cost, so I would cap the extra budget at 400 pounds and compare visits and book demand before a permanent decision. In conclusion, continue conditionally and review the cost and access benefit after the next four weeks.",
+  "text_hash": "50557bc186a4c82fae62de28af912f2788dd604f84f54fb5c005e30ee627a799",
+  "assignment_id": "legacy-unversioned",
+  "prompt": "A town library tested closing later for four weeks. Extra cost was 400 pounds and there were 80 additional visits. In a survey, 60 of those 80 visitors preferred the later hours. Recommend continuing or stopping and justify the trade-off between access and cost. All facts needed for this task are provided here.",
+  "rubric_version": "legacy-unversioned",
+  "rubric_hash": "389acfaf6c775859d1a556a08160ee4a66e6350662517e11149a29d436a297f5",
+  "criteria": [
+    {
+      "criterion": "position",
+      "name": "position",
+      "descriptors": [
+        {
+          "band": 1,
+          "descriptor": "No relevant decision is expressed; the text is off-topic."
+        },
+        {
+          "band": 2,
+          "descriptor": "A relevant decision is hinted at but unclear."
+        },
+        {
+          "band": 3,
+          "descriptor": "A clear relevant decision is stated."
+        },
+        {
+          "band": 4,
+          "descriptor": "An explicit decision is consistently connected to the stated goal and trade-off."
+        }
+      ]
+    },
+    {
+      "criterion": "reasoning",
+      "name": "reasoning",
+      "descriptors": [
+        {
+          "band": 1,
+          "descriptor": "No relevant reasons support a decision."
+        },
+        {
+          "band": 2,
+          "descriptor": "One relevant reason is asserted without considering trade-offs."
+        },
+        {
+          "band": 3,
+          "descriptor": "Explains a decision with relevant reasons and acknowledges a drawback."
+        },
+        {
+          "band": 4,
+          "descriptor": "Explains the causal trade-off and responds to a plausible objection with a reasoned limitation."
+        }
+      ]
+    },
+    {
+      "criterion": "evidence",
+      "name": "evidence",
+      "descriptors": [
+        {
+          "band": 1,
+          "descriptor": "No relevant supplied fact or figure is used."
+        },
+        {
+          "band": 2,
+          "descriptor": "Uses only generic examples or unsupported numerical claims."
+        },
+        {
+          "band": 3,
+          "descriptor": "Uses at least one correct supplied fact or figure to support a reason."
+        },
+        {
+          "band": 4,
+          "descriptor": "Uses several correct supplied figures and derived calculations to explain the trade-off."
+        }
+      ]
+    }
+  ]
+}

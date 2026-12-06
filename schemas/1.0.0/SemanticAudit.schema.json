@@ -1,0 +1,78 @@
+{
+  "$id": "urn:learnloop:contracts:1.0.0:SemanticAudit",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "absence_claim_checked": {
+      "title": "Absence Claim Checked",
+      "type": "boolean"
+    },
+    "audited_at": {
+      "format": "date-time",
+      "title": "Audited At",
+      "type": "string"
+    },
+    "criterion": {
+      "enum": [
+        "position",
+        "reasoning",
+        "evidence",
+        "independent_thinking",
+        "structure",
+        "language"
+      ],
+      "title": "Criterion",
+      "type": "string"
+    },
+    "judgment": {
+      "enum": [
+        "supports_score",
+        "insufficient",
+        "contradicts_score",
+        "not_assessable"
+      ],
+      "title": "Judgment",
+      "type": "string"
+    },
+    "notes": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Notes",
+      "type": "string"
+    },
+    "reviewed_full_essay": {
+      "title": "Reviewed Full Essay",
+      "type": "boolean"
+    },
+    "reviewer": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Reviewer",
+      "type": "string"
+    },
+    "run_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "reviewer",
+    "audited_at",
+    "criterion",
+    "judgment",
+    "reviewed_full_essay",
+    "absence_claim_checked",
+    "notes"
+  ],
+  "title": "SemanticAudit",
+  "type": "object"
+}

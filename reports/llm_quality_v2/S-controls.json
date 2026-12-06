@@ -1,0 +1,131 @@
+{
+  "condition": "S",
+  "scope": "controls",
+  "status": "complete",
+  "results": [
+    {
+      "submission_id": "legacy-weak",
+      "review_id": "6b4ceda0-6b1f-49a5-9235-f17f8abf7b14",
+      "http_status": 200,
+      "validation_status": "accepted",
+      "scores": {
+        "position": 1,
+        "reasoning": 1,
+        "evidence": 1
+      },
+      "grade_band": "Not yet",
+      "abstained_criteria": 0,
+      "verified_quotes": 3,
+      "latency_ms": 12294.920834014192,
+      "required_criteria": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 989,
+            "output_tokens": 167,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "wall_latency_ms_all_outcomes": 12302.89966694545,
+      "case": "weak",
+      "expected": "full_grade_mean_at_most_2",
+      "control_passed": true
+    },
+    {
+      "submission_id": "legacy-strong",
+      "review_id": "c1cf04e4-c3fe-4d77-aa6c-024ace7565a0",
+      "http_status": 200,
+      "validation_status": "accepted",
+      "scores": {
+        "position": 4,
+        "reasoning": 4,
+        "evidence": 4
+      },
+      "grade_band": "Distinction",
+      "abstained_criteria": 0,
+      "verified_quotes": 5,
+      "latency_ms": 22348.895250004716,
+      "required_criteria": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 1124,
+            "output_tokens": 272,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "wall_latency_ms_all_outcomes": 22358.622750034556,
+      "case": "strong",
+      "expected": "full_grade_mean_at_least_3",
+      "control_passed": true
+    },
+    {
+      "submission_id": "legacy-missing_material",
+      "review_id": "20411415-756e-42a2-bf03-854d0133ba29",
+      "http_status": 200,
+      "validation_status": "needs_review",
+      "scores": {},
+      "grade_band": null,
+      "abstained_criteria": 3,
+      "verified_quotes": 0,
+      "latency_ms": 17784.488125005737,
+      "required_criteria": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "sent": true,
+          "usage": {
+            "input_tokens": 1097,
+            "output_tokens": 186,
+            "model_fee_usd": null
+          },
+          "error_code": null,
+          "quote_errors": 0,
+          "issue_codes": []
+        }
+      ],
+      "wall_latency_ms_all_outcomes": 17794.514375040308,
+      "case": "missing_material",
+      "expected": "all_abstain",
+      "control_passed": true
+    }
+  ],
+  "targets_read": false,
+  "test_data_used": false,
+  "started_at": "2026-12-05T23:09:11.157486+00:00",
+  "execution_code_sha256": {
+    "src/learnloop/providers/base.py": "e8cd2b38d17c65775134f73197284657f54788c57e44d84c749afb0f52fa64e5",
+    "src/learnloop/providers/evidence_catalog.py": "3bf52d04e2655d9744a69a1eb7344263d30de0d75df912b11dc5c25aa0632fcf",
+    "src/learnloop/providers/wire_schema.py": "bc54fe5cedb80a5a229f0feed95411036a01aa6cc459874248b0a0986d79290b",
+    "src/learnloop/providers/prompts.py": "ce47adfae99d404dcee8816be68fcd14858f1a9e58658bab374f00b435681a51",
+    "src/learnloop/providers/ollama.py": "3b5b8317a5b21a41e4a8d5a176bff646a7790822ce782d4b4833992c279db4b2",
+    "src/learnloop/providers/runner.py": "099d8b6f322be79ac18f8ad038672bb14d4e78c7c4eca86b7398a87c90981988",
+    "src/learnloop/domain/validation.py": "df172c619d203b20527abaa6fb4a1f0892d2674051116627af6400ca931e5b86"
+  },
+  "summary": {
+    "works": 3,
+    "full_grades": 2,
+    "rejected": 0,
+    "scored_criteria": 6,
+    "criterion_opportunities": 9,
+    "abstained_criteria": 3,
+    "verified_quotes": 8,
+    "raw_quote_errors": 0,
+    "generation_attempts": 3,
+    "median_latency_ms_accepted": 17784.488125005737,
+    "model_fee_usd": null
+  },
+  "all_passed": true
+}
