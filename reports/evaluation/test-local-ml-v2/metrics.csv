@@ -1,0 +1,2 @@
+mode,N,V,C,C_over_N,C_over_V,V_over_N,threshold,required_matches,gate_achieved,latency_median_ms,latency_p95_ms,llm_attempts,fee_total_usd
+local_ml,107,107,67,0.6261682242990654,0.6261682242990654,1.0,0.66,71,False,15.367,19.774,0,

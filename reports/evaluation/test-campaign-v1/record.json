@@ -1,0 +1,48 @@
+{
+  "registration": "test-campaign-v1",
+  "registration_sha256": "a5955196b8df84c6a5860a4f70ee76642dc401f67ac3a197a38f370994697b6a",
+  "completed_at": "2026-12-06T13:24:19.331123+00:00",
+  "dataset": "split-v1/test",
+  "N": 107,
+  "threshold": 0.66,
+  "required_matches": 71,
+  "primary": {
+    "model": "local-ml-v3",
+    "C": 65,
+    "N": 107,
+    "C_over_N": 0.6074766355140186,
+    "V": 107,
+    "wilson95": [
+      0.513,
+      0.695
+    ],
+    "gate_achieved": false,
+    "metrics_sha256": "2d93187f9ec7d4c91aec8dcf3bb7b6944fe24a177f08798861b98587efb135d8"
+  },
+  "secondary": {
+    "model": "local-ml-v2",
+    "C": 67,
+    "N": 107,
+    "C_over_N": 0.6261682242990654,
+    "V": 107,
+    "wilson95": [
+      0.532,
+      0.712
+    ],
+    "gate_achieved": false,
+    "metrics_sha256": "89a713e8436428c92af5f59b699568b2417772fbb734ffa78fe77f1111f1c02f"
+  },
+  "paired": {
+    "both_correct": 58,
+    "only_v3": 7,
+    "only_v2": 9,
+    "mcnemar_exact_p": 0.804,
+    "interpretation": "no evidence of a difference"
+  },
+  "status": "test used once for local-ml-v2/v3; closed for tuning",
+  "rules_after_campaign": [
+    "Primary stays local-ml-v3 as registered, although v2 scored 2 more matches (difference not significant).",
+    "No retraining, recipe, threshold or subset change may be evaluated on this test and called independent.",
+    "llm/hybrid were not evaluated on test; any later test use must be separately registered and disclosed."
+  ]
+}

@@ -1,0 +1,20 @@
+# baseline-policy-2: fixed before any v2 fit or result (docs/training_protocol_v2.md).
+version = "baseline-policy-2"
+seed = 1729
+folds = 5
+max_iter = 1000
+tol = 0.0001
+max_features = 30000
+min_df = 1
+logreg_C = 4.0
+ridge_alpha = 1.0
+promotion_min_dev_matches = 66
+reference = "word12-logreg-an"
+auxiliary_courses = ["FN", "MK", "PL", "PM", "UX"]
+# Declared order (tie-break): factorial features x learner x data.
+candidates = [
+  "word12-logreg-an", "word12-logreg-an_aux",
+  "word12-ridge-an", "word12-ridge-an_aux",
+  "word12_char35-logreg-an", "word12_char35-logreg-an_aux",
+  "word12_char35-ridge-an", "word12_char35-ridge-an_aux",
+]

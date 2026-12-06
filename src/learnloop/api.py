@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from learnloop import __version__
 from learnloop.domain.inputs import GradingInput, StrictRecord
 from learnloop.grading_service import GradingFailure, GradingService
+from learnloop.models.artifacts import DEFAULT_MODEL_ID
 from learnloop.reviews import DecisionInput, ReviewResponse, ReviewStore, RevisionConflict
 from learnloop.domain.contracts import (
     GradingInput as ContractInput, GradingResponse, SemanticAudit, ValidationRequest, ValidationOutcome, from_legacy,
@@ -59,7 +60,7 @@ def error_response(code, message, status, *, review_id=None, details=None):
 def create_app(*, db_path: Path | None = None, model_id: str | None = None, timeout_seconds: float = 5.0,
                provider_runner=None, run_timeout_seconds=100, max_parallel_runs=1, labels_path: Path | None = None) -> FastAPI:
     store = ReviewStore(db_path or Path(os.environ.get('LEARNLOOP_DATABASE_PATH') or ROOT / 'data/local/reviews.sqlite3'))
-    service = GradingService(model_id or os.environ.get('LEARNLOOP_MODEL_ID') or 'local-ml-v1', timeout_seconds)
+    service = GradingService(model_id or os.environ.get('LEARNLOOP_MODEL_ID') or DEFAULT_MODEL_ID, timeout_seconds)
     def provider_factory():
         provider_config = load_provider_config(Path(os.environ.get('LEARNLOOP_PROVIDER_CONFIG') or ROOT/'configs/provider.toml'))
         return ProviderRunner(make_provider(provider_config), provider_config)
@@ -110,7 +111,7 @@ def create_app(*, db_path: Path | None = None, model_id: str | None = None, time
             response = error_response('internal_error', 'Не удалось обработать запрос. Сохраните ввод и повторите позже.', 500)
         response.headers['X-Content-Type-Options'] = 'nosniff'
         response.headers['Cache-Control'] = 'no-store'
-        if request.url.path == '/' or request.url.path.startswith('/static/'):
+        if request.url.path in ('/', '/director') or request.url.path.startswith('/static/'):
             response.headers['Content-Security-Policy'] = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
         return response
 
@@ -158,6 +159,11 @@ def create_app(*, db_path: Path | None = None, model_id: str | None = None, time
     @app.get('/', include_in_schema=False)
     def teacher_cabinet():
         return FileResponse(ROOT/'web/templates/index.html', media_type='text/html')
+
+    @app.get('/director', include_in_schema=False)
+    def director_view():
+        # Demo navigation only; the page reads the same aggregate summary API.
+        return FileResponse(ROOT/'web/templates/director.html', media_type='text/html')
 
     @app.post('/v1/runs', response_model=RunResponse)
     def start_run(request: RunRequest):
@@ -222,9 +228,16 @@ def create_app(*, db_path: Path | None = None, model_id: str | None = None, time
 
     @app.get('/health')
     def health():
+        # Liveness plus per-component availability; never a claim of product readiness.
         return {'status': 'ok', 'version': __version__, 'stage': 'grading_api',
                 'application_ready': False, 'model_ready': service.model is not None,
-                'manual_review_ready': app.state.storage_ready}
+                'manual_review_ready': app.state.storage_ready,
+                'readiness': {'storage': app.state.storage_ready, 'local_ml_model': service.model is not None,
+                              'local_ml_model_error': service.load_error_type,
+                              'teacher_cabinet': (ROOT/'web/templates/index.html').is_file(),
+                              'director_view': (ROOT/'web/templates/director.html').is_file(),
+                              'llm_provider': 'not_checked_by_health',
+                              'final_evaluation': False}}
 
     @app.post('/grade', response_model=ReviewResponse, deprecated=True)
     def grade(value: GradingInput):

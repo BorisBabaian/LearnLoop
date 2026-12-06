@@ -1,6 +1,7 @@
 from copy import deepcopy
 from dataclasses import replace
 import json
+import shutil
 
 import pytest
 from pydantic import ValidationError
@@ -167,3 +168,39 @@ def test_prepared_corruption_is_detected_before_freeze(tmp_path, prepared):
         f.write('{}\n')
     with pytest.raises(ValueError, match='checksum'):
         freeze_split(*freeze_args(tmp_path, prepared))
+
+
+def test_restore_exports_writes_only_verified_dev_and_never_test(tmp_path, prepared):
+    from learnloop.data.splitting import restore_exports
+    args = freeze_args(tmp_path, prepared)
+    freeze_split(*args)
+    frozen = file_hashes(args[3] / 'split-v1')
+    shutil.rmtree(args[3] / 'split-v1')  # A new machine: manifests committed, local exports absent.
+    report = restore_exports(*args, parts=('dev',))
+    restored = file_hashes(args[3] / 'split-v1')
+    assert set(restored) == {'dev.inputs.jsonl', 'dev.targets.jsonl'}
+    assert all(restored[name] == frozen[name] for name in restored)
+    assert sorted(report['restored']) == ['dev.inputs.jsonl', 'dev.targets.jsonl']
+    again = restore_exports(*args, parts=('dev',))
+    assert again['restored'] == [] and sorted(again['verified_existing']) == sorted(restored)
+    for forbidden in (('test',), ('dev', 'challenge'), ()):
+        with pytest.raises(ValueError, match='Only train/dev'):
+            restore_exports(*args, parts=forbidden)
+    assert not (args[3] / 'split-v1' / 'test.inputs.jsonl').exists()
+
+
+def test_restore_refuses_changed_inputs_or_tampered_files(tmp_path, prepared):
+    from learnloop.data.splitting import restore_exports
+    args = freeze_args(tmp_path, prepared)
+    freeze_split(*args)
+    shutil.rmtree(args[3] / 'split-v1')
+    with pytest.raises(ValueError, match='differ from the frozen version'):
+        restore_exports(args[0], replace(args[1], seed=2), *args[2:])
+    restore_exports(*args)
+    (args[3] / 'split-v1' / 'dev.inputs.jsonl').write_text('tampered')
+    with pytest.raises(ValueError, match='not overwritten'):
+        restore_exports(*args)
+    assert (args[3] / 'split-v1' / 'dev.inputs.jsonl').read_text() == 'tampered'
+    (args[2] / 'split-v1' / 'dev.json').write_text('[]')
+    with pytest.raises(ValueError, match='Frozen manifests changed'):
+        restore_exports(*args)

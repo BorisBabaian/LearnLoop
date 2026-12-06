@@ -1,0 +1,160 @@
+{
+  "all_criteria_supported": true,
+  "decision": "promoted_to_local-ml-v2",
+  "dev_metrics": {
+    "band_accuracy_all": 0.5877192982456141,
+    "band_accuracy_valid": 0.5877192982456141,
+    "band_matches": 67,
+    "coverage": 1.0,
+    "criteria": {
+      "evidence": {
+        "absolute_error_sum": 64,
+        "accuracy_all": 0.49122807017543857,
+        "coverage": 1.0,
+        "mae_valid": 0.5614035087719298,
+        "matches": 56,
+        "opportunities": 114,
+        "valid_pairs": 114
+      },
+      "independent_thinking": {
+        "absolute_error_sum": 9,
+        "accuracy_all": 0.5714285714285714,
+        "coverage": 1.0,
+        "mae_valid": 0.42857142857142855,
+        "matches": 12,
+        "opportunities": 21,
+        "valid_pairs": 21
+      },
+      "language": {
+        "absolute_error_sum": 17,
+        "accuracy_all": 0.45161290322580644,
+        "coverage": 1.0,
+        "mae_valid": 0.5483870967741935,
+        "matches": 14,
+        "opportunities": 31,
+        "valid_pairs": 31
+      },
+      "position": {
+        "absolute_error_sum": 37,
+        "accuracy_all": 0.6326530612244898,
+        "coverage": 1.0,
+        "mae_valid": 0.37755102040816324,
+        "matches": 62,
+        "opportunities": 98,
+        "valid_pairs": 98
+      },
+      "reasoning": {
+        "absolute_error_sum": 47,
+        "accuracy_all": 0.5877192982456141,
+        "coverage": 1.0,
+        "mae_valid": 0.41228070175438597,
+        "matches": 67,
+        "opportunities": 114,
+        "valid_pairs": 114
+      },
+      "structure": {
+        "absolute_error_sum": 29,
+        "accuracy_all": 0.44,
+        "coverage": 1.0,
+        "mae_valid": 0.58,
+        "matches": 22,
+        "opportunities": 50,
+        "valid_pairs": 50
+      }
+    },
+    "criterion_accuracy_all": 0.544392523364486,
+    "criterion_opportunities": 428,
+    "failure_reasons": {},
+    "valid_works": 114,
+    "works": 114
+  },
+  "dev_read": true,
+  "policy": "baseline-policy-2",
+  "promoted": true,
+  "promotion_rule": "dev band matches >= 66/114 and all criteria supported",
+  "provenance": {
+    "hashes": {
+      "dev.inputs.jsonl": "af2f90a0c876643d0a1104a4aad96fcff9d0a6050b580cc4f0d60613f1fd48a4",
+      "dev.json": "0bf4830e5f5d4025166ceca6499357f2c74614e926e48d06daae6be982205a08",
+      "dev.targets.jsonl": "6a888d1dfbddd7ce929c38b854d83cd1d75a13b014410c28545f0c0ca4000596",
+      "freeze.json": "150acd40ef32e9bd3ae2f28834d8cc9fc82cc9651e8cca767f161fe6262656a0",
+      "train.inputs.jsonl": "442ff28dfeb1df93b979a2b4b3fb9701e5742a4d7e412a599e70f1379ccb46a4",
+      "train.json": "1ef854d9d623d648419256a32a29c7bc93f74744991a8828c5bd7f95e07ddb31",
+      "train.targets.jsonl": "b221afb4b4a63dced49693819a1c37d99339b5b53a9ea8ec2c59ed8ea6796c6b"
+    },
+    "source_hash": "0b08f019e3c3a24efafd788e363a4dd86eac0f6bdfecdac7cf481378eebb4129",
+    "split_version": "split-v1"
+  },
+  "reference_local_ml_v1_dev_metrics": {
+    "band_accuracy_all": 0.5350877192982456,
+    "band_accuracy_valid": 0.5350877192982456,
+    "band_matches": 61,
+    "coverage": 1.0,
+    "criteria": {
+      "evidence": {
+        "absolute_error_sum": 85,
+        "accuracy_all": 0.39473684210526316,
+        "coverage": 1.0,
+        "mae_valid": 0.7456140350877193,
+        "matches": 45,
+        "opportunities": 114,
+        "valid_pairs": 114
+      },
+      "independent_thinking": {
+        "absolute_error_sum": 12,
+        "accuracy_all": 0.42857142857142855,
+        "coverage": 1.0,
+        "mae_valid": 0.5714285714285714,
+        "matches": 9,
+        "opportunities": 21,
+        "valid_pairs": 21
+      },
+      "language": {
+        "absolute_error_sum": 22,
+        "accuracy_all": 0.45161290322580644,
+        "coverage": 1.0,
+        "mae_valid": 0.7096774193548387,
+        "matches": 14,
+        "opportunities": 31,
+        "valid_pairs": 31
+      },
+      "position": {
+        "absolute_error_sum": 56,
+        "accuracy_all": 0.5204081632653061,
+        "coverage": 1.0,
+        "mae_valid": 0.5714285714285714,
+        "matches": 51,
+        "opportunities": 98,
+        "valid_pairs": 98
+      },
+      "reasoning": {
+        "absolute_error_sum": 61,
+        "accuracy_all": 0.5350877192982456,
+        "coverage": 1.0,
+        "mae_valid": 0.5350877192982456,
+        "matches": 61,
+        "opportunities": 114,
+        "valid_pairs": 114
+      },
+      "structure": {
+        "absolute_error_sum": 38,
+        "accuracy_all": 0.46,
+        "coverage": 1.0,
+        "mae_valid": 0.76,
+        "matches": 23,
+        "opportunities": 50,
+        "valid_pairs": 50
+      }
+    },
+    "criterion_accuracy_all": 0.4742990654205608,
+    "criterion_opportunities": 428,
+    "failure_reasons": {},
+    "valid_works": 114,
+    "works": 114
+  },
+  "selection_sha256": "5322c1b3bfda6e784d23c811a7110a03296d37147340152af47131d692607874",
+  "stage": "confirm",
+  "test_read": false,
+  "training_seconds": 8.350165250012651,
+  "winner": "word12_char35-ridge-an_aux"
+}

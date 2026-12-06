@@ -222,6 +222,67 @@ def verify_frozen(directory: Path, local_directory: Path) -> dict:
     return lock
 
 
+RESTORABLE_PARTS = ("train", "dev")
+
+
+def restore_exports(prepared_dir: Path, config: SplitConfig, manifest_root: Path, local_root: Path,
+                    protocol: Path, parts: tuple[str, ...] = ("dev",), *, authorized_test: bool = False) -> dict:
+    """Recreate missing development exports of an existing frozen version on a new machine.
+
+    The split is rebuilt deterministically from the canonical prepared archive and must
+    reproduce every committed manifest byte-for-byte; each restored file must equal its
+    frozen SHA-256. Only train/dev exports can be written. Test and challenge exports are
+    never written by this path (their content exists only transiently in memory while the
+    deterministic partition is rebuilt). Existing files are verified, never overwritten.
+    """
+    allowed = set(RESTORABLE_PARTS) | ({"test"} if authorized_test else set())
+    if not parts or set(parts) - allowed:
+        raise ValueError("Only train/dev exports can be restored; held-out test/challenge exports stay closed "
+                         "(test only with a pre-registered final-campaign authorization).")
+    destination, local_destination = manifest_root / config.version, local_root / config.version
+    lock = json.loads((destination / "freeze.json").read_text())
+    committed = file_hashes(destination)
+    committed.pop("freeze.json")
+    if committed != lock["manifest_sha256"]:
+        raise ValueError("Frozen manifests changed. Do not repair/regenerate this version silently.")
+    data = load_prepared(prepared_dir)
+    protocol_bytes = protocol.read_bytes()
+    request = {"config": asdict(config), "prepared_checksums": data.checksums, "source_hash": data.source_hash,
+               "preparation_version": data.metadata["audit_version"], "grouping_version": GROUPING_VERSION,
+               "split_policy_version": SPLIT_POLICY_VERSION, "protocol_sha256": sha256(protocol_bytes)}
+    if lock["request"] != request:
+        raise ValueError("Archive/preparation/config/protocol differ from the frozen version; refusing to restore.")
+    manifests, local, _ = build_split(data, config)
+    manifests["evaluation_protocol.md"] = protocol_bytes.decode("utf-8")
+    rebuilt = {name: sha256(value.encode()) for name, value in manifests.items()}
+    if rebuilt != lock["manifest_sha256"]:
+        raise ValueError("Rebuilt split does not reproduce the frozen manifests; nothing restored.")
+    report = {"version": config.version, "restored": [], "verified_existing": [], "parts": list(parts)}
+    plan = []
+    for part in parts:
+        for kind in ("inputs", "targets"):
+            name = f"{part}.{kind}.jsonl"
+            content = local[name].encode("utf-8")
+            if sha256(content) != lock["local_sha256"][name]:
+                raise ValueError(f"Rebuilt {name} differs from its frozen checksum; nothing restored.")
+            target = local_destination / name
+            if target.exists():
+                if sha256(target.read_bytes()) != lock["local_sha256"][name]:
+                    raise ValueError(f"Existing {name} differs from its frozen checksum; it was not overwritten.")
+                report["verified_existing"].append(name)
+            else:
+                plan.append((target, content))
+    del local  # Held-out content is not kept or written.
+    local_destination.mkdir(parents=True, exist_ok=True)
+    for target, content in plan:
+        temporary = target.with_name(target.name + ".restoring")
+        temporary.unlink(missing_ok=True)
+        temporary.write_bytes(content)
+        os.replace(temporary, target)
+        report["restored"].append(target.name)
+    return report
+
+
 def freeze_split(prepared_dir: Path, config: SplitConfig, manifest_root: Path, local_root: Path,
                  protocol: Path, *, new_version: bool = False, protocol_note: str = "") -> tuple[dict, bool]:
     data = load_prepared(prepared_dir)

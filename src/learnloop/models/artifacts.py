@@ -10,6 +10,8 @@ from learnloop.data.prepared import sha256
 from learnloop.models.baseline import LocalBaseline
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[3] / "artifacts" / "local_ml"
+# Primary model of the registered test campaign (reports/evaluation/test-campaign-v1); v1 stays loadable.
+DEFAULT_MODEL_ID = "local-ml-v3"
 
 
 def runtime_versions():

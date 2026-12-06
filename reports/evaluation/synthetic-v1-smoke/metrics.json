@@ -1,0 +1,293 @@
+{
+  "campaign": "synthetic-v1-smoke",
+  "spec_sha256": "898b0cda25f24cdf6a85d0856205a7ba009133b98ce13ba2e45c9b99e62a6c47",
+  "dataset": "fixture",
+  "dataset_name": "synthetic-v1",
+  "N": 8,
+  "test_data_used": false,
+  "targets_read_after_all_predictions": true,
+  "target_hashes": {
+    "manifest.json": "3060e5cdcba3a010227d0d2e4cc08a3adafe62e5500d06e78725b74930e30aab",
+    "targets.jsonl": "ca772af6308d1498bd5c527054e97eff66696015f8f73e4cfcefd3577e1517cc"
+  },
+  "outcomes_sha256": "3e0564206b47e8749740243ef530a2c80a495e2063009f51a787bcc34e6aba6f",
+  "scored_at": "2026-12-06T12:05:15.528259+00:00",
+  "modes": {
+    "local_ml": {
+      "mode": "local_ml",
+      "N": 8,
+      "V": 8,
+      "C": 3,
+      "primary_agreement_C_over_N": 0.375,
+      "valid_only_agreement_C_over_V": 0.375,
+      "coverage_V_over_N": 1.0,
+      "gate": {
+        "threshold": 0.66,
+        "required_matches": 6,
+        "achieved": false
+      },
+      "effective_modes": {
+        "local_ml": 8
+      },
+      "matches_by_effective_mode": {
+        "local_ml": 3
+      },
+      "states": {
+        "succeeded": 8
+      },
+      "failure_taxonomy": {},
+      "valid_parts_without_primary": 0,
+      "criteria": {
+        "evidence": {
+          "opportunities": 8,
+          "valid_pairs": 8,
+          "matches": 3,
+          "absolute_error_sum": 5,
+          "accuracy_all": 0.375,
+          "coverage": 1.0,
+          "mae_valid": 0.625
+        },
+        "position": {
+          "opportunities": 8,
+          "valid_pairs": 8,
+          "matches": 3,
+          "absolute_error_sum": 7,
+          "accuracy_all": 0.375,
+          "coverage": 1.0,
+          "mae_valid": 0.875
+        },
+        "reasoning": {
+          "opportunities": 8,
+          "valid_pairs": 8,
+          "matches": 4,
+          "absolute_error_sum": 6,
+          "accuracy_all": 0.5,
+          "coverage": 1.0,
+          "mae_valid": 0.75
+        }
+      },
+      "criterion_accuracy_all": 0.4166666666666667,
+      "criterion_opportunities": 24,
+      "latency_ms_all_outcomes": {
+        "n": 8,
+        "median": 10.1405,
+        "p95_nearest_rank": 38.035
+      },
+      "llm_attempts": {
+        "total": 0,
+        "retries": 0,
+        "without_accepted_result": 0,
+        "error_codes": {}
+      },
+      "tokens_sent_attempts": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "model_fee_usd": {
+        "applicable": false,
+        "attempts": 0,
+        "known_attempts": 0,
+        "unknown_attempts": 0,
+        "known_subtotal": null,
+        "total": null,
+        "per_work": null,
+        "note": "External model fee only, failed/retried attempts included; null = unknown or not applicable (no provider attempt), never zero. Local compute, hosting and teacher time are separate."
+      },
+      "evidence_audit": "not_applicable_local_ml"
+    },
+    "llm": {
+      "mode": "llm",
+      "N": 8,
+      "V": 0,
+      "C": 0,
+      "primary_agreement_C_over_N": 0.0,
+      "valid_only_agreement_C_over_V": null,
+      "coverage_V_over_N": 0.0,
+      "gate": {
+        "threshold": 0.66,
+        "required_matches": 6,
+        "achieved": false
+      },
+      "effective_modes": {
+        "manual": 8
+      },
+      "matches_by_effective_mode": {
+        "manual": 0
+      },
+      "states": {
+        "needs_manual_review": 8
+      },
+      "failure_taxonomy": {
+        "manual:llm_incomplete_or_invalid:connection_refused": 8
+      },
+      "valid_parts_without_primary": 0,
+      "criteria": {
+        "evidence": {
+          "opportunities": 8,
+          "valid_pairs": 0,
+          "matches": 0,
+          "absolute_error_sum": 0,
+          "accuracy_all": 0.0,
+          "coverage": 0.0,
+          "mae_valid": null
+        },
+        "position": {
+          "opportunities": 8,
+          "valid_pairs": 0,
+          "matches": 0,
+          "absolute_error_sum": 0,
+          "accuracy_all": 0.0,
+          "coverage": 0.0,
+          "mae_valid": null
+        },
+        "reasoning": {
+          "opportunities": 8,
+          "valid_pairs": 0,
+          "matches": 0,
+          "absolute_error_sum": 0,
+          "accuracy_all": 0.0,
+          "coverage": 0.0,
+          "mae_valid": null
+        }
+      },
+      "criterion_accuracy_all": 0.0,
+      "criterion_opportunities": 24,
+      "latency_ms_all_outcomes": {
+        "n": 8,
+        "median": 10.7045,
+        "p95_nearest_rank": 22.121
+      },
+      "llm_attempts": {
+        "total": 16,
+        "retries": 8,
+        "without_accepted_result": 16,
+        "error_codes": {
+          "connection_refused": 16
+        }
+      },
+      "tokens_sent_attempts": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "model_fee_usd": {
+        "applicable": true,
+        "attempts": 16,
+        "known_attempts": 0,
+        "unknown_attempts": 16,
+        "known_subtotal": null,
+        "total": null,
+        "per_work": null,
+        "note": "External model fee only, failed/retried attempts included; null = unknown or not applicable (no provider attempt), never zero. Local compute, hosting and teacher time are separate."
+      },
+      "evidence_audit": {
+        "llm_attempts_audited": 16,
+        "attempts_without_response": 16,
+        "unparseable_or_invalid_schema_attempts": 0,
+        "evidence_producing_attempts": 0,
+        "quote_strings": 0,
+        "nonverbatim_quotes": 0,
+        "attempts_with_nonverbatim_quotes": 0,
+        "works_with_nonverbatim_quotes": 0,
+        "works": 8,
+        "zero_fabrication_gate": null,
+        "note": "Exact raw-substring provenance only; it does not show the quote supports the score."
+      }
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "N": 8,
+      "V": 8,
+      "C": 3,
+      "primary_agreement_C_over_N": 0.375,
+      "valid_only_agreement_C_over_V": 0.375,
+      "coverage_V_over_N": 1.0,
+      "gate": {
+        "threshold": 0.66,
+        "required_matches": 6,
+        "achieved": false
+      },
+      "effective_modes": {
+        "local_ml_fallback": 8
+      },
+      "matches_by_effective_mode": {
+        "local_ml_fallback": 3
+      },
+      "states": {
+        "needs_manual_review": 8
+      },
+      "failure_taxonomy": {},
+      "valid_parts_without_primary": 0,
+      "criteria": {
+        "evidence": {
+          "opportunities": 8,
+          "valid_pairs": 8,
+          "matches": 3,
+          "absolute_error_sum": 5,
+          "accuracy_all": 0.375,
+          "coverage": 1.0,
+          "mae_valid": 0.625
+        },
+        "position": {
+          "opportunities": 8,
+          "valid_pairs": 8,
+          "matches": 3,
+          "absolute_error_sum": 7,
+          "accuracy_all": 0.375,
+          "coverage": 1.0,
+          "mae_valid": 0.875
+        },
+        "reasoning": {
+          "opportunities": 8,
+          "valid_pairs": 8,
+          "matches": 4,
+          "absolute_error_sum": 6,
+          "accuracy_all": 0.5,
+          "coverage": 1.0,
+          "mae_valid": 0.75
+        }
+      },
+      "criterion_accuracy_all": 0.4166666666666667,
+      "criterion_opportunities": 24,
+      "latency_ms_all_outcomes": {
+        "n": 8,
+        "median": 14.4115,
+        "p95_nearest_rank": 15.765
+      },
+      "llm_attempts": {
+        "total": 16,
+        "retries": 8,
+        "without_accepted_result": 16,
+        "error_codes": {
+          "connection_refused": 16
+        }
+      },
+      "tokens_sent_attempts": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "model_fee_usd": {
+        "applicable": true,
+        "attempts": 16,
+        "known_attempts": 0,
+        "unknown_attempts": 16,
+        "known_subtotal": null,
+        "total": null,
+        "per_work": null,
+        "note": "External model fee only, failed/retried attempts included; null = unknown or not applicable (no provider attempt), never zero. Local compute, hosting and teacher time are separate."
+      },
+      "evidence_audit": {
+        "llm_attempts_audited": 16,
+        "attempts_without_response": 16,
+        "unparseable_or_invalid_schema_attempts": 0,
+        "evidence_producing_attempts": 0,
+        "quote_strings": 0,
+        "nonverbatim_quotes": 0,
+        "attempts_with_nonverbatim_quotes": 0,
+        "works_with_nonverbatim_quotes": 0,
+        "works": 8,
+        "zero_fabrication_gate": null,
+        "note": "Exact raw-substring provenance only; it does not show the quote supports the score."
+      }
+    }
+  }
+}

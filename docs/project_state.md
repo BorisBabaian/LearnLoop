@@ -1,3 +1,190 @@
+# Final test campaign v1 done (local ML) — 2026-12-06
+
+The user explicitly authorized one test run of v2 and v3 with v3 as primary. Registered
+before any test read in configs/test_campaign_v1.json (model metadata/model hashes, N 107,
+threshold 66% = 71); the registration hash is committed in code and is the only door to
+test (`load_registration`; `split --restore-exports test --test-registration`).
+
+- Test exports restored and hash-verified against freeze.json; dry-runs passed.
+- **local-ml-v3 (primary): 65/107 = 60.7%** (Wilson 95% 51.3–69.5%); local-ml-v2
+  (secondary): 67/107 = 62.6%; V/N 107/107; gate not achieved. Paired: 58 both, 7 only
+  v3, 9 only v2, McNemar p = 0.80 — no difference. v3 stays primary as registered.
+- Reruns refused. Test closed for tuning; LLM/hybrid not evaluated on test.
+- Default model is now local-ml-v3. Team pack `dist/LearnLoop-local-ml-v3.zip` contains v3
+  only (4.7 MB); manifest accepts it and the original v1 pack. v2 artifact kept locally.
+- Embedding environment, encoder and text copies deleted (user request). 315 tests passed.
+
+Summary: reports/evaluation/test-campaign-v1/summary.md (+ record.json).
+
+---
+
+# Embedding experiment (baseline-policy-4) — no gain, stopped — 2026-12-06
+
+User approved downloading sentence-transformers + torch (isolated, git-ignored
+`data/local/embeddings/venv`, 1.1 GB) and one encoder, BAAI/bge-small-en-v1.5 rev 5c38ec7,
+weights SHA-256 3c9f3166…, 133 MB. Protocol docs/training_protocol_v4.md hashed before any
+embedding. Encoded only AN train+dev + screened auxiliary texts (2,259; no truncation).
+
+- Same grouped CV over 432 as policy-3; reference reproduced 261/432 exactly.
+- Embeddings alone 236/432 (α=1) and 205/432 (α=10); TF-IDF‖embedding 262/432 (+1);
+  means 246 and 234. Bar +10 not met → stopped; nothing promoted or integrated.
+- Product `.venv`, requirements and models v1–v3 unchanged. 313 Python tests passed.
+- Conclusion: local text-only models plateau near 60–61% CV here. Report: reports/local_ml_v4.
+
+---
+
+# Local ML refinement round: local-ml-v3 (baseline-policy-3) — 2026-12-06
+
+User asked for a further attempt toward 70% with honest downsides. Pre-registered
+docs/training_protocol_v3.md + configs/baseline-v3.toml (hashes enforced in code).
+Because dev was already used twice, all 9 candidates were estimated by grouped 5-fold CV
+over AN train+dev (432) with the same screened auxiliary works. No test/challenge reads.
+
+- Results 255–264/432 (59.0–61.1%); best `r5_char25` +3 over the v2 recipe (bar 10) →
+  v2 recipe kept. TF-IDF tuning, weighting and a Ridge/LogReg mean are within noise.
+- `local-ml-v3` = v2 recipe refitted on AN train+dev + 1,827 auxiliary works; CV estimate
+  261/432 = 60.4%; no dev score (dev is training data). v2 remains the default; v1–v3 kept.
+- `dist/LearnLoop-local-ml-v3.zip` (v1+v2+v3, 10.3 MB, deterministic) added to the manifest;
+  fresh install and upgrade over the v2 pack verified. 311 Python tests passed.
+- 70% was not reached. Next real levers need sentence embeddings (downloads/heavy deps,
+  not approved) or the LLM path on a machine with Ollama. Report: reports/local_ml_v3.
+
+---
+
+# Local ML improved and promoted: local-ml-v2 (bounded P6 experiment) — 2026-12-06
+
+User asked to improve the model. One pre-registered experiment, baseline-policy-2
+(docs/training_protocol_v2.md + configs/baseline-v2.toml, hashed before any fit).
+No test/challenge reads, no seed search, no added candidates after results.
+
+- Auxiliary training data: 1,827 validated main-candidate works of FN/MK/PL/PM/UX from
+  the same archive (same six criteria), screened by the split-v1 connected components:
+  none linked to AN dev/test/challenge; grouping reproduced frozen train group ids.
+- 8 fixed candidates (word12 vs word12+char35 × LogReg C=4 vs Ridge α=1 rounded ×
+  AN vs AN+aux) selected by grouped 5-fold CV on AN train only: v1 reference 176/318,
+  winner `word12_char35-ridge-an_aux` 206/318 (64.8%); aux helped in all four pairs.
+- One dev confirmation (pre-set bar 66/114): **67/114 = 58.8%** vs v1 61/114; MAE lower on
+  all six criteria. Evaluator via GradingService reproduces 67/114
+  (reports/evaluation/dev-local-ml-v2). 66% target still not reached; dev is not test.
+- `local-ml-v2` artifact registered (selected.pkl 14 MB; ~15 ms/work) and is now the
+  default (`DEFAULT_MODEL_ID`) for API, demo, doctor and evaluate; v1 stays loadable.
+  Manifest now lists accepted packs; new deterministic `LearnLoop-local-ml-v2.zip`
+  (v1+v2, 5.6 MB, in ignored dist/) installs cleanly over a v1 install.
+- Train/dev exports restored with `split --restore-exports train dev` (hash-verified).
+- 300 Python + 12 Node tests passed. Report: reports/local_ml_v2/report.md.
+- Team action: distribute dist/LearnLoop-local-ml-v2.zip like the v1 pack. P7 decides
+  on a train+dev refit before the single test campaign.
+
+---
+
+# Evaluator without test (P4) — 2026-12-06
+
+Branch `codex/teammate-onboarding`. No test inputs/targets opened, no training, no
+prompt/model change, no downloads, no push.
+
+- `python -m learnloop evaluate --campaign --dataset dev|fixture --modes ... [--dry-run]
+  [--resume] [--ids-file|--limit]`. `--dataset test` is refused before any read.
+  Shared `GradingService`/validator/run store and shared `score_predictions`; dataset
+  access only through `learnloop.data.evaluation_sets` (dev via the existing frozen
+  readers). Spec frozen before generation; resume reuses original runs and refuses
+  drift; targets read only after every outcome; reports never overwritten.
+- Metrics per mode: C/N primary with failures in N, C/V, V/N, gate ceil(0.66·N),
+  effective-mode breakdown, failure taxonomy, criterion accuracy/coverage/MAE,
+  latency median/p95, attempts/retries/error codes, tokens, fee known/unknown,
+  raw quote audit (zero-fabrication gate null when no quote exists).
+- 282 Python tests (+9 evaluator, 1 replaced) passed. Synthetic fixture campaign
+  `reports/evaluation/synthetic-v1-smoke`: real local ML; LLM/hybrid with Ollama
+  absent → counted failures / explicit fallback. These are software checks only.
+- Dev run done after the source archive arrived (SHA-256 matched the reference; `prepare`
+  reproduced both committed data-quality reports byte-for-byte). New `split
+  --restore-exports dev` rebuilt the split, matched every committed manifest and wrote
+  only dev exports matching freeze.json; no test/challenge export was written or read.
+- `reports/evaluation/dev-local-ml-v1`: local_ml on all 114 dev works via GradingService,
+  C/N = 61/114 (53.5%), V/N 114/114, gate not achieved (76 needed); band and all six
+  criterion counts identical to reports/baseline/local-ml-v1.json. Dev is not test.
+  LLM/hybrid dev runs need Ollama + Qwen 7B (not on this machine). Next: P7 freeze.
+
+Guide: docs/evaluation.md (Evaluator command).
+
+---
+
+# One-command local demo and runtime delivery (P2) — 2026-12-06
+
+Branch `codex/teammate-onboarding`. No push, test access, training or model downloads.
+
+- `python -m learnloop demo [--runtime-pack ZIP] [--port] [--db] [--open] [--check]`
+  replaces the NOT IMPLEMENTED stub (`evaluate` still is). It installs the separately
+  delivered pack only after the ZIP and every member match the committed manifest
+  (now with per-file SHA-256), never overwrites a different file, merges a missing
+  registry entry, loads the model via `load_trusted` and explains failures (missing,
+  exact runtime mismatch with the uv 3.12.0 fix, integrity). Separate demo DB
+  `data/local/demo/learnloop-demo.sqlite3`; the regular DB is refused; non-destructive
+  migration; synthetic example added once. Port, storage, migration and Windows (fcntl)
+  failures exit 2 with a clear message. 127.0.0.1, one worker.
+- `doctor` reports `local_ml_model` status; stale "website not implemented" text removed.
+  `/health` adds per-component `readiness`; `application_ready` stays false.
+- Clean-copy run on this Mac following README: no pack → clear refusal; pack → 7 files,
+  model verified; browser local_ml → draft → reload → server restart → finalize (Merit)
+  → Director 1/1. Python 3.12.6 gives the exact-version message. Port-probe false
+  positive after restart found and fixed (SO_REUSEADDR like uvicorn).
+- 273 Python + 12 Node tests passed. Not verified: another person/computer, Linux,
+  real LLM. Open for P12: how graders receive the model pack with the repo ZIP.
+
+Docs: README Quick start, docs/demo.md, START_HERE. Report: reports/demo/verification.json.
+
+---
+
+# Director view and phantom legacy fix (P1) — 2026-12-06
+
+Branch `codex/teammate-onboarding`. No commits/push, test access, training or downloads.
+
+- `/director` page (English) renders `GET /api/analytics/summary`: counts, runs by
+  requested vs effective mode/state, drafts/finalized, correction rate with numerator/
+  denominator, finalized-without-primary, per-criterion corrections, review elapsed vs
+  inference medians with n, known/unknown model fees. "No data" instead of 0 for empty
+  denominators. No filters, labels, feedback or raw output. Instructor/Director nav on
+  both pages is demo navigation. Same CSP as the cabinet; text-node rendering only.
+- Fix: first run no longer mirrors its empty v5 draft into `review_sessions` as a
+  phantom `legacy_drafts` session (`RunStore._draft`). Existing placeholder rows are kept
+  and reported as `legacy_empty_placeholders`, not as legacy exclusions.
+- Summary additions (additive, no schema change): `generated_at`,
+  `finalized_without_primary`, `legacy_empty_placeholders`, fee `retry_attempts`,
+  `attempts_without_accepted_result`, `attempt_error_codes`.
+- 265 Python (+9) and 12 Node (+7) tests passed; 3 known warnings. Browser QA on a
+  separate synthetic DB with the real local ML: empty DB, six mixed scenarios matched
+  expected numbers, 390 px without horizontal overflow, keyboard order, server-down
+  error. No real LLM run (Ollama absent here: real connection_refused → manual/fallback).
+- Remaining: cabinet UI is still Russian while the Director view is English — team
+  decision before Demo Day; 768 px and screen-reader checks not done.
+
+Docs: docs/analytics.md. Report: reports/director/verification.json.
+
+---
+
+# Teammate onboarding (P0) — 2026-12-06
+
+Branch `codex/teammate-onboarding` from main @ 7ff35e7. No commits/push, test access,
+training, Ollama or LLM downloads. Synthetic QA data only.
+
+- Second machine: macOS 15.7.4 arm64 (M2), 8 GiB RAM. System Python 3.12.6 fails the
+  artifact's strict `runtime_versions` (python 3.12.0). Check was NOT weakened; an
+  isolated CPython 3.12.0 (`uv python install 3.12.0 --no-bin`) backs `.venv`.
+- Runtime pack SHA-256 matched the manifest; 7 safe relative files copied into the
+  empty `artifacts/`. doctor ok, `load_trusted` selected+dummy verified.
+- 256 Python + 5 Node tests passed (3 known warnings). Live cabinet on a separate QA
+  DB: synthetic example → real local_ml suggestion → draft → reload → finalize →
+  server restart; summary API confirmed persistence.
+- Findings, unfixed: (1) every new run mirrors an empty v5 draft into
+  `review_sessions` as `origin='legacy_drafts'`, so the summary reports phantom
+  legacy exclusions on a fresh DB — fix before/with the Director UI (P1); (2) stale
+  doctor text says the teacher website is not implemented; (3) `?review=` without
+  `submission=` shows the landing page; (4) UI is Russian while Demo Day is English.
+- Clean-machine gate is still open: the Python 3.12.0 step is not in START_HERE/README.
+
+Report (Russian): docs/handoff/teammate_environment.md.
+
+---
+
 # Handoff publication prepared — 2026-12-06
 
 Yana explicitly authorized publication of the current code and then specified `main`.
