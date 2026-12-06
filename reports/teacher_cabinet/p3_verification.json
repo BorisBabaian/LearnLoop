@@ -1,0 +1,81 @@
+{
+  "stage": "P3 - cabinet UI, recovery and live integration",
+  "date": "2026-12-06",
+  "environment": {
+    "os": "macOS (Darwin 24.6.0), Apple M2, 8 GiB",
+    "python": "3.12.0 (project .venv)",
+    "node": "23.11.0",
+    "browser": "Claude desktop built-in browser pane, Chromium 152.0.7977.167",
+    "viewport_method": "browser-pane device emulation (actual innerWidth reported by the page)"
+  },
+  "automated_tests": {
+    "python_passed": 316,
+    "python_warnings": 3,
+    "node_passed": 18,
+    "new_regressions": [
+      "frontend_api.mjs: request deadline for a hung write/read, hung response body, dropped connection",
+      "frontend_cabinet.mjs: overlapping/adjacent quotes merge into one highlight; lost-save acceptance only for exact next revision+content; poll back-off",
+      "test_cabinet.py: inline form error, described mode select, focusable essay scroller, client deadline, main-layout fix"
+    ]
+  },
+  "defects_found_and_fixed": [
+    {"id": "layout-main-centred", "observed": "With 65 works the grid row grew to 5500 px and margin:auto centred <main> at y=2531; the page looked empty.", "fix": "main aligned to the top; catalog scrolls inside a sticky full-height sidebar (>650 px)."},
+    {"id": "no-request-deadline", "observed": "fetch had no timeout; a hung request kept every control locked without explanation.", "fix": "20 s AbortController deadline covering headers and body; write errors are marked 'outcome unknown' with same-key/revision retry guidance."},
+    {"id": "lost-save-false-conflict", "observed": "A committed draft save whose response was lost would return stale_revision on retry and look like a two-tab conflict.", "fix": "On stale_revision the client re-reads the review and accepts it only if it is exactly expected_revision+1 with identical scores, feedback and reasons; otherwise the conflict stands."},
+    {"id": "poll-stops-on-error", "observed": "One failed status request stopped polling until a manual click.", "fix": "Polling continues with back-off 2/4/8/15 s, reports the failure, announces recovery, and skips redraw when the run is unchanged (keeps keyboard focus)."},
+    {"id": "review-or-run-only-link", "observed": "A link with only ?review= or ?run= opened the start screen.", "fix": "The work is resolved through the existing GET review/run endpoints."},
+    {"id": "unanswered-start-after-reload", "observed": "After a reload during an unanswered start-analysis request the stored key was silent.", "fix": "The cabinet names the pending mode and explains that pressing Start resends the same key; verified that no duplicate run appears. A definite 4xx answer clears the key."},
+    {"id": "overlapping-quote-fragments", "observed": "Two overlapping quotes produced three <mark> pieces and a count of 4.", "fix": "Adjacent/overlapping verified spans merge into one fragment (count 2)."},
+    {"id": "interrupted-run-unexplained", "observed": "A run stopped by a server shutdown/crash showed only 'manual review' with no reason.", "fix": "service_shutdown / processing_interrupted are explained; the model is never re-called automatically."},
+    {"id": "confirmation-cleared-before-finalize-retry", "observed": "Finalize saves the draft first, which cleared the human confirmation; after a lost finalize response the retry required re-ticking.", "fix": "The finalize path keeps the confirmation for the exact content the teacher just confirmed; any later edit still clears it."},
+    {"id": "storage-failure-status-misleading", "observed": "With sessionStorage full the status still said 'copy in this tab'.", "fix": "Status says no tab copy exists and asks for a server save."},
+    {"id": "errors-off-screen", "observed": "Form errors appeared only at the page top, off-screen after a click at the bottom (phone).", "fix": "Review-form errors also render next to the buttons; other errors scroll into view instantly; errors use role=alert."},
+    {"id": "focus-lost", "observed": "After 'Start review' focus fell to <body>; an empty pseudonym was not marked.", "fix": "Focus moves to the first score once controls are enabled; empty pseudonym gets focus and aria-invalid."},
+    {"id": "mobile-open-below-catalog", "observed": "On 390 px a work opened below the catalog with no visible change.", "fix": "Selecting a work on a phone scrolls the workspace into view."},
+    {"id": "minor-layout", "observed": "Truncated reason placeholder at 390 px; wrapped header labels at 768 px; refresh dropped already-loaded catalog pages.", "fix": "Shorter placeholder; product label hidden below 900 px; refresh reloads the loaded count (max 200)."}
+  ],
+  "browser_fixture_checks": {
+    "source": "tests/browser_fixture_server.py on a separate QA DB (data/local/qa/p3_browser_qa.sqlite3, outside Git); authored SYNTHETIC LLM replies; real local_ml-v3 for local/hybrid components",
+    "catalog_list_search_pagination_65_works": true,
+    "triple_click_start_creates_one_run": true,
+    "quotes_emoji_zwj_cyrillic_newline_quote_marks_repeated_overlapping": true,
+    "highlight_text_equals_source_and_no_injected_nodes": true,
+    "fabricated_quote_rejected_valid_parts_without_aggregate": true,
+    "hybrid_fallback_labelled": true,
+    "local_ml_no_rationale_no_evidence": true,
+    "dirty_draft_saved_before_new_analysis": true,
+    "typing_during_polling_keeps_value_and_focus": true,
+    "reload_during_running_analysis_resumes_poll_and_restores_tab_copy": true,
+    "two_tabs_stale_conflict_keeps_local_input_and_blocks_writes": true,
+    "two_tabs_load_server_revision_button": "shown; the confirm() dialog itself was not driven in this pass (covered in the earlier cabinet QA)",
+    "session_storage_full_reported_server_save_still_works": true,
+    "operation_key_in_memory_when_storage_fails": true,
+    "lost_draft_save_response_retry_no_duplicate_no_false_conflict": true,
+    "lost_finalize_response_retry_returns_existing_finalization": true,
+    "unanswered_start_after_reload_same_key_no_duplicate": true,
+    "server_stopped_poll_backoff_and_inline_unknown_outcome": true,
+    "server_crash_kill9_mid_run_recovered_in_page_as_interrupted": true,
+    "provider_error_manual_scoring_and_finalization": true,
+    "keyboard_tab_enter_start_review_visible_focus_3px": true,
+    "keyboard_select_typeahead": "not verified: the automation's text input does not drive native <select> typeahead; values set via form input",
+    "contrast_wcag_aa_text_elements_checked": 188,
+    "contrast_failures": 0,
+    "viewports": {
+      "390x844": "verified (innerWidth 390, scrollWidth 390, no element beyond the right edge; Android UA emulation)",
+      "768x1024": "verified (no horizontal overflow; catalog and essay scroll inside their panels)",
+      "desktop_1024x768": "verified"
+    },
+    "console_errors": "only net::ERR_CONNECTION_REFUSED during deliberate server stops"
+  },
+  "real_integration": {
+    "app": "python -m learnloop demo --db data/local/qa/p3_real_qa.sqlite3 --port 8004 (production create_app, real provider config, separate QA DB)",
+    "real_local_ml": {"model": "local-ml-v3", "state": "succeeded", "rationale": "empty", "evidence": "unavailable_in_local_ml", "input": "authored synthetic learning example"},
+    "real_llm": {"executed": false, "reason": "Ollama is not installed on this machine (no binary, nothing on 127.0.0.1:11434); no weights were downloaded", "observed_error_path": "llm -> needs_manual_review, effective manual, issue connection_refused, fee null (unknown), no raw/wire output in the API projection"},
+    "real_hybrid": "local_ml_fallback with visible fallback label",
+    "human_decision_persisted": "finalized Pass, revision 2, changed criterion with reason, comparison_at_finalization recorded; reload shows the same",
+    "same_origin_only": "all network requests went to the same localhost origin"
+  },
+  "live_llm_smoke": "NOT performed (no Ollama/Qwen on this machine). Must be run on a machine with the pinned model before claiming a live LLM UI check.",
+  "data_policy": "Only synthetic/authored texts and synthetic QA decisions. No dev/test records, no student data, no labels. Not a user study.",
+  "servers_stopped": true
+}

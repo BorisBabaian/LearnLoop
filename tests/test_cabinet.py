@@ -32,3 +32,16 @@ def test_director_view_served_with_same_boundary(tmp_path):
         script = client.get('/static/director.mjs').text
         assert '.innerHTML' not in script and '.reference(' not in script
         assert 'href="/director"' in client.get('/').text  # Navigation from the cabinet.
+
+
+def test_cabinet_accessibility_and_deadline_hooks(tmp_path):
+    """P3 regressions: inline form errors, described mode select, focusable essay scroller,
+    a client deadline, and the layout fix that kept <main> from centring below a long catalog."""
+    with TestClient(create_app(db_path=tmp_path/'a11y.sqlite3')) as client:
+        page = client.get('/').text
+        assert 'id="form-error"' in page and 'aria-describedby="mode-help"' in page
+        assert 'class="paper-panel" tabindex="0"' in page
+        api = client.get('/static/api.mjs').text
+        assert 'AbortController' in api and 'REQUEST_TIMEOUT_MS' in api
+        css = client.get('/static/cabinet.css').text
+        assert 'main{margin:0 auto;align-self:start}' in css

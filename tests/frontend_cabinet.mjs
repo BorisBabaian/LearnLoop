@@ -30,3 +30,25 @@ test('Separate partial parts have no invented overall category and no duplicate 
  const manual=suggestionGroups({primary:null,components:{llm:{outcome:{accepted_result:null},valid_parts:[{criterion:'b',score:3}]}}});
  assert.equal(manual.length,1);assert.equal(manual[0].grade,null);
 });
+import {draftCommitted,pollDelay} from '../web/static/cabinet-core.mjs';
+test('overlapping and adjacent verified quotes form one highlighted fragment',()=>{
+ const text='Мама мыла раму 😀',ev=(quote,start,end)=>({quote,offset_unit:'python_code_points',occurrences:[{start,end,exact_match:true}]});
+ const parts=evidenceSegments(text,[ev('Мама мыла',0,9),ev('мыла раму',5,14)]);
+ assert.deepEqual(parts,[{text:'Мама мыла раму',highlighted:true},{text:' 😀',highlighted:false}]);
+ assert.equal(parts.map(x=>x.text).join(''),text);
+ assert.deepEqual(evidenceSegments('ab',[ev('a',0,1),ev('b',1,2)]),[{text:'ab',highlighted:true}]);
+});
+test('a lost save response is accepted only for the exact next revision and content',()=>{
+ const sent={expected_revision:1,scores:{a:2,b:3},feedback:'Own text',correction_reasons:{a:'Why'}};
+ const server={status:'draft',revision:2,scores:{b:3,a:2},feedback:'Own text',correction_reasons:{a:'Why'}};
+ assert.equal(draftCommitted(server,sent),true);
+ assert.equal(draftCommitted({...server,revision:3},sent),false);
+ assert.equal(draftCommitted({...server,feedback:'Other tab'},sent),false);
+ assert.equal(draftCommitted({...server,scores:{a:2,b:4}},sent),false);
+ assert.equal(draftCommitted({...server,correction_reasons:{}},sent),false);
+ assert.equal(draftCommitted({...server,status:'finalized'},sent),false);
+ assert.equal(draftCommitted(null,sent),false);
+});
+test('status polling backs off after failures and never stops',()=>{
+ assert.deepEqual([0,1,2,3,4,10].map(pollDelay),[1200,2000,4000,8000,15000,15000]);
+});

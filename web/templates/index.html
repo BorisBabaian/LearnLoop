@@ -22,10 +22,10 @@
       <div id="welcome" class="welcome"><span class="eyebrow">Внимание — работе студента</span><h2>Проверяйте с опорой<br>на текст и рубрику.</h2><p>Откройте работу из списка. Модель предложит баллы,<br>а решение и отзыв останутся за вами.</p><div class="welcome-steps"><span>Изучите работу</span><span>Проверьте подсказки</span><span>Сохраните решение</span></div></div>
       <section id="workspace" hidden>
         <div class="work-heading"><div><span class="eyebrow">Проверка работы</span><h2 id="work-title"></h2><p id="work-meta" class="muted"></p></div><button id="open-history" class="secondary">История проверки</button></div>
-        <div class="analysis-toolbar"><div><label for="mode">Способ анализа</label><select id="mode"><option value="local_ml">Локальная ML</option><option value="llm">LLM</option><option value="hybrid">Гибрид: LLM + ML</option></select></div><button id="analyze" class="primary">Запустить анализ</button><p id="mode-help">Локальная модель предлагает баллы без цитат.</p></div>
+        <div class="analysis-toolbar"><div><label for="mode">Способ анализа</label><select id="mode" aria-describedby="mode-help"><option value="local_ml">Локальная ML</option><option value="llm">LLM</option><option value="hybrid">Гибрид: LLM + ML</option></select></div><button id="analyze" class="primary">Запустить анализ</button><p id="mode-help">Локальная модель предлагает баллы без цитат.</p></div>
         <div id="run-status" class="run-status" aria-live="polite"></div>
         <div class="review-grid">
-          <article class="paper-panel"><div class="panel-heading"><h3>Работа студента</h3><button id="clear-highlight" class="text-button">Снять подсветку</button></div><details class="assignment"><summary>Задание и версия рубрики</summary><p id="assignment-text"></p><small id="rubric-version"></small></details><div id="highlight-note" class="highlight-note" aria-live="polite">Цитаты из подсказок можно выделить в тексте.</div><div id="essay" class="essay"></div></article>
+          <article class="paper-panel" tabindex="0" aria-label="Работа студента, прокручиваемая область"><div class="panel-heading"><h3>Работа студента</h3><button id="clear-highlight" class="text-button">Снять подсветку</button></div><details class="assignment"><summary>Задание и версия рубрики</summary><p id="assignment-text"></p><small id="rubric-version"></small></details><div id="highlight-note" class="highlight-note" aria-live="polite">Цитаты из подсказок можно выделить в тексте.</div><div id="essay" class="essay"></div></article>
           <section class="decision-panel" aria-label="Оценка и отзыв">
             <div class="panel-heading"><h3>Критерии и подсказки</h3><span class="pill">Решение за вами</span></div>
             <div id="suggestions"></div>
@@ -38,7 +38,7 @@
               <p id="save-state" class="muted" aria-live="polite"></p>
               <div id="conflict" class="conflict" hidden><p>На сервере есть другая ревизия. Ваш ввод сохранён в этой вкладке. Скопируйте нужные правки перед загрузкой.</p><button id="reload-review" type="button" class="secondary">Загрузить серверную ревизию</button></div>
               <label class="confirmation"><input id="human-confirm" type="checkbox"><span>Я проверил(а) все баллы и написал(а) feedback самостоятельно.</span></label>
-              <div class="review-actions"><button id="save-draft" type="button" class="secondary">Сохранить черновик</button><button id="finalize" type="submit" class="primary">Утвердить решение</button></div><p id="final-band" class="final-band" hidden></p>
+              <div class="review-actions"><button id="save-draft" type="button" class="secondary">Сохранить черновик</button><button id="finalize" type="submit" class="primary">Утвердить решение</button></div><p id="form-error" class="form-error" hidden></p><p id="final-band" class="final-band" hidden></p>
             </form>
           </section>
         </div>

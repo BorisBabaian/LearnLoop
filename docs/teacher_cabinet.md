@@ -56,6 +56,17 @@ network retries in the tab. Controls lock while an action is pending; a delibera
 new completed analysis uses a new key. Polling updates only model panels and does not
 rebuild the human editor. Switching works invalidates old poll responses.
 
+Every request has a 20 s client deadline (headers and body). A read that times out or
+loses the connection says so and keeps the input. A write whose outcome is unknown says so
+explicitly; repeating the same action resends the same operation key (analysis, review
+start, finalization) or the same expected revision (draft). A draft retry that meets
+`stale_revision` re-reads the review and counts as saved only if the server holds exactly
+the next revision with identical scores, feedback and reasons; otherwise it is a conflict.
+An unanswered start-analysis key survives a reload and the cabinet says that pressing
+Start resends it. Status polling continues with back-off (2/4/8/15 s) after failures and
+announces recovery; runs stopped by a server shutdown or crash are labelled as interrupted
+and the model is never re-called automatically.
+
 A stale save leaves the local inputs intact, disables conflicting writes and offers
 an explicit load of the server revision. Loading it asks for confirmation because it
 replaces the local editable fields; copy wanted changes first. There is no automatic
@@ -95,7 +106,20 @@ authorization. This is not a production multi-user application.
   in the available browser; 390px visual QA is therefore **not claimed**. Responsive CSS
   includes stacked panels below 980px and a mobile sidebar below 650px.
 
+## P3 browser pass (2026-12-06)
+
+A second real-browser pass closed the items above that were not claimed before, including
+actual 390 px and 768 px viewports, recovery after backend stop/crash, lost responses and
+storage failure, quotes with emoji/ZWJ, line breaks, quote marks and overlaps, keyboard
+focus and WCAG AA contrast. It also ran the real app with local-ml-v3. **No live LLM
+generation was run** (Ollama is not installed on this machine); the real LLM configuration
+was exercised only through its honest error/manual path. Details, defects and fixes:
+`reports/teacher_cabinet/p3_verification.json`.
+
 The QA-only `tests/browser_fixture_server.py` is not imported by the production factory.
+Its scenarios: normal, partial, error, quotes and hard (slow); `LEARNLOOP_BROWSER_QA_BULK`
+seeds extra works for pagination; a `<DB>.lose-next` file holds one matching response after
+commit to simulate a lost response.
 Its authored responses are deliberately marked synthetic and never replace the real
 provider configuration. The owned QA server was stopped. No test-set records, labels,
 training, commits or push were used. Verification: `reports/teacher_cabinet/verification.json`.
