@@ -255,12 +255,19 @@ class WorkflowStore:
             modes = [dict(r) for r in db.execute('''SELECT requested_mode,effective_mode,state,COUNT(*) AS count
                                                    FROM inference_runs GROUP BY requested_mode,effective_mode,state''')]
             states = {r[0]:r[1] for r in db.execute("SELECT status,COUNT(*) FROM review_sessions WHERE origin='native' GROUP BY status")}
-            legacy = db.execute("SELECT COUNT(*) FROM review_sessions WHERE origin!='native'").fetchone()[0]
+            # Legacy sessions carrying human-entered scores/feedback are excluded from comparison.
+            # Empty placeholders (auto-created before this fix, or by the v5 backfill) are not
+            # human work; they are reported separately rather than inflating the exclusions.
+            legacy_rows = db.execute('''SELECT EXISTS(SELECT 1 FROM review_revisions r WHERE r.review_id=s.review_id
+                AND (r.scores_json!='{}' OR r.feedback!='')) AS has_content
+                FROM review_sessions s WHERE s.origin!='native' ''').fetchall()
+            legacy = sum(r[0] for r in legacy_rows)
             rows = db.execute('''SELECT s.created_at,r.saved_at,r.comparison_json FROM review_sessions s
                 JOIN review_revisions r ON r.review_id=s.review_id AND r.revision=s.revision
                 WHERE s.origin='native' AND s.status='finalized' ''').fetchall()
             timings = db.execute('SELECT started_at,completed_at FROM inference_runs WHERE completed_at IS NOT NULL AND started_at IS NOT NULL').fetchall()
-            usages = db.execute('''SELECT p.usage_json FROM provider_attempts p JOIN validation_runs v ON v.run_id=p.run_id
+            usages = db.execute('''SELECT p.usage_json,p.attempt_number,p.error_code,v.accepted_result_json IS NOT NULL AS accepted
+                                    FROM provider_attempts p JOIN validation_runs v ON v.run_id=p.run_id
                                     WHERE v.parent_run_id IS NOT NULL''').fetchall()
         comparable = corrected = 0
         criteria = defaultdict(lambda: {'comparisons':0, 'corrections':0})
@@ -277,15 +284,20 @@ class WorkflowStore:
         inference_elapsed = [(datetime.fromisoformat(r['completed_at'])-datetime.fromisoformat(r['started_at'])).total_seconds() for r in timings]
         costs = [json.loads(u[0]).get('model_fee_usd') for u in usages]
         known_costs = [x for x in costs if x is not None]
-        return {'submissions':total, 'runs_by_mode_and_state':modes, 'review_sessions_by_status':states,
-                'legacy_sessions_excluded_from_comparison':legacy, 'finalized_reviews':len(rows),
-                'comparable_reviews':comparable, 'corrected_reviews':corrected,
+        return {'generated_at':timestamp(), 'submissions':total, 'runs_by_mode_and_state':modes, 'review_sessions_by_status':states,
+                'legacy_sessions_excluded_from_comparison':legacy,
+                'legacy_empty_placeholders':len(legacy_rows)-legacy, 'finalized_reviews':len(rows),
+                'comparable_reviews':comparable, 'finalized_without_primary':len(rows)-comparable,
+                'corrected_reviews':corrected,
                 'correction_rate':corrected/comparable if comparable else None,
                 'criterion_corrections':dict(sorted(criteria.items())),
                 'review_elapsed_seconds':{'n':len(review_elapsed), 'median':statistics.median(review_elapsed) if review_elapsed else None,
                                           'definition':'session open to finalization; includes pauses, not measured active grading time'},
                 'inference_elapsed_seconds':{'n':len(inference_elapsed), 'median':statistics.median(inference_elapsed) if inference_elapsed else None},
                 'provider_model_fee_usd':{'attempts':len(costs), 'known_attempts':len(known_costs), 'unknown_attempts':len(costs)-len(known_costs),
+                                         'retry_attempts':sum(1 for u in usages if u['attempt_number'] > 1),
+                                         'attempts_without_accepted_result':sum(1 for u in usages if not u['accepted']),
+                                         'attempt_error_codes':dict(sorted(Counter(u['error_code'] for u in usages if u['error_code']).items())),
                                          'known_subtotal':sum(known_costs) if known_costs else None,
                                          'total':sum(known_costs) if costs and len(costs)==len(known_costs) else None},
                 'definition':'Human edits to the displayed primary suggestion, not inter-instructor disagreement or archive accuracy.'}

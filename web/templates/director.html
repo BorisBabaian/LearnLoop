@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LearnLoop — Director view</title>
+  <link rel="stylesheet" href="/static/cabinet.css">
+  <link rel="stylesheet" href="/static/director.css">
+  <script type="module" src="/static/director.mjs"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/" aria-label="LearnLoop, instructor cabinet"><span class="brand-icon">L</span>LearnLoop</a>
+    <nav class="role-nav" aria-label="Demo navigation (not access control)"><a href="/">Instructor</a><a href="/director" aria-current="page">Director</a></nav>
+    <span class="local-label">Local version</span></header>
+  <main id="main" class="director">
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <div class="work-heading">
+      <div><span class="eyebrow">Director view</span><h1>Review activity in this local database</h1>
+        <p class="muted" id="snapshot">Loading summary…</p></div>
+      <button id="refresh" class="secondary" type="button">Refresh</button>
+    </div>
+    <p class="scope-note">Whole current database, no filters. Instructor/Director switching is demo navigation, not a permission system. Archive labels, raw model output and teacher feedback are not shown here.</p>
+
+    <section class="tiles" aria-label="Key counts">
+      <article class="tile"><h2>Works in catalog</h2><p class="tile-value" id="t-submissions">—</p><p class="tile-sub">Submissions stored in this database</p></article>
+      <article class="tile"><h2>Analysis runs</h2><p class="tile-value" id="t-runs">—</p><p class="tile-sub">All modes and states, failures included</p></article>
+      <article class="tile"><h2>Review sessions</h2><p class="tile-value" id="t-sessions">—</p><p class="tile-sub" id="t-sessions-sub">Drafts · finalized</p></article>
+      <article class="tile"><h2>Correction rate</h2><p class="tile-value" id="t-rate">—</p><p class="tile-sub" id="t-rate-sub">Corrected / comparable finalized reviews</p></article>
+    </section>
+
+    <div class="director-grid">
+      <section class="card" aria-labelledby="runs-title">
+        <div class="panel-heading"><h2 id="runs-title">Runs by mode and state</h2><span class="pill" id="runs-total"></span></div>
+        <p class="card-note">Requested mode is what the teacher chose; effective mode is what actually produced the primary suggestion. A fallback or manual result is shown as such, not as the requested mode.</p>
+        <div class="table-wrap"><table>
+          <caption class="visually-hidden">Analysis runs grouped by requested mode, effective mode and state</caption>
+          <thead><tr><th scope="col">Requested</th><th scope="col">Effective</th><th scope="col">State</th><th scope="col" class="num">Runs</th></tr></thead>
+          <tbody id="runs-body"></tbody></table></div>
+      </section>
+
+      <section class="card" aria-labelledby="corr-title">
+        <div class="panel-heading"><h2 id="corr-title">Teacher corrections of the primary suggestion</h2></div>
+        <p class="card-note">Edits a teacher made to the displayed primary suggestion before finalizing. This is not disagreement between instructors, not archive accuracy and not proof that the model was wrong.</p>
+        <dl class="facts">
+          <div><dt>Finalized reviews</dt><dd id="f-finalized">—</dd></div>
+          <div><dt>Comparable (a full primary suggestion existed)</dt><dd id="f-comparable">—</dd></div>
+          <div><dt>Finalized without a primary suggestion — excluded from the rate</dt><dd id="f-noprimary">—</dd></div>
+          <div><dt>Reviews with at least one corrected criterion</dt><dd id="f-corrected">—</dd></div>
+          <div><dt>Legacy sessions with unknown authorship — excluded</dt><dd id="f-legacy">—</dd></div>
+        </dl>
+        <h3 class="subhead">By criterion <small>(sorted by correction share)</small></h3>
+        <div class="table-wrap"><table>
+          <caption class="visually-hidden">Corrections and comparisons per rubric criterion</caption>
+          <thead><tr><th scope="col">Criterion</th><th scope="col" class="num">Corrected / compared</th><th scope="col" class="num">Share</th><th scope="col" class="bar-col"><span class="visually-hidden">Share bar</span></th></tr></thead>
+          <tbody id="criteria-body"></tbody></table></div>
+      </section>
+
+      <section class="card" aria-labelledby="time-title">
+        <div class="panel-heading"><h2 id="time-title">Time</h2></div>
+        <dl class="facts">
+          <div><dt>Median review elapsed time</dt><dd id="time-review">—</dd></div>
+          <div><dt>Median model inference time</dt><dd id="time-inference">—</dd></div>
+        </dl>
+        <p class="card-note" id="time-definition">Review elapsed time runs from opening a review session to finalization and includes pauses. It is not measured active grading time and not evidence of time saved. Inference time is measured separately per run.</p>
+      </section>
+
+      <section class="card" aria-labelledby="fee-title">
+        <div class="panel-heading"><h2 id="fee-title">External model fees</h2></div>
+        <p class="fee-headline" id="fee-headline">—</p>
+        <p class="card-note" id="fee-note"></p>
+        <dl class="facts">
+          <div><dt>Provider attempts (failed and retried included)</dt><dd id="fee-attempts">—</dd></div>
+          <div><dt>Attempts with known / unknown fee</dt><dd id="fee-known">—</dd></div>
+          <div><dt>Known subtotal</dt><dd id="fee-subtotal">—</dd></div>
+          <div><dt>Retry attempts (second attempt within the same run)</dt><dd id="fee-retries">—</dd></div>
+          <div><dt>Attempts without an accepted result</dt><dd id="fee-rejected">—</dd></div>
+          <div><dt>Attempt error codes</dt><dd id="fee-codes">—</dd></div>
+        </dl>
+        <p class="card-note">A failed or rejected attempt still counts: it may have consumed compute or fees. This is the model fee only, not hosting, hardware, development or teacher time.</p>
+      </section>
+    </div>
+    <footer class="page-footer">LearnLoop · Aggregates only. Teachers make the final grade and write their own feedback. Nothing is sent to students.</footer>
+  </main>
+</body>
+</html>

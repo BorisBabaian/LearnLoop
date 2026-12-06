@@ -101,8 +101,12 @@ class RunStore:
         scores, feedback = (draft.scores, draft.feedback) if draft is not None else ({}, '')
         saved = now()
         db.execute('INSERT INTO human_drafts VALUES (?,?,?,?,?)', (review_id, revision+1, saved, json.dumps(scores), feedback))
-        from learnloop.catalog_migration import legacy_revision
-        legacy_revision(db, review_id, 'drafts', revision+1, saved, scores, feedback)
+        if draft is not None:
+            # Mirror only drafts a human actually submitted through /v1. The empty
+            # placeholder created with a first run is not a review session; mirroring
+            # it produced phantom legacy sessions in catalog history and analytics.
+            from learnloop.catalog_migration import legacy_revision
+            legacy_revision(db, review_id, 'drafts', revision+1, saved, scores, feedback)
         return {'revision': revision+1, 'saved_at': saved, 'scores': scores, 'feedback': feedback}
 
     def create(self, request, settings):

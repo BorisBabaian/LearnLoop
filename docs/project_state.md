@@ -1,3 +1,54 @@
+# Director view and phantom legacy fix (P1) — 2026-12-06
+
+Branch `codex/teammate-onboarding`. No commits/push, test access, training or downloads.
+
+- `/director` page (English) renders `GET /api/analytics/summary`: counts, runs by
+  requested vs effective mode/state, drafts/finalized, correction rate with numerator/
+  denominator, finalized-without-primary, per-criterion corrections, review elapsed vs
+  inference medians with n, known/unknown model fees. "No data" instead of 0 for empty
+  denominators. No filters, labels, feedback or raw output. Instructor/Director nav on
+  both pages is demo navigation. Same CSP as the cabinet; text-node rendering only.
+- Fix: first run no longer mirrors its empty v5 draft into `review_sessions` as a
+  phantom `legacy_drafts` session (`RunStore._draft`). Existing placeholder rows are kept
+  and reported as `legacy_empty_placeholders`, not as legacy exclusions.
+- Summary additions (additive, no schema change): `generated_at`,
+  `finalized_without_primary`, `legacy_empty_placeholders`, fee `retry_attempts`,
+  `attempts_without_accepted_result`, `attempt_error_codes`.
+- 265 Python (+9) and 12 Node (+7) tests passed; 3 known warnings. Browser QA on a
+  separate synthetic DB with the real local ML: empty DB, six mixed scenarios matched
+  expected numbers, 390 px without horizontal overflow, keyboard order, server-down
+  error. No real LLM run (Ollama absent here: real connection_refused → manual/fallback).
+- Remaining: cabinet UI is still Russian while the Director view is English — team
+  decision before Demo Day; 768 px and screen-reader checks not done.
+
+Docs: docs/analytics.md. Report: reports/director/verification.json.
+
+---
+
+# Teammate onboarding (P0) — 2026-12-06
+
+Branch `codex/teammate-onboarding` from main @ 7ff35e7. No commits/push, test access,
+training, Ollama or LLM downloads. Synthetic QA data only.
+
+- Second machine: macOS 15.7.4 arm64 (M2), 8 GiB RAM. System Python 3.12.6 fails the
+  artifact's strict `runtime_versions` (python 3.12.0). Check was NOT weakened; an
+  isolated CPython 3.12.0 (`uv python install 3.12.0 --no-bin`) backs `.venv`.
+- Runtime pack SHA-256 matched the manifest; 7 safe relative files copied into the
+  empty `artifacts/`. doctor ok, `load_trusted` selected+dummy verified.
+- 256 Python + 5 Node tests passed (3 known warnings). Live cabinet on a separate QA
+  DB: synthetic example → real local_ml suggestion → draft → reload → finalize →
+  server restart; summary API confirmed persistence.
+- Findings, unfixed: (1) every new run mirrors an empty v5 draft into
+  `review_sessions` as `origin='legacy_drafts'`, so the summary reports phantom
+  legacy exclusions on a fresh DB — fix before/with the Director UI (P1); (2) stale
+  doctor text says the teacher website is not implemented; (3) `?review=` without
+  `submission=` shows the landing page; (4) UI is Russian while Demo Day is English.
+- Clean-machine gate is still open: the Python 3.12.0 step is not in START_HERE/README.
+
+Report (Russian): docs/handoff/teammate_environment.md.
+
+---
+
 # Handoff publication prepared — 2026-12-06
 
 Yana explicitly authorized publication of the current code and then specified `main`.

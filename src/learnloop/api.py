@@ -110,7 +110,7 @@ def create_app(*, db_path: Path | None = None, model_id: str | None = None, time
             response = error_response('internal_error', 'Не удалось обработать запрос. Сохраните ввод и повторите позже.', 500)
         response.headers['X-Content-Type-Options'] = 'nosniff'
         response.headers['Cache-Control'] = 'no-store'
-        if request.url.path == '/' or request.url.path.startswith('/static/'):
+        if request.url.path in ('/', '/director') or request.url.path.startswith('/static/'):
             response.headers['Content-Security-Policy'] = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
         return response
 
@@ -158,6 +158,11 @@ def create_app(*, db_path: Path | None = None, model_id: str | None = None, time
     @app.get('/', include_in_schema=False)
     def teacher_cabinet():
         return FileResponse(ROOT/'web/templates/index.html', media_type='text/html')
+
+    @app.get('/director', include_in_schema=False)
+    def director_view():
+        # Demo navigation only; the page reads the same aggregate summary API.
+        return FileResponse(ROOT/'web/templates/director.html', media_type='text/html')
 
     @app.post('/v1/runs', response_model=RunResponse)
     def start_run(request: RunRequest):

@@ -69,8 +69,9 @@ as text, never `innerHTML`. The root/static responses have a self-only content s
 policy; API/storage paths are not exposed as static files. Localhost/one worker only;
 pseudonyms are not authenticated identities. No student delivery exists.
 
-The Director analytics API remains available, but a visual Director dashboard is
-outside this teacher-cabinet stage. This is not a production multi-user application.
+The Director view (`/director`, added 2026-12-06) renders the same analytics summary;
+see [analytics.md](analytics.md). Instructor/Director links are demo navigation, not
+authorization. This is not a production multi-user application.
 
 ## Checks actually performed
 

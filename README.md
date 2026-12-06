@@ -72,7 +72,8 @@ The cabinet supports work selection, local_ml/llm/hybrid analysis, exact-quote
 highlighting, editable scores, own feedback, persistent drafts and final decisions
 with history. An explicitly synthetic example is available for an empty catalog.
 No separate frontend server/build is needed. See [cabinet guide and checks](docs/teacher_cabinet.md).
-The visual Director dashboard remains a later stage.
+The Director view at `/director` shows aggregate counts, correction rate with its
+denominator, elapsed times and known/unknown model fees; see [analytics definitions](docs/analytics.md).
 
 ## Install in the project environment
 

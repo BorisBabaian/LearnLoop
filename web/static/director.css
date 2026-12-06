@@ -1,0 +1,36 @@
+/* Director view; extends cabinet.css tokens. */
+.director{max-width:1280px}
+.director h1{font-size:1.75rem;line-height:1.25;letter-spacing:-.7px;margin:6px 0 6px}
+.scope-note{font-size:.875rem;color:var(--muted);background:white;border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:0 0 22px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.tile{background:white;border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+.tile h2{font-size:.8125rem;font-weight:650;color:var(--muted);letter-spacing:0;margin:0}
+.tile-value{font-size:2rem;font-weight:700;letter-spacing:-1px;margin:6px 0 2px;color:#1c3556;font-variant-numeric:tabular-nums}
+.tile-sub{font-size:.8125rem;color:var(--muted);margin:0}
+.director-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.card{background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden;padding-bottom:16px}
+.card .panel-heading h2{font-size:1rem;letter-spacing:0;margin:0}
+.card-note{font-size:.8125rem;color:var(--muted);padding:0 24px;margin:14px 0}
+.subhead{padding:0 24px;margin:18px 0 6px;font-size:.9375rem}
+.subhead small{font-weight:400}
+.table-wrap{overflow-x:auto;padding:0 24px}
+table{width:100%;border-collapse:collapse;font-size:.875rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+thead th{font-size:.75rem;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:650}
+tbody th{font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.changed{color:#8a5a00;font-weight:600}
+.empty-cell{color:var(--muted);text-align:center;padding:16px}
+.bar-col{width:28%;min-width:80px}
+.bar{height:8px;background:#e8edf5;border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;background:var(--blue);border-radius:4px}
+.facts{margin:10px 0 0;padding:0 24px}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--border);font-size:.875rem}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
+.fee-headline{font-size:1.75rem;font-weight:700;color:#1c3556;padding:0 24px;margin:16px 0 0}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1100px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.director-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.tiles{gap:10px}.tile{padding:14px}.tile-value{font-size:1.6rem}
+ .director h1{font-size:1.4rem}.work-heading{flex-direction:row;align-items:start}.card-note,.facts,.table-wrap,.subhead,.fee-headline{padding-left:16px;padding-right:16px}
+ .facts div{flex-direction:column;gap:2px}.facts dd{text-align:left}.bar-col{display:none}}
