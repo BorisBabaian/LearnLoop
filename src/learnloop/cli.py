@@ -56,7 +56,22 @@ def main(argv: list[str] | None = None) -> int:
     demo.add_argument("--model-id", default="local-ml-v1")
     demo.add_argument("--open", action="store_true", help="Open the cabinet in the default browser")
     demo.add_argument("--check", action="store_true", help="Run every preflight step without starting the server")
-    commands.add_parser("evaluate", help="Not implemented yet; exits with code 2")
+    evaluate = commands.add_parser("evaluate", help="Registered, resumable campaign on dev or synthetic fixtures (test is closed)")
+    evaluate.add_argument("--campaign", required=True, help="Campaign name; its spec is frozen and never overwritten")
+    evaluate.add_argument("--dataset", required=True, choices=["dev", "fixture", "test"])
+    evaluate.add_argument("--modes", required=True, help="Comma-separated: local_ml,llm,hybrid")
+    evaluate.add_argument("--fixture-dir", type=Path, help="Synthetic fixture directory (dataset=fixture)")
+    evaluate.add_argument("--ids-file", type=Path, help="Optional subset: one submission id per line (manifest order kept)")
+    evaluate.add_argument("--limit", type=int, help="Optional: first K works in manifest order")
+    evaluate.add_argument("--work-dir", type=Path, help="Private outputs (default data/local/evaluation/campaigns/<campaign>)")
+    evaluate.add_argument("--report-dir", type=Path, help="Shareable aggregates (default reports/evaluation/<campaign>)")
+    evaluate.add_argument("--model-id", default="local-ml-v1")
+    evaluate.add_argument("--provider-config", type=Path)
+    evaluate.add_argument("--run-timeout", type=float, default=100.0)
+    evaluate.add_argument("--allow-unavailable-provider", action="store_true",
+                          help="Register LLM modes even if the server/pinned model is unavailable; failures are counted")
+    evaluate.add_argument("--dry-run", action="store_true", help="Preflight only: no writes, no inputs or targets read")
+    evaluate.add_argument("--resume", action="store_true", help="Continue missing outcomes of an identical frozen spec")
     args = parser.parse_args(argv)
     if args.command in ('provider-doctor', 'provider-pin'):
         from learnloop.providers.base import load_config, ProviderError
@@ -180,13 +195,8 @@ def main(argv: list[str] | None = None) -> int:
         from learnloop.demo import DEMO_DB, run_demo
         args.db = args.db or DEMO_DB
         return run_demo(args)
-    if args.command != "doctor":
-        print(
-            f"NOT IMPLEMENTED: {args.command}. The final evaluator is not ready. "
-            "No operation was performed.",
-            file=sys.stderr,
-        )
-        return 2
+    if args.command == "evaluate":
+        return run_evaluate(args)
     result = inspect_environment()
     if args.json:
         print(json.dumps(result, indent=2))
@@ -203,3 +213,39 @@ def main(argv: list[str] | None = None) -> int:
         print("Application readiness: false (final evaluation and release gate pending; this is a runtime check).")
         print("Start the local demo: python -m learnloop demo")
     return 0 if result["status"] == "ok" else 1
+
+
+def run_evaluate(args) -> int:
+    from learnloop.data.evaluation_sets import EvaluationSetError
+    from learnloop.evaluation import Campaign, CampaignError, CampaignIncomplete, run
+    try:
+        campaign = Campaign(name=args.campaign, dataset=args.dataset, modes=[m.strip() for m in args.modes.split(',') if m.strip()],
+                            fixture_dir=args.fixture_dir, ids_file=args.ids_file, limit=args.limit, work_dir=args.work_dir,
+                            report_dir=args.report_dir, model_id=args.model_id, run_timeout_seconds=args.run_timeout,
+                            allow_unavailable_provider=args.allow_unavailable_provider,
+                            **({'provider_config': args.provider_config} if args.provider_config else {}))
+        result = run(campaign, dry_run=args.dry_run, resume=args.resume)
+    except (CampaignError, EvaluationSetError) as exc:
+        print(f"EVALUATION REFUSED: {exc}", file=sys.stderr)
+        return 2
+    except CampaignIncomplete as exc:
+        print(f"EVALUATION INCOMPLETE: {exc}", file=sys.stderr)
+        return 3
+    except (OSError, ValueError) as exc:
+        print(f"EVALUATION FAILED: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 1
+    if args.dry_run:
+        spec = result["spec"]
+        print(json.dumps({"dry_run": "passed", "campaign": spec["campaign"], "dataset": spec["dataset"]["name"],
+                          "N": spec["N"], "modes": spec["modes"], "code": spec["code"],
+                          "local_model": (spec["local_model"] or {}).get("selected_sha256"),
+                          "provider_digest": (spec["provider"] or {}).get("model_digest"),
+                          "provider_server": spec["provider_server"],
+                          "writes": "none", "inputs_read": False, "targets_read": False}, indent=2))
+        return 0
+    for mode, m in result["modes"].items():
+        rate = "n/a" if m["primary_agreement_C_over_N"] is None else f"{m['primary_agreement_C_over_N']:.1%}"
+        print(f"{mode}: C/N = {m['C']}/{m['N']} = {rate}; V/N = {m['V']}/{m['N']}; "
+              f"gate >=66% {'achieved' if m['gate']['achieved'] else 'not achieved'}")
+    print(f"Reports: {args.report_dir or 'reports/evaluation/' + args.campaign} (no test data used)")
+    return 0

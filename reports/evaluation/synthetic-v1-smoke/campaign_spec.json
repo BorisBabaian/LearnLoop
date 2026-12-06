@@ -1,0 +1,124 @@
+{
+  "spec_version": "evaluation-campaign-v1",
+  "campaign": "synthetic-v1-smoke",
+  "created_at": "2026-12-06T12:05:14.819708+00:00",
+  "purpose": "software fixture (synthetic, not a quality measurement)",
+  "dataset": {
+    "dataset": "fixture",
+    "name": "synthetic-v1",
+    "available": 8,
+    "ids": [
+      "synthetic-eval-01",
+      "synthetic-eval-02",
+      "synthetic-eval-03",
+      "synthetic-eval-04",
+      "synthetic-eval-05",
+      "synthetic-eval-06",
+      "synthetic-eval-07",
+      "synthetic-eval-08"
+    ],
+    "manifest_hashes": {
+      "manifest.json": "3060e5cdcba3a010227d0d2e4cc08a3adafe62e5500d06e78725b74930e30aab"
+    },
+    "expected_input_hashes": {
+      "inputs.jsonl": "8f4a577cca2a3f02e4cd4648d12db53b9598f532c0eb960e4d4fb7da529a4c12",
+      "targets.jsonl": "ca772af6308d1498bd5c527054e97eff66696015f8f73e4cfcefd3577e1517cc"
+    },
+    "selection": {
+      "ids_file_used": false,
+      "limit": null,
+      "order": "manifest order"
+    }
+  },
+  "N": 8,
+  "modes": [
+    "local_ml",
+    "llm",
+    "hybrid"
+  ],
+  "code": {
+    "learnloop": "0.1.0",
+    "commit": "636d503cee7fd2b0ab413c5367f15a48529500d8",
+    "dirty": true,
+    "source_tree_sha256": "37681d0fc29c1cf771415a80272d905ffe1f2bbe2e64493d0a842c4c1bef7bcb"
+  },
+  "runtime_versions": {
+    "python": "3.12.0",
+    "learnloop": "0.1.0",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0",
+    "pydantic": "2.14.4"
+  },
+  "settings": {
+    "concurrency": 1,
+    "run_timeout_seconds": 100.0,
+    "provider_max_attempts": 2,
+    "disagreement_policy": "criterion_delta_gte_2_or_different_band_v1",
+    "request_id": "eval-<sha256(campaign:mode:submission_id)[:40]>"
+  },
+  "metrics": {
+    "primary": "C/N, N = all selected works; failures, partial and timeouts are nonmatches",
+    "threshold": 0.66,
+    "secondary": [
+      "C/V",
+      "V/N",
+      "criterion exact accuracy/MAE/coverage",
+      "failure taxonomy",
+      "latency median/p95",
+      "raw quote audit",
+      "model fee known/unknown"
+    ],
+    "hybrid": "scored as registered hybrid including local_ml_fallback; breakdown by effective mode"
+  },
+  "local_model": {
+    "model_id": "local-ml-v1",
+    "registry_sha256": "2af9caeded34a66f0b0d2ec1882cd168958aa99491c3d0104542418256c76854",
+    "metadata_sha256": "b5ca8c8096fbcd17d5c42a963ef79b8999d85e2a3caea443a51bc88e7d06ce24",
+    "selected_sha256": "c4f3e8019630f71b11162c7b4501a3dc6a1697e3ea6c3484e38c4173836130bd",
+    "runtime_versions": {
+      "learnloop": "0.1.0",
+      "numpy": "2.5.5",
+      "pydantic": "2.14.4",
+      "python": "3.12.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0"
+    },
+    "selected_config": "word_1_2_c4"
+  },
+  "provider": {
+    "config_path": "configs/provider.toml",
+    "config_sha256": "8d11d9f0214333fbaeee5fa3e77fbb5bc07ffdbcc4ddd5548bb275ea27a56495",
+    "config": {
+      "provider": "ollama",
+      "base_url": "http://127.0.0.1:11434",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "timeout": 90.0,
+      "max_output_tokens": 1024,
+      "context_budget": 12288,
+      "temperature": 0.0,
+      "seed": 1729,
+      "pin_path": "artifacts/ollama/qwen2.5-7b-q4km.pin.json",
+      "l1_path": "prompts/llm/learnloop-rubric-v6/L1.txt",
+      "l2_path": "prompts/llm/learnloop-rubric-v6/L2.txt",
+      "prompt_version": "learnloop-rubric-v6",
+      "prompt_assembly": "system_instructions_v2",
+      "wire_schema_version": "source_observation_first_v4"
+    },
+    "l1_sha256": "2e4aefa30eef3eb7e0e518ef5f25e29e2f48f189e09ff3b22edd7d35c6744fda",
+    "l2_sha256": "c59be317847155b757a13a0602e34295dfe0a7124b1a264ac5db6b75dd886410",
+    "pin_sha256": "023d1cb74df9efc5626a7e03e95a8e7e97878d52dc8f0d263f3a34b5128ca2d1",
+    "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "quantization": "Q4_K_M",
+    "pinned_server_version": "0.40.21",
+    "allow_unavailable_provider": true
+  },
+  "provider_server": {
+    "reachable": false,
+    "server_version": null,
+    "error": "connection_refused",
+    "pinned_digest_installed": false
+  }
+}

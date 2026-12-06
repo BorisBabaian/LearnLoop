@@ -1,0 +1,19 @@
+{
+  "name": "synthetic-v1",
+  "kind": "synthetic_fixture",
+  "note": "Authored synthetic texts and invented targets for evaluator software tests. Not archive data; any metric on it is not a model-quality measurement.",
+  "ids": [
+    "synthetic-eval-01",
+    "synthetic-eval-02",
+    "synthetic-eval-03",
+    "synthetic-eval-04",
+    "synthetic-eval-05",
+    "synthetic-eval-06",
+    "synthetic-eval-07",
+    "synthetic-eval-08"
+  ],
+  "files": {
+    "inputs.jsonl": "8f4a577cca2a3f02e4cd4648d12db53b9598f532c0eb960e4d4fb7da529a4c12",
+    "targets.jsonl": "ca772af6308d1498bd5c527054e97eff66696015f8f73e4cfcefd3577e1517cc"
+  }
+}

@@ -183,9 +183,10 @@ work is saved and the response gives a manual-review URL. See [API guide](docs/a
 for request formats, revision conflicts and failure recovery. The shared domain grade
 function computes model and manual bands; no automatic student delivery occurs.
 
-`python -m learnloop demo` starts the local cabinet (see Quick start). The reserved
-`evaluate` command still prints `NOT IMPLEMENTED` to stderr and exits **2**; it never
-returns fake predictions or success.
+`python -m learnloop demo` starts the local cabinet (see Quick start).
+`python -m learnloop evaluate` runs registered, resumable campaigns on dev or synthetic
+fixtures with all failures in N; the frozen test set is refused. See
+[evaluation guide](docs/evaluation.md#evaluator-command-implemented-2026-12-06-p4).
 
 ## Shared contracts before UI integration
 

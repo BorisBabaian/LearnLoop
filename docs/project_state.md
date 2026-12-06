@@ -1,3 +1,29 @@
+# Evaluator without test (P4) — 2026-12-06
+
+Branch `codex/teammate-onboarding`. No test inputs/targets opened, no training, no
+prompt/model change, no downloads, no push.
+
+- `python -m learnloop evaluate --campaign --dataset dev|fixture --modes ... [--dry-run]
+  [--resume] [--ids-file|--limit]`. `--dataset test` is refused before any read.
+  Shared `GradingService`/validator/run store and shared `score_predictions`; dataset
+  access only through `learnloop.data.evaluation_sets` (dev via the existing frozen
+  readers). Spec frozen before generation; resume reuses original runs and refuses
+  drift; targets read only after every outcome; reports never overwritten.
+- Metrics per mode: C/N primary with failures in N, C/V, V/N, gate ceil(0.66·N),
+  effective-mode breakdown, failure taxonomy, criterion accuracy/coverage/MAE,
+  latency median/p95, attempts/retries/error codes, tokens, fee known/unknown,
+  raw quote audit (zero-fabrication gate null when no quote exists).
+- 282 Python tests (+9 evaluator, 1 replaced) passed. Synthetic fixture campaign
+  `reports/evaluation/synthetic-v1-smoke`: real local ML; LLM/hybrid with Ollama
+  absent → counted failures / explicit fallback. These are software checks only.
+- **Dev smoke not run**: this machine has no dev exports (source archive absent).
+  `--dry-run` on dev passed (N = 114 from the frozen manifest, nothing read/written).
+  Next: run a bounded dev campaign where the exports exist; then P7 freeze.
+
+Guide: docs/evaluation.md (Evaluator command).
+
+---
+
 # One-command local demo and runtime delivery (P2) — 2026-12-06
 
 Branch `codex/teammate-onboarding`. No push, test access, training or model downloads.
