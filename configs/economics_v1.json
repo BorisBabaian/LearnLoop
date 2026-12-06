@@ -1,0 +1,161 @@
+{
+  "version": "economics-v1",
+  "currency": "USD",
+  "notes": "Editable inputs for `python -m learnloop economics`. Every value carries its provenance: source_fact (client case/pitch), pitch_estimate (team estimate, not measured), official_price (dated public price list), assumption (team assumption, no measurement) or target (not achieved). Measured values are NOT entered here; they are read from committed reports. Totals are never entered by hand.",
+  "parameters": {
+    "volume_essays_per_month": {
+      "value": 25000,
+      "provenance": "source_fact",
+      "source": "Case 13 Exhibit 2 via pitch slide 2 (25,000 essays a month)"
+    },
+    "instructors": {
+      "value": 300,
+      "provenance": "source_fact",
+      "source": "pitch slide 2"
+    },
+    "manual_minutes_per_essay": {
+      "value": 19,
+      "provenance": "source_fact",
+      "source": "pitch slide 3 (19 min today)"
+    },
+    "assisted_minutes_per_essay_target": {
+      "value": 10,
+      "provenance": "target",
+      "source": "pitch slide 3 (10 min target; not measured)"
+    },
+    "piece_rate_usd_per_essay": {
+      "value": 6.5,
+      "provenance": "pitch_estimate",
+      "source": "derived from pitch A1: $13 independent check = assumed 2x case piece rate"
+    },
+    "maintenance_hours_per_month": {
+      "low": 20,
+      "high": 40,
+      "provenance": "pitch_estimate",
+      "source": "pitch A2"
+    },
+    "maintenance_rate_usd_per_hour": {
+      "value": 120,
+      "provenance": "pitch_estimate",
+      "source": "pitch A1/A2 market band"
+    },
+    "quality_checks_per_month": {
+      "low": 200,
+      "high": 400,
+      "provenance": "pitch_estimate",
+      "source": "pitch A2"
+    },
+    "quality_check_usd_each": {
+      "value": 13,
+      "provenance": "pitch_estimate",
+      "source": "pitch A1/A2 (assumed 2x case piece rate)"
+    },
+    "pitch_model_calls_and_hosting_usd_per_month": {
+      "low": 750,
+      "high": 2750,
+      "provenance": "pitch_estimate",
+      "source": "pitch A2 (kept for comparison only)"
+    },
+    "poc_budget_cap_usd": {
+      "value": 45000,
+      "provenance": "pitch_estimate",
+      "source": "pitch slides 5, 7, 8 (approval cap; not actual spend)"
+    },
+    "poc_base_estimate_usd": {
+      "value": 37645,
+      "provenance": "pitch_estimate",
+      "source": "pitch A1 (base estimate before $7,355 reserve)"
+    },
+    "app_hosting_usd_per_month": {
+      "low": 100,
+      "high": 300,
+      "provenance": "assumption",
+      "source": "team assumption: app server, storage, backups, monitoring; no quote"
+    },
+    "inference_machines": {
+      "low": 1,
+      "high": 2,
+      "provenance": "assumption",
+      "source": "team assumption: 1 machine covers measured load; 2 for deadline peaks and redundancy"
+    },
+    "inference_machine_price_usd": {
+      "value": 3500,
+      "provenance": "assumption",
+      "source": "team assumption for a local inference workstation; no vendor quote"
+    },
+    "hardware_amortization_months": {
+      "value": 36,
+      "provenance": "assumption",
+      "source": "team assumption"
+    },
+    "machine_power_kw_busy": {
+      "value": 0.35,
+      "provenance": "assumption",
+      "source": "team assumption; not measured"
+    },
+    "electricity_usd_per_kwh": {
+      "value": 0.2,
+      "provenance": "assumption",
+      "source": "team assumption; varies by site"
+    },
+    "hosted_tokenizer_factor": {
+      "low": 1.0,
+      "high": 1.6,
+      "provenance": "assumption",
+      "source": "token counts were measured with Qwen2.5; another provider's tokenizer counts differently (Anthropic states its newer tokenizer gives ~30% more tokens than its earlier one). Range is an assumption."
+    },
+    "hosted_price_list": {
+      "provenance": "official_price",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "retrieved": "2026-12-06",
+      "models": {
+        "claude-haiku-5-5": {
+          "input_usd_per_mtok": 0.1,
+          "output_usd_per_mtok": 0.5,
+          "note": "prompts up to 100,000 tokens"
+        },
+        "claude-sonnet-5-5": {
+          "input_usd_per_mtok": 2.0,
+          "output_usd_per_mtok": 10.0
+        }
+      },
+      "caveat": "Standard first-party list prices, no batch/caching discount. LearnLoop quality with these models is NOT measured; this is a price scenario only."
+    },
+    "model_fee_target_usd_per_essay": {
+      "value": 0.05,
+      "provenance": "target",
+      "source": "pitch slide 7 (<= $0.05 measured model fee/essay)"
+    },
+    "max_machine_utilization": {
+      "value": 0.5,
+      "provenance": "assumption",
+      "source": "team assumption: plan machines for at most 50% average busy time to absorb deadline peaks"
+    }
+  },
+  "measured_sources": {
+    "llm_active_prompt_operational": "reports/llm_quality_v2/S-confirmation.json",
+    "llm_active_prompt_tuning": "reports/llm_quality_v3/tuning_metrics.json",
+    "local_ml_test_metrics": "reports/evaluation/test-local-ml-v3/metrics.json",
+    "test_campaign": "reports/evaluation/test-campaign-v1/record.json",
+    "dev_v1": "reports/evaluation/dev-local-ml-v1/metrics.json",
+    "dev_v2": "reports/evaluation/dev-local-ml-v2/metrics.json",
+    "cv_v3": "reports/local_ml_v3/selection.json"
+  },
+  "scenarios": {
+    "minutes_saved_sensitivity": [
+      0,
+      2,
+      5,
+      9
+    ],
+    "volume_multipliers": [
+      1,
+      3
+    ],
+    "external_price_multipliers": [
+      1,
+      2
+    ],
+    "external_price_scope": "API token prices, hardware, hosting and electricity. Labour rates (maintenance, quality checks, instructor pay) are not multiplied."
+  }
+}
