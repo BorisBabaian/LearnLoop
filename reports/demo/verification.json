@@ -1,0 +1,29 @@
+{
+  "stage": "one-command local demo and runtime delivery (P2)",
+  "date": "2026-12-06",
+  "platform": "macOS 15.7.4 arm64 (Apple M2, 8 GiB)",
+  "python_tests_passed": 273,
+  "python_warnings": 3,
+  "node_tests_passed": 12,
+  "new_tests": "tests/test_demo.py (9): pack checksum/member/unsafe path/bad zip/no-overwrite/registry merge+conflict, model-status explanations, demo DB preservation, missing model, busy port, storage, regular-DB refusal, newer schema, untrusted pack, Windows",
+  "clean_checkout_run": {
+    "source": "copy of tracked + new files only (no artifacts/, .venv, data/local); same machine as the author of this stage, not a second person",
+    "steps_from_readme": [
+      "uv python install 3.12.0 --no-bin",
+      "\"$(uv python find 3.12.0)\" -m venv .venv",
+      "pip install -r requirements-dev.txt (network retries occurred; all pins installed, pip check clean)",
+      "pip install --no-build-isolation --no-deps -e .",
+      "python -m learnloop demo --check  -> exit 2, clear 'not installed' message",
+      "python -m learnloop demo --check --runtime-pack LearnLoop-local-ml-v1.zip -> 7 installed, model verified, demo DB with synthetic example",
+      "same command again -> 7 already present, no duplicate example",
+      "python -m learnloop demo (server)"
+    ],
+    "browser_flow": "catalog pre-filled -> local_ml (real model 4/1/2, Pass) -> pseudonym -> copy scores -> reasoning 1->2 with reason -> own feedback -> draft revision 1 -> page reload kept draft -> server restart kept draft -> finalize: Merit, revision 2, form read-only -> Director view 1/1 corrected, reasoning 1/1",
+    "health_readiness": {"storage": true, "local_ml_model": true, "teacher_cabinet": true, "director_view": true, "llm_provider": "not_checked_by_health", "final_evaluation": false},
+    "python_3_12_6_message": "DEMO NOT STARTED: The model requires exact runtime versions: python 3.12.0 (installed 3.12.6). + uv fix; no files written",
+    "regular_user_db_touched": false,
+    "tests_in_clean_copy": "273 passed (with the pack installed)"
+  },
+  "bug_found_and_fixed": "port preflight reported 'in use' right after a restart because lingering TIME_WAIT/CLOSE_WAIT connections blocked a probe without SO_REUSEADDR; the probe now uses SO_REUSEADDR like uvicorn and still detects a listening socket",
+  "not_verified": ["second person on another computer", "Linux", "Windows (explicitly unsupported)", "real LLM/Ollama", "final HW6 repo ZIP delivery of the model pack"]
+}

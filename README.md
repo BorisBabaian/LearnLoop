@@ -1,10 +1,10 @@
 # LearnLoop — Case 13, Team 10
 
-**Team handoff (6 December 2026):** current code is published to `main`. Start with
-[the teammate checklist and DOCX reports](docs/handoff/START_HERE.md). The tiny trusted
-ML runtime pack is transferred separately; a bare clone opens manual review but
-cannot produce ML scores without that pack. The full standalone HW6 release and
-frozen-test evaluation remain pending.
+**Team handoff (6 December 2026):** start with [the teammate checklist and DOCX
+reports](docs/handoff/START_HERE.md), then the one-command [local demo](#quick-start-local-demo-in-one-command).
+The tiny trusted ML runtime pack is transferred separately; a bare clone opens manual
+review but cannot produce ML scores without that pack. The final HW6 release package
+and frozen-test evaluation remain pending.
 
 An instructor-controlled grading assistant for written assignments. The planned
 product suggests rubric scores; teachers decide final grades and write feedback.
@@ -65,6 +65,41 @@ After restarting the Mac, start the project-local server in its own terminal:
 `python scripts/ollama_local.py serve`. No global PATH/login startup was changed.
 The provider TOML is enabled, while `/v1/grade` continues to use local_ml.
 
+## Quick start: local demo in one command
+
+The trusted local ML model is delivered separately as `LearnLoop-local-ml-v1.zip`
+(about 1 MB; ask the team). Its SHA-256 and every file's SHA-256 are committed in
+[runtime_model_manifest.json](docs/handoff/runtime_model_manifest.json). The model
+checks exact runtime versions, including **CPython 3.12.0** — another 3.12.x patch
+release is rejected. On macOS (verified arm64) or Linux (untested):
+
+```sh
+uv python install 3.12.0 --no-bin          # isolated interpreter, PATH unchanged
+"$(uv python find 3.12.0)" -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m pip install --no-build-isolation --no-deps -e .
+python -m learnloop demo --runtime-pack /path/to/LearnLoop-local-ml-v1.zip --open
+```
+
+Without `uv`, install CPython 3.12.0 from python.org and create `.venv` with it.
+Later runs need only `python -m learnloop demo`. The command:
+
+- verifies the pack against the manifest and copies only missing files into the ignored
+  `artifacts/` folder (never overwrites a different file; merges registry entries);
+- loads the model with the same integrity and runtime checks as the API and explains a
+  mismatch instead of weakening it;
+- uses its own database `data/local/demo/learnloop-demo.sqlite3` (never the regular
+  `data/local/reviews.sqlite3`), migrates it non-destructively and adds the synthetic
+  example once; decisions survive restarts;
+- serves http://127.0.0.1:8000/ (one worker, localhost only; `--port` to change it).
+
+No training, downloads, Ollama or API key are needed. LLM/hybrid modes use a local
+Ollama if one is running; otherwise they end in manual review or an explicit
+`local_ml_fallback`. `python -m learnloop demo --check` runs every preflight step
+without starting the server. Windows is not supported yet (the migration lock uses
+`fcntl`). Details: [docs/demo.md](docs/demo.md).
+
 ## Open the teacher cabinet
 
 Start/restart the API with the command below and open **http://127.0.0.1:8000/**.
@@ -77,10 +112,11 @@ denominator, elapsed times and known/unknown model fees; see [analytics definiti
 
 ## Install in the project environment
 
-Use CPython **3.12**. From this repository folder on macOS/Linux:
+Use CPython **3.12.0** exactly if you need the trusted model (see Quick start).
+From this repository folder on macOS/Linux:
 
 ```sh
-python3.12 -m venv .venv
+"$(uv python find 3.12.0)" -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 python -m pip install --no-build-isolation --no-deps -e .
@@ -147,10 +183,9 @@ work is saved and the response gives a manual-review URL. See [API guide](docs/a
 for request formats, revision conflicts and failure recovery. The shared domain grade
 function computes model and manual bands; no automatic student delivery occurs.
 
-Reserved CLI commands `evaluate`, `demo` currently print
-`NOT IMPLEMENTED` to stderr and exit **2**. They never return fake predictions or
-success. Future `python -m learnloop demo` will run local_ml without keys, using an
-existing artifact and development examples, never training on test.
+`python -m learnloop demo` starts the local cabinet (see Quick start). The reserved
+`evaluate` command still prints `NOT IMPLEMENTED` to stderr and exits **2**; it never
+returns fake predictions or success.
 
 ## Shared contracts before UI integration
 
@@ -366,4 +401,4 @@ student delivery, corporate LLM, autonomous agent or public hosting is configure
 **No commits or push for any implementation prompt until explicitly authorized.**
 Changes remain local and uncommitted.
 
-Next: build the teacher cabinet against the fixed v1 contracts and shared validator. Test scoring still waits for the final registered campaign. HW6 final packaging and one-command product demo remain future gates.
+Next: build the teacher cabinet against the fixed v1 contracts and shared validator. Test scoring still waits for the final registered campaign. The one-command local demo exists; HW6 final packaging remains a future gate.

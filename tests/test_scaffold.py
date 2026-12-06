@@ -16,6 +16,9 @@ def test_health_is_liveness_not_product_readiness(tmp_path) -> None:
         assert response.json() == {
             "status": "ok", "version": "0.1.0", "stage": "grading_api", "application_ready": False,
             "model_ready": False, "manual_review_ready": True,
+            "readiness": {"storage": True, "local_ml_model": False, "local_ml_model_error": "KeyError",
+                          "teacher_cabinet": True, "director_view": True,
+                          "llm_provider": "not_checked_by_health", "final_evaluation": False},
         }
         assert client.get("/").status_code == 200  # Cabinet remains usable for manual review.
 
@@ -31,7 +34,7 @@ def test_installed_cli_works_outside_repository(tmp_path) -> None:
     assert report["application_ready"] is False
 
 
-@pytest.mark.parametrize("command", ["evaluate", "demo"])
+@pytest.mark.parametrize("command", ["evaluate"])
 def test_unimplemented_commands_cannot_report_success(command, tmp_path) -> None:
     result = subprocess.run(
         [sys.executable, "-m", "learnloop", command], cwd=tmp_path,

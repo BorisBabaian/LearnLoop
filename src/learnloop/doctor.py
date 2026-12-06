@@ -38,8 +38,14 @@ def inspect_environment() -> dict:
     finally:
         if connection is not None:
             connection.close()
+    try:
+        from learnloop.runtime_pack import model_status
+        model = model_status()  # Informational: the cabinet and manual review work without it.
+    except Exception as exc:
+        model = {"ready": False, "reason": f"error: {type(exc).__name__}", "message": "Model check failed."}
     return {
         "status": "ok" if healthy else "error",
+        "local_ml_model": model,
         "python": platform.python_version(),
         "executable": sys.executable,
         "checks": checks,

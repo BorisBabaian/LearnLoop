@@ -49,8 +49,14 @@ def main(argv: list[str] | None = None) -> int:
     train.add_argument("--artifact-root", type=Path, default=Path("artifacts/local_ml"))
     train.add_argument("--report-root", type=Path, default=Path("reports/baseline"))
     train.add_argument("--run-id", default="local-ml-v1")
-    for name in ("evaluate", "demo"):
-        commands.add_parser(name, help="Not implemented yet; exits with code 2")
+    demo = commands.add_parser("demo", help="Start the local teacher cabinet with the trusted local ML model")
+    demo.add_argument("--runtime-pack", type=Path, help="Team-delivered LearnLoop-local-ml-v1.zip; verified against the committed manifest")
+    demo.add_argument("--port", type=int, default=8000)
+    demo.add_argument("--db", type=Path, default=None, help="Separate demo database (default data/local/demo/learnloop-demo.sqlite3)")
+    demo.add_argument("--model-id", default="local-ml-v1")
+    demo.add_argument("--open", action="store_true", help="Open the cabinet in the default browser")
+    demo.add_argument("--check", action="store_true", help="Run every preflight step without starting the server")
+    commands.add_parser("evaluate", help="Not implemented yet; exits with code 2")
     args = parser.parse_args(argv)
     if args.command in ('provider-doctor', 'provider-pin'):
         from learnloop.providers.base import load_config, ProviderError
@@ -170,9 +176,13 @@ def main(argv: list[str] | None = None) -> int:
         print("Audit completed; review quarantine and exclusions. No split or model created.")
         print(f"Reports: {args.report_dir / 'data_quality.json'} and data_quality.md")
         return 0
+    if args.command == "demo":
+        from learnloop.demo import DEMO_DB, run_demo
+        args.db = args.db or DEMO_DB
+        return run_demo(args)
     if args.command != "doctor":
         print(
-            f"NOT IMPLEMENTED: {args.command}. Final evaluation and product demo are not ready. "
+            f"NOT IMPLEMENTED: {args.command}. The final evaluator is not ready. "
             "No operation was performed.",
             file=sys.stderr,
         )
@@ -186,6 +196,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Interpreter: {result['executable']}")
         for name, check in result["checks"].items():
             print(f"{name}: {check}")
-        print("Application readiness: false (teacher website and final demo not implemented).")
-        print("Local baseline: python -m learnloop train (requires frozen train/dev exports).")
+        model = result["local_ml_model"]
+        print(f"local_ml_model: {'ok' if model['ready'] else model['reason']}")
+        if not model["ready"]:
+            print(model["message"])
+        print("Application readiness: false (final evaluation and release gate pending; this is a runtime check).")
+        print("Start the local demo: python -m learnloop demo")
     return 0 if result["status"] == "ok" else 1

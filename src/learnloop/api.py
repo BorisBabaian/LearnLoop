@@ -227,9 +227,16 @@ def create_app(*, db_path: Path | None = None, model_id: str | None = None, time
 
     @app.get('/health')
     def health():
+        # Liveness plus per-component availability; never a claim of product readiness.
         return {'status': 'ok', 'version': __version__, 'stage': 'grading_api',
                 'application_ready': False, 'model_ready': service.model is not None,
-                'manual_review_ready': app.state.storage_ready}
+                'manual_review_ready': app.state.storage_ready,
+                'readiness': {'storage': app.state.storage_ready, 'local_ml_model': service.model is not None,
+                              'local_ml_model_error': service.load_error_type,
+                              'teacher_cabinet': (ROOT/'web/templates/index.html').is_file(),
+                              'director_view': (ROOT/'web/templates/director.html').is_file(),
+                              'llm_provider': 'not_checked_by_health',
+                              'final_evaluation': False}}
 
     @app.post('/grade', response_model=ReviewResponse, deprecated=True)
     def grade(value: GradingInput):

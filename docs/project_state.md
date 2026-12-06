@@ -1,3 +1,29 @@
+# One-command local demo and runtime delivery (P2) — 2026-12-06
+
+Branch `codex/teammate-onboarding`. No push, test access, training or model downloads.
+
+- `python -m learnloop demo [--runtime-pack ZIP] [--port] [--db] [--open] [--check]`
+  replaces the NOT IMPLEMENTED stub (`evaluate` still is). It installs the separately
+  delivered pack only after the ZIP and every member match the committed manifest
+  (now with per-file SHA-256), never overwrites a different file, merges a missing
+  registry entry, loads the model via `load_trusted` and explains failures (missing,
+  exact runtime mismatch with the uv 3.12.0 fix, integrity). Separate demo DB
+  `data/local/demo/learnloop-demo.sqlite3`; the regular DB is refused; non-destructive
+  migration; synthetic example added once. Port, storage, migration and Windows (fcntl)
+  failures exit 2 with a clear message. 127.0.0.1, one worker.
+- `doctor` reports `local_ml_model` status; stale "website not implemented" text removed.
+  `/health` adds per-component `readiness`; `application_ready` stays false.
+- Clean-copy run on this Mac following README: no pack → clear refusal; pack → 7 files,
+  model verified; browser local_ml → draft → reload → server restart → finalize (Merit)
+  → Director 1/1. Python 3.12.6 gives the exact-version message. Port-probe false
+  positive after restart found and fixed (SO_REUSEADDR like uvicorn).
+- 273 Python + 12 Node tests passed. Not verified: another person/computer, Linux,
+  real LLM. Open for P12: how graders receive the model pack with the repo ZIP.
+
+Docs: README Quick start, docs/demo.md, START_HERE. Report: reports/demo/verification.json.
+
+---
+
 # Director view and phantom legacy fix (P1) — 2026-12-06
 
 Branch `codex/teammate-onboarding`. No commits/push, test access, training or downloads.

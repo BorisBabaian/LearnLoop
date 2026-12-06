@@ -6,37 +6,35 @@ final HW6 submission. Yana explicitly requested publication to `main`; existing 
 
 ## Start without the dataset or Ollama
 
-1. Clone the handoff branch (or fetch it in your existing clean checkout):
+1. Clone `main` (or fetch it in your existing clean checkout):
 
    `git clone --branch main https://github.com/BorisBabaian/LearnLoop.git`
 
-2. Use CPython 3.12.0 for the supplied trained artifact; create/activate `.venv`.
-   Install `requirements-dev.txt`, then editable install:
+2. Ask the team for `LearnLoop-local-ml-v1.zip` (about 1 MB). Its SHA-256 and every
+   file's SHA-256 are in `runtime_model_manifest.json`; the demo command verifies them.
+
+3. Create `.venv` on **CPython 3.12.0 exactly** — the trusted model rejects any other
+   patch release (3.12.6 was rejected on a teammate's Mac). With `uv`, PATH unchanged:
+
+   `uv python install 3.12.0 --no-bin`
+
+   `"$(uv python find 3.12.0)" -m venv .venv && source .venv/bin/activate`
 
    `python -m pip install -r requirements-dev.txt`
 
    `python -m pip install --no-build-isolation --no-deps -e .`
 
-3. Ask Yana for the separate `LearnLoop-local-ml-v1.zip` runtime pack. SHA-256 and
-   contents: `runtime_model_manifest.json`. Copy its files into the matching ignored
-   `artifacts/` directories in this checkout only if they do not already exist. Do
-   not overwrite another model registry. The original source/archive and any SQLite
-   records are not needed for this UI workflow. Use only a trusted team-delivered pack.
+4. `python -m learnloop demo --runtime-pack /path/to/LearnLoop-local-ml-v1.zip --open`
 
-4. `python -m learnloop doctor`
+   It installs only missing files into the ignored `artifacts/` folder, verifies the
+   model, uses a separate demo database and opens http://127.0.0.1:8000/. The catalog
+   already contains the synthetic example; select **local_ml**. Later runs:
+   `python -m learnloop demo`. No keys, dataset, Ollama or training are needed.
 
-   `python -c "from learnloop.models.artifacts import load_trusted; load_trusted('local-ml-v1'); print('Model verified')"`
-
-5. `python -m uvicorn learnloop.api:create_app --factory --host 127.0.0.1 --port 8000 --workers 1`
-
-6. Open http://127.0.0.1:8000/ and use **Add learning example / Добавить учебный пример**.
-   Select **local_ml**. No keys, dataset, Ollama or training are needed.
-
-A bare clone without the separate model pack still opens the cabinet and manual
-review; it cannot provide local ML scores. Do not describe that as a fully bundled,
-independently verified HW6 release. The artifact loader deliberately requires exact
-runtime versions; don't remove checks to hide a mismatch. A portable release is a
-remaining task. `python -m learnloop demo` and `evaluate` are not implemented yet.
+A bare clone without the pack still opens the cabinet and manual review; it cannot
+provide local ML scores. Do not remove the exact-version checks to hide a mismatch.
+Verified on macOS arm64 only; Linux untested; Windows unsupported (fcntl lock).
+`python -m learnloop evaluate` is not implemented yet. See `docs/demo.md`.
 
 ## Documents and ownership
 
