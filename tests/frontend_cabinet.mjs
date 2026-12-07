@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {evidenceSegments,displayEscaped,finalizationProblem,suggestionGroups} from '../web/static/cabinet-core.mjs';
+import {evidenceSegments,displayEscaped,finalizationProblem,suggestionGroups,criterionComparisons} from '../web/static/cabinet-core.mjs';
 
 test('Python offsets preserve emoji, Cyrillic, newlines and repeated quotes safely',()=>{
  const text='😀 «Довод»\n«Довод» <script>bad()</script>';
@@ -29,6 +29,13 @@ test('Separate partial parts have no invented overall category and no duplicate 
  assert.match(groups[1].title,/только проверенные части/);
  const manual=suggestionGroups({primary:null,components:{llm:{outcome:{accepted_result:null},valid_parts:[{criterion:'b',score:3}]}}});
  assert.equal(manual.length,1);assert.equal(manual[0].grade,null);
+});
+test('criterion disagreement flags only an independent, valid comparative score',()=>{
+ const primary={run_id:'p',criteria:[{criterion:'evidence',score:2},{criterion:'reasoning',score:3}]};
+ const run={primary,components:{local_ml:{outcome:{accepted_result:primary}},llm:{outcome:{accepted_result:{run_id:'other',criteria:[{criterion:'evidence',score:4},{criterion:'reasoning',score:3}]}}}}};
+ assert.deepEqual(criterionComparisons(run),{evidence:[{mode:'llm',score:4}]});
+ assert.deepEqual(criterionComparisons({primary,components:{llm:{valid_parts:[{criterion:'evidence',score:null}]}}}),{});
+ assert.deepEqual(criterionComparisons({primary:null}),{});
 });
 import {draftCommitted,pollDelay} from '../web/static/cabinet-core.mjs';
 test('overlapping and adjacent verified quotes form one highlighted fragment',()=>{

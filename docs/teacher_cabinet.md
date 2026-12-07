@@ -123,3 +123,12 @@ commit to simulate a lost response.
 Its authored responses are deliberately marked synthetic and never replace the real
 provider configuration. The owned QA server was stopped. No test-set records, labels,
 training, commits or push were used. Verification: `reports/teacher_cabinet/verification.json`.
+# Current demonstration note (7 December 2026)
+
+The cabinet flags individual criteria when the primary suggestion disagrees
+with another validated model component in a hybrid run. It shows the exact
+rubric descriptor associated with each suggested score. A flag prioritizes
+teacher attention and never judges which model is correct. Text excerpts
+appear only when a provider supplies source-verified quotes; local ML still
+shows no quotations. The v8/v9 offline comparison was not installed as a
+live production pair because v9 did not pass an independent quality gate.

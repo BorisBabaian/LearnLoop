@@ -1,5 +1,28 @@
 # LearnLoop — Case 13, Team 10
 
+**Demo Day review archive (Linux/macOS):** from the unpacked archive run
+`bash scripts/demo_day.sh`. This one command creates the pinned Python 3.12.0
+environment with `uv` if needed, installs requirements, verifies the bundled
+v8 runtime pack and starts the cabinet on `http://127.0.0.1:8000/`.
+`bash scripts/demo_day.sh --check` performs preflight without a server. An
+installed `uv` or an existing `.venv` with exactly Python 3.12.0 and the
+requirements is needed. To seed the three synthetic Demo Day works, run
+`.venv/bin/python scripts/seed_demo_scenarios.py` before the live run. See
+[the presentation script](docs/demo_day_script_en.md). The separate video
+requires a compatible browser recording environment and is not included in
+this source archive. The bundled frozen test inputs/targets document the
+completed registered campaign; rerunning or tuning on them is closed.
+
+**Current decision (7 December):** local-ml-v8 passed the original 66% offline
+screening gate, but 66% is not a business-readiness threshold. Exact criterion
+agreement is only 225/423 (53.2%), no active teacher time or real pilot outcome
+has been measured, and LLM/hybrid quality must be reported separately. See
+[quality decision and proposed pilot gates](docs/demo_day_quality_decision_20261207.md).
+Sections below record earlier development stages; their v2/v3 and pending-test
+statements are historical, not the current v8 result. The GitHub checkout alone
+does not include the runtime model or the frozen input/target files required for
+the final repository ZIP.
+
 **Передача участнику (7 декабря):** [начать здесь](docs/handoff/START_HERE.md). Код — main; обученный `LearnLoop-local-ml-v8.zip` и новый Word-отчёт Яна передаёт отдельно. Запуск новой модели: `python -m learnloop demo --model-id local-ml-v8 --runtime-pack ../LearnLoop-local-ml-v8.zip --open`. Пакет v8 готов и зарегистрирован; test70,1% относится только к local_ml.
 
 **Frozen v8 test follow-up (7 December): 75/107 = 70.1%, gate ≥66% met**, coverage107/107, exact criterion scores225/423=53.2%. One explicitly authorized evaluation; model/config frozen, no retraining or tuning, registration now closed. This reuses the historical split-v1 test and is not a new independent sample. [Full result and limitations](reports/evaluation/test-local-ml-v8/summary_ru.md). Default remains v3; a separate verified v8 runtime pack is now available. No commits/push.

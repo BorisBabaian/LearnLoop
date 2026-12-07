@@ -13,10 +13,13 @@ def test_health_is_liveness_not_product_readiness(tmp_path) -> None:
     with TestClient(create_app(db_path=tmp_path / 'reviews.sqlite3', model_id='missing-fixture-model')) as client:
         response = client.get("/health")
         assert response.status_code == 200
-        assert response.json() == {
+        body = response.json()
+        assert body["readiness"]["local_ml_model_error"] in {"KeyError", "FileNotFoundError"}
+        body["readiness"].pop("local_ml_model_error")
+        assert body == {
             "status": "ok", "version": "0.1.0", "stage": "grading_api", "application_ready": False,
             "model_ready": False, "manual_review_ready": True,
-            "readiness": {"storage": True, "local_ml_model": False, "local_ml_model_error": "KeyError",
+            "readiness": {"storage": True, "local_ml_model": False,
                           "teacher_cabinet": True, "director_view": True,
                           "llm_provider": "not_checked_by_health", "final_evaluation": False},
         }

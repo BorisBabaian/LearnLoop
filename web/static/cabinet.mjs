@@ -1,5 +1,5 @@
 import {LearnLoopAPI, operationKey} from './api.mjs';
-import {terminal,modes,states,displayEscaped,primaryScores,evidenceSegments,suggestionGroups,finalizationProblem,draftCommitted,pollDelay} from './cabinet-core.mjs';
+import {terminal,modes,states,displayEscaped,primaryScores,evidenceSegments,suggestionGroups,criterionComparisons,finalizationProblem,draftCommitted,pollDelay} from './cabinet-core.mjs';
 
 const api = new LearnLoopAPI();
 const $ = id => document.getElementById(id);
@@ -153,18 +153,27 @@ function drawRun(){
   }
   $('suggestions').replaceChildren();
   const groups=suggestionGroups(run);
+  const flags=criterionComparisons(run);
   if(!groups.length)$('suggestions').append(node('p',run&&!terminal(run)?'Подсказки появятся после анализа. Вы уже можете начать ручную проверку.':'Пока нет проверенных подсказок. Рубрика доступна в форме решения.','empty-note'));
   for(const group of groups){
     $('suggestions').append(node('p',`${group.title}${group.grade?' · '+group.grade:' · итоговая категория не рассчитана'}`,'empty-note'));
     for(const c of group.criteria){
       const card=node('div',undefined,'criterion'), head=node('div',undefined,'criterion-title');
       const criterion=state.submission.input.criteria.find(x=>x.criterion===c.criterion);
+      if(group.kind==='primary' && flags[c.criterion]?.length){
+        card.classList.add('criterion-warning');
+        card.append(node('p',`Проверьте этот критерий: другая модель предложила ${flags[c.criterion].map(x=>`${modes[x.mode]??x.mode}: ${x.score}/4`).join('; ')}. Расхождение не указывает, какой балл верный.`,'criterion-alert'));
+      }
       const title=node('button',criterion?.name??c.criterion);title.onclick=()=>highlight(c.evidence,`Критерий: ${criterion?.name??c.criterion}`);
       head.append(title,node('span',c.score===null?'Нет оценки':`${c.score} / 4`,'score-badge'));card.append(head);
       if(c.short_rationale)card.append(node('p',displayEscaped(c.short_rationale)));
       if(!c.evidence.length)card.append(node('p',c.evidence_status==='unavailable_in_local_ml'?'Локальная ML не предоставляет цитаты.':'Цитаты отсутствуют; смысловую достаточность проверяет преподаватель.','muted'));
       for(const quote of c.evidence){const b=node('button',`«${quote.quote}»`,'quote-button');b.onclick=()=>highlight([quote],criterion?.name??c.criterion);card.append(b);}
       if(c.evidence.length)card.append(node('small','Совпадение цитаты с текстом подтверждено; обоснованность балла проверяете вы.'));
+      if(criterion && Number.isInteger(c.score)){
+        const descriptor=criterion.descriptors.find(x=>x.band===c.score)?.descriptor;
+        if(descriptor)card.append(node('p',`Рубрика для ${c.score}/4: ${descriptor}`,'score-descriptor'));
+      }
       if(criterion)card.append(rubricDetails(criterion));$('suggestions').append(card);
     }
   }
