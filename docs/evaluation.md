@@ -26,11 +26,11 @@ explicit team authorization (P8).
 
 ```sh
 # Preflight only: no writes, no inputs or targets read
-python -m learnloop evaluate --campaign dev-local-1 --dataset dev --modes local_ml --dry-run
+python -m learnloop evaluate --campaign dev-local-1 --dataset dev --modes local_ml --model-id local-ml-v1 --dry-run
 # Run (sequential), then score automatically when every outcome exists
-python -m learnloop evaluate --campaign dev-local-1 --dataset dev --modes local_ml [--limit 12 | --ids-file ids.txt]
+python -m learnloop evaluate --campaign dev-local-1 --dataset dev --modes local_ml --model-id local-ml-v1 [--limit 12 | --ids-file ids.txt]
 # Continue an interrupted campaign with an identical frozen spec
-python -m learnloop evaluate --campaign dev-local-1 --dataset dev --modes local_ml --resume
+python -m learnloop evaluate --campaign dev-local-1 --dataset dev --modes local_ml --model-id local-ml-v1 --resume
 ```
 
 Order enforced in code (`src/learnloop/evaluation.py`):
@@ -100,3 +100,14 @@ v3 **65/107 = 60.7%**, v2 67/107 = 62.6%, V/N 107/107 for both; gate not achieve
 difference not significant. See `reports/evaluation/test-campaign-v1/summary.md`. Each
 campaign ran once and refuses reruns; the test set is closed for tuning. LLM/hybrid were not
 evaluated on test.
+
+## Post-campaign audit guards (2026-12-06)
+
+The completed v1 test registration now fails closed in `load_registration`, before any
+dataset read, even with fresh `--work-dir` / `--report-dir` paths. Its reports remain
+readable and unchanged. A future test question needs separate authorization/registration.
+
+The default local-ml-v3 was trained on dev. The evaluator refuses dev campaigns using
+that model in local_ml or hybrid. Use a trusted train-only model (e.g. installed v1) for
+historical dev comparisons, llm-only for LLM development, or synthetic fixtures for UI QA.
+This guard does not change original reports or retrain any model.

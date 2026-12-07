@@ -1,0 +1,22 @@
+{
+  "verified_at": "2026-12-06T23:12:50.111793+00:00",
+  "frozen_source_tree_matches_evaluation": true,
+  "primary_reports_unchanged": true,
+  "registered_artifact_files_unchanged": true,
+  "registrations_closed": [
+    "configs/test_campaign_v1.json",
+    "configs/test_campaign_v8.json"
+  ],
+  "evaluation_regression_tests_passed": 14,
+  "test_rows_total": 107,
+  "unique_test_rows": 107,
+  "numeric_suggestions_complete": 107,
+  "band_matches": 75,
+  "criterion_matches": 225,
+  "criterion_opportunities": 423,
+  "no_new_predictions_for_postrun_audit": true,
+  "no_retraining_or_tuning": true,
+  "git_head": "19ca87b256575da0b4d8c02c73eaeefe76be1105",
+  "commits_created": false,
+  "push_performed": false
+}

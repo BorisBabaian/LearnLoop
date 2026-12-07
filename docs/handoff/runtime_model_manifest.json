@@ -88,6 +88,44 @@
           "bytes": 25516
         }
       }
+    },
+    {
+      "filename": "LearnLoop-local-ml-v8.zip",
+      "sha256": "22858b42390ceaa7d3824d4478447405cc84f467373074c15c7b09c265c45104",
+      "bytes": 5660364,
+      "models": [
+        "local-ml-v8"
+      ],
+      "files": {
+        "artifacts/local_ml/local-ml-v8/config.toml": {
+          "sha256": "c2acb5d333da3caf256bacd536e71992677c2e9b7ea725a8d3fdee964495e9cd",
+          "bytes": 407
+        },
+        "artifacts/local_ml/local-ml-v8/dummy.pkl": {
+          "sha256": "5d45948afd4cbfa71f05c6f65ba2ea4d2e60d87d32d0b44ab69ad596e310655e",
+          "bytes": 1928
+        },
+        "artifacts/local_ml/local-ml-v8/metadata.json": {
+          "sha256": "8836119055e08800280433cdc3e2d066136693554444d11631dc05061cf026d7",
+          "bytes": 6976
+        },
+        "artifacts/local_ml/local-ml-v8/selected.pkl": {
+          "sha256": "14dec1f29b84de48ebbd196a45bac68775099427965ef4b7fe75e406a47cc25f",
+          "bytes": 25643754
+        },
+        "artifacts/local_ml/local-ml-v8/training_protocol.md": {
+          "sha256": "f4587abe0cbe0438f19d71672ca250f8b23d2f0bd2d507d5bbcda25a04c9a447",
+          "bytes": 1986
+        },
+        "artifacts/local_ml/registry.json": {
+          "sha256": "1537b665f0c9cfbe93daceb63c59fcff57fcdd01224b6170e8a5ea94da6bcd8a",
+          "bytes": 117
+        },
+        "artifacts/ollama/qwen2.5-7b-q4km.pin.json": {
+          "sha256": "023d1cb74df9efc5626a7e03e95a8e7e97878d52dc8f0d263f3a34b5128ca2d1",
+          "bytes": 25516
+        }
+      }
     }
   ]
 }

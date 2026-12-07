@@ -1,0 +1,16 @@
+{
+  "synthetic_not_quality_metric": true,
+  "model": "local-ml-v8",
+  "run_ids": [
+    "6eb7380a-691e-4c52-a043-5773bb2a9aeb",
+    "f749cc49-a67a-435a-93ed-bf5c57e435eb"
+  ],
+  "routing_ids_do_not_change_scores": true,
+  "double_click_idempotency": true,
+  "local_ml_without_llm_component": true,
+  "evidence_empty_and_labelled": true,
+  "draft_readback": true,
+  "manual_decision_required": true,
+  "test_scoring": false,
+  "browser_url": "http://127.0.0.1:8013/?submission=sub_0996ddc4cd859d018420795f0aeb9dd6417b6b16c569ceabd364b89c633d0f8c&run=f749cc49-a67a-435a-93ed-bf5c57e435eb"
+}

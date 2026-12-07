@@ -1,0 +1,20 @@
+{
+  "all_passed": true,
+  "cases": [
+    {
+      "case": "weak",
+      "passed": true,
+      "error": null
+    },
+    {
+      "case": "strong",
+      "passed": true,
+      "error": null
+    },
+    {
+      "case": "missing_material",
+      "passed": true,
+      "error": null
+    }
+  ]
+}

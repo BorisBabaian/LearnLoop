@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-07",
+  "python_tests": {
+    "passed": 363,
+    "warnings": 3,
+    "seconds": 22.09
+  },
+  "node_tests": {
+    "passed": 18,
+    "failed": 0
+  },
+  "initial_checks": "Initial sandbox run could not bind localhost and the manifest assertion needed the newly registered v8 pack; assertion updated and full suite passed with localhost permitted.",
+  "test_scoring_repeated": false,
+  "model_pack": {
+    "file": "LearnLoop-local-ml-v8.zip",
+    "bytes": 5660364,
+    "sha256": "22858b42390ceaa7d3824d4478447405cc84f467373074c15c7b09c265c45104"
+  },
+  "new_docx_in_git": false,
+  "private_data_in_git": false,
+  "model_weights_in_git": false,
+  "new_machine_install_tested": false,
+  "runtime_pack_check": "reports/handoff_v8/runtime_pack_check.json"
+}

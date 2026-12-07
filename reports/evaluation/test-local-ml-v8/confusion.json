@@ -1,0 +1,35 @@
+{
+  "source": "saved scored_outcomes.csv; no new inference",
+  "labels": [
+    "Not yet",
+    "Pass",
+    "Merit",
+    "Distinction"
+  ],
+  "rows_reference_columns_prediction": [
+    [
+      5,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      8,
+      7,
+      0
+    ],
+    [
+      0,
+      5,
+      46,
+      3
+    ],
+    [
+      0,
+      0,
+      15,
+      16
+    ]
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "winner": "svd_structure_ordinal",
+  "selected_on": "train_grouped_CV_only",
+  "dev_read": false,
+  "metrics": {
+    "structure_trees": {
+      "works": 318,
+      "valid_works": 318,
+      "band_matches": 194,
+      "band_accuracy_all": 0.610062893081761,
+      "band_accuracy_valid": 0.610062893081761,
+      "coverage": 1.0,
+      "failure_reasons": {},
+      "criterion_accuracy_all": 0.5012325390304027,
+      "criterion_opportunities": 1217,
+      "criteria": {
+        "evidence": {
+          "opportunities": 318,
+          "valid_pairs": 318,
+          "matches": 141,
+          "absolute_error_sum": 204,
+          "accuracy_all": 0.44339622641509435,
+          "coverage": 1.0,
+          "mae_valid": 0.6415094339622641
+        },
+        "independent_thinking": {
+          "opportunities": 86,
+          "valid_pairs": 86,
+          "matches": 49,
+          "absolute_error_sum": 51,
+          "accuracy_all": 0.5697674418604651,
+          "coverage": 1.0,
+          "mae_valid": 0.5930232558139535
+        },
+        "language": {
+          "opportunities": 75,
+          "valid_pairs": 75,
+          "matches": 24,
+          "absolute_error_sum": 62,
+          "accuracy_all": 0.32,
+          "coverage": 1.0,
+          "mae_valid": 0.8266666666666667
+        },
+        "position": {
+          "opportunities": 284,
+          "valid_pairs": 284,
+          "matches": 164,
+          "absolute_error_sum": 147,
+          "accuracy_all": 0.5774647887323944,
+          "coverage": 1.0,
+          "mae_valid": 0.5176056338028169
+        },
+        "reasoning": {
+          "opportunities": 318,
+          "valid_pairs": 318,
+          "matches": 157,
+          "absolute_error_sum": 184,
+          "accuracy_all": 0.4937106918238994,
+          "coverage": 1.0,
+          "mae_valid": 0.5786163522012578
+        },
+        "structure": {
+          "opportunities": 136,
+          "valid_pairs": 136,
+          "matches": 75,
+          "absolute_error_sum": 74,
+          "accuracy_all": 0.5514705882352942,
+          "coverage": 1.0,
+          "mae_valid": 0.5441176470588235
+        }
+      },
+      "seconds": 4.562580459052697
+    },
+    "svd_structure_trees": {
+      "works": 318,
+      "valid_works": 318,
+      "band_matches": 202,
+      "band_accuracy_all": 0.6352201257861635,
+      "band_accuracy_valid": 0.6352201257861635,
+      "coverage": 1.0,
+      "failure_reasons": {},
+      "criterion_accuracy_all": 0.5283483976992605,
+      "criterion_opportunities": 1217,
+      "criteria": {
+        "evidence": {
+          "opportunities": 318,
+          "valid_pairs": 318,
+          "matches": 151,
+          "absolute_error_sum": 193,
+          "accuracy_all": 0.4748427672955975,
+          "coverage": 1.0,
+          "mae_valid": 0.6069182389937107
+        },
+        "independent_thinking": {
+          "opportunities": 86,
+          "valid_pairs": 86,
+          "matches": 50,
+          "absolute_error_sum": 51,
+          "accuracy_all": 0.5813953488372093,
+          "coverage": 1.0,
+          "mae_valid": 0.5930232558139535
+        },
+        "language": {
+          "opportunities": 75,
+          "valid_pairs": 75,
+          "matches": 21,
+          "absolute_error_sum": 61,
+          "accuracy_all": 0.28,
+          "coverage": 1.0,
+          "mae_valid": 0.8133333333333334
+        },
+        "position": {
+          "opportunities": 284,
+          "valid_pairs": 284,
+          "matches": 170,
+          "absolute_error_sum": 129,
+          "accuracy_all": 0.5985915492957746,
+          "coverage": 1.0,
+          "mae_valid": 0.45422535211267606
+        },
+        "reasoning": {
+          "opportunities": 318,
+          "valid_pairs": 318,
+          "matches": 168,
+          "absolute_error_sum": 169,
+          "accuracy_all": 0.5283018867924528,
+          "coverage": 1.0,
+          "mae_valid": 0.5314465408805031
+        },
+        "structure": {
+          "opportunities": 136,
+          "valid_pairs": 136,
+          "matches": 83,
+          "absolute_error_sum": 65,
+          "accuracy_all": 0.6102941176470589,
+          "coverage": 1.0,
+          "mae_valid": 0.47794117647058826
+        }
+      },
+      "seconds": 9.878623459022492
+    },
+    "svd_structure_ordinal": {
+      "works": 318,
+      "valid_works": 318,
+      "band_matches": 203,
+      "band_accuracy_all": 0.6383647798742138,
+      "band_accuracy_valid": 0.6383647798742138,
+      "coverage": 1.0,
+      "failure_reasons": {},
+      "criterion_accuracy_all": 0.5258833196384552,
+      "criterion_opportunities": 1217,
+      "criteria": {
+        "evidence": {
+          "opportunities": 318,
+          "valid_pairs": 318,
+          "matches": 154,
+          "absolute_error_sum": 183,
+          "accuracy_all": 0.48427672955974843,
+          "coverage": 1.0,
+          "mae_valid": 0.5754716981132075
+        },
+        "independent_thinking": {
+          "opportunities": 86,
+          "valid_pairs": 86,
+          "matches": 41,
+          "absolute_error_sum": 52,
+          "accuracy_all": 0.47674418604651164,
+          "coverage": 1.0,
+          "mae_valid": 0.6046511627906976
+        },
+        "language": {
+          "opportunities": 75,
+          "valid_pairs": 75,
+          "matches": 29,
+          "absolute_error_sum": 55,
+          "accuracy_all": 0.38666666666666666,
+          "coverage": 1.0,
+          "mae_valid": 0.7333333333333333
+        },
+        "position": {
+          "opportunities": 284,
+          "valid_pairs": 284,
+          "matches": 178,
+          "absolute_error_sum": 120,
+          "accuracy_all": 0.6267605633802817,
+          "coverage": 1.0,
+          "mae_valid": 0.4225352112676056
+        },
+        "reasoning": {
+          "opportunities": 318,
+          "valid_pairs": 318,
+          "matches": 164,
+          "absolute_error_sum": 167,
+          "accuracy_all": 0.5157232704402516,
+          "coverage": 1.0,
+          "mae_valid": 0.5251572327044025
+        },
+        "structure": {
+          "opportunities": 136,
+          "valid_pairs": 136,
+          "matches": 74,
+          "absolute_error_sum": 65,
+          "accuracy_all": 0.5441176470588235,
+          "coverage": 1.0,
+          "mae_valid": 0.47794117647058826
+        }
+      },
+      "seconds": 7.219752916949801
+    }
+  }
+}

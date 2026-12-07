@@ -274,3 +274,27 @@ def test_cli_env_and_argument_precedence(tmp_path, pack):
     result = subprocess.run(command, env=env, capture_output=True, text=True)
     assert result.returncode == 2
     assert "LEARNLOOP_DATA_ARCHIVE" in result.stderr
+
+
+def test_selective_archive_reader_never_reads_unselected_csv(tmp_path, pack, monkeypatch):
+    from learnloop.data.archive import load_archive
+    path=write_pack(tmp_path/'selected.zip',pack)
+    original=zipfile.ZipFile.read
+    opened=[]
+    def guarded(self,name,*args,**kwargs):
+        opened.append(str(name))
+        assert not str(name).endswith(('submissions.csv.gz','appeals.csv'))
+        return original(self,name,*args,**kwargs)
+    monkeypatch.setattr(zipfile.ZipFile,'read',guarded)
+    metadata,_,tables=load_archive(path,only_tables=('calibration','assignments','rubrics','instructors'))
+    assert set(tables)=={'calibration','assignments','rubrics','instructors'}
+    assert len(tables['calibration'])==1
+    assert set(metadata['selected_tables'])==set(tables)
+    assert len(opened)==5
+
+
+def test_selective_archive_reader_refuses_invalid_selection(tmp_path):
+    from learnloop.data.archive import load_archive
+    for tables in [(),('calibration','calibration'),('unknown',)]:
+        with pytest.raises(DataPackError,match='known, unique'):
+            load_archive(tmp_path/'never-opened.zip',only_tables=tables)

@@ -1,0 +1,13 @@
+{
+  "repeat_training_seconds": 79.77185599994846,
+  "dev_predictions_identical": 114,
+  "dev_targets_read_for_repeat": false,
+  "authored_probe_count": 4,
+  "new_text_predictions_identical": true,
+  "authored_distinct_predictions": 3,
+  "trusted_artifact_reload": true,
+  "registered_model_id": "local-ml-v8",
+  "global_default_changed": false,
+  "test_exports_read": false,
+  "test_scoring": false
+}

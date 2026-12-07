@@ -1,0 +1,34 @@
+{
+  "policy": "structural-v5",
+  "candidates": [
+    "structure_trees",
+    "svd_structure_trees",
+    "svd_structure_ordinal"
+  ],
+  "seed": 1729,
+  "folds": 5,
+  "train_provenance": {
+    "source_hash": "0b08f019e3c3a24efafd788e363a4dd86eac0f6bdfecdac7cf481378eebb4129",
+    "split_version": "split-v1",
+    "hashes": {
+      "train.json": "1ef854d9d623d648419256a32a29c7bc93f74744991a8828c5bd7f95e07ddb31",
+      "train.inputs.jsonl": "442ff28dfeb1df93b979a2b4b3fb9701e5742a4d7e412a599e70f1379ccb46a4",
+      "train.targets.jsonl": "b221afb4b4a63dced49693819a1c37d99339b5b53a9ea8ec2c59ed8ea6796c6b",
+      "freeze.json": "150acd40ef32e9bd3ae2f28834d8cc9fc82cc9651e8cca767f161fe6262656a0"
+    }
+  },
+  "dev_fit": false,
+  "test_access": false,
+  "sources": {
+    "docs/training_protocol_v5.md": "145c93adf9714a41a7a010a505b3529f003a3d78572a11b6c4301fbbbed3d574",
+    "scripts/train_structural_v5.py": "5e063d313b89a5acab18c017ad53c2ea8402fadbaab28a597a1e5196d12f8f88",
+    "src/learnloop/models/structural.py": "09c6bf2a545b55fdf1540d9f8a01012aae3ca9173e45973be4098c9ef8c4f3b6"
+  },
+  "runtime": {
+    "python": "3.12.0",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  }
+}

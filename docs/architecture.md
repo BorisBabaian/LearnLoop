@@ -22,7 +22,7 @@ Implemented: installed Python package, doctor, local grading FastAPI factory, te
 grade-band function, shared ZIP loader/audit, prepare CLI, frozen connected-group
 split, strict separate input/target contracts, per-criterion Dummy/TF-IDF baseline,
 dev metrics, trusted artifact loading, grading service and versioned SQLite manual
-review. Teacher UI and event-based analytics API are implemented; Director dashboard is pending. Test evaluation has not run.
+review. Teacher UI and event-based analytics API are implemented; Director dashboard is implemented. The registered local-ML test campaign is complete (v3 65/107, threshold not met); test is closed.
 
 Optional /v1/grade/llm uses pinned Qwen2.5-7B Q4_K_M via native Ollama, v6 system
 instructions and source_observation_first_v4. A deterministic source-only catalog
@@ -36,7 +36,7 @@ See reports/llm_quality_v2/final_report.md.
 
 The supplied HW5 files are an assignment and a template, not a completed Team 10
 architecture. This is a new implementation design. The independent local ML model
-is a **new component**: selected dev band agreement is 53.51%, test quality unknown.
+is a **new component**: historical v1 dev agreement is 53.51%; current v3 test agreement is 60.7%. v3 was fitted on train+dev, so dev cannot estimate its generalization.
 There is no autonomous agent.
 
 ## Target flow (not implemented by /health)
@@ -71,7 +71,7 @@ Only the teacher approves final grades and writes feedback. There is no send int
 | Grade band | `src/learnloop/domain/grading.py` (implemented) | All backend consumers use `grade_band_from_scores`; no JS copy |
 | Input allowlist, strict rubric and target contracts | `domain/inputs.py`, `domain/contracts.py`, `data/prepared.py` | Models receive only original text, assignment and rubric; common contextual response validator handles local_ml and LLM |
 | Inference result/failure | `models.baseline.LocalPrediction`; `domain/contracts.py` | Only applicable scores; unsupported criteria require manual review; Ollama returns raw through shared validation |
-| Metrics | `models.metrics.score_predictions` implemented | Shared count/denominator logic for dev; final campaign CLI remains pending |
+| Metrics | `models.metrics.score_predictions` implemented | Shared count/denominator logic for dev; registered evaluator CLI implemented |
 | Local paths/options | prepare CLI resolves archive path once | --data-archive overrides exported LEARNLOOP_DATA_ARCHIVE; API also reads LEARNLOOP_MODEL_ID and LEARNLOOP_DATABASE_PATH; remaining names reserved; no automatic .env reading |
 
 Bands are strict integers 1–4; use exact mean, without rounding, at 1.75, 2.5, 3.4.
@@ -96,7 +96,7 @@ See [evaluation protocol](evaluation_protocol.md) for all tuning and release gat
 
 | Mode | Planned behavior | Evidence/metrics |
 |---|---|---|
-| local_ml (implemented) | Load registry-verified versioned artifact; no key/server/download | Scores only; evidence unavailable; dev 53.51%, test unknown |
+| local_ml (implemented) | Load registry-verified versioned artifact; no key/server/download | Scores only; evidence unavailable; v3 test 60.7%; historical v1 dev 53.51% |
 | llm (implemented) | Call pinned endpoint through adapter; invalid/partial result → manual | Shared validation, source provenance, separate valid parts |
 | hybrid (implemented) | LLM primary, ML comparison; explicit local_ml_fallback if LLM incomplete | delta ≥2 or different bands: engineering warning, not proven error; no voting |
 | replay | Recorded versioned demonstration result | Label recording, never present as live model inference |
@@ -113,13 +113,12 @@ or error; decisions append immutable teacher revisions with scores, feedback and
 UTC timestamp. Decisions and revision changes are transactional; stale revisions
 return 409. Valid work is saved before inference, including when a model fails.
 Restart marks interrupted processing as manually reviewable. Immutable runs, idempotency,
-draft revisions and lifecycle events are implemented; director analytics API is implemented; visual UI remains
-pending. See [GradingService](grading_service.md).
+draft revisions and lifecycle events are implemented; director analytics API is implemented; Director visual UI is implemented. See [GradingService](grading_service.md).
 
 This is a **localhost-only, single-operator MVP, not a multi-user production system**.
 The documented server binds `127.0.0.1`. Do not expose it publicly or through a tunnel.
 No authentication, role enforcement, production backup, distributed concurrency or LMS
-integration exists. Teacher/director are planned views, not security roles. Shared
+integration exists. Teacher/director are implemented views, not security roles. Shared
 deployment requires a separate security/operations design and authorization.
 
 ## CLI and health
@@ -130,14 +129,14 @@ deployment requires a separate security/operations design and authorization.
 | `python -m learnloop prepare` | Deterministic all-table audit; exit 0 on completed audit, 1 on unreadable/unsupported input, 2 on CLI misuse | Preserve the canonical audit boundary |
 | `python -m learnloop split` | Freeze or verify grouped manifests and separate input/target exports; no predictions | Preserve versions; explicit protocol for changes |
 | `python -m learnloop train` | Fixed Dummy + three TF-IDF candidates; train-only fit, dev selection; immutable local run artifacts | No implicit test campaign |
-| `python -m learnloop evaluate` | NOT IMPLEMENTED, exit 2 | Frozen campaign, mode/version/count/failure/cost report |
-| `python -m learnloop demo` | NOT IMPLEMENTED, exit 2 | local_ml app on loopback with existing artifact and dev examples; no keys/test training |
+| `python -m learnloop evaluate` | Implemented frozen/resumable campaigns and mode-specific metrics; completed test registration closed | New questions need separate authorization/protocol |
+| `python -m learnloop demo` | Implemented localhost app, verified runtime pack, separate demo DB and synthetic example | Final HW6 distribution and rehearsal |
 
 `GET /health` is process liveness, not model/data/database readiness. It returns
 `application_ready:false`, stage `grading_api`, with separate model_ready and
 manual_review_ready flags. POST /grade, POST /reviews/manual, GET /reviews/{id} and
 POST /reviews/{id}/decision are implemented. /docs exposes their schemas. The teacher
-homepage is served at `/`; final demo rehearsal and held-out evaluation remain pending.
+homepage is served at `/`; final demo rehearsal and release remain pending; local-ML held-out results are recorded.
 
 ## Owners and integration order
 
@@ -162,7 +161,7 @@ mode-specific outputs. One owner controls each canonical function even if others
 ## Gaps and business case
 
 Dev agreement and local warm latency are measured in `reports/baseline/local-ml-v1.md`.
-No test/live accuracy, production throughput, storage load or full operating cost is measured.
+Local-ML test accuracy is measured; live-pilot accuracy, production throughput and storage load are unmeasured. Operating costs are calculated from disclosed assumptions.
 Set timeouts/latency targets from development work, not the restaurant example.
 Assignment case files are absent, limiting factual auditing of student figures.
 Calibration is borderline-enriched and separate from the archive. Live business
@@ -171,7 +170,7 @@ goals need a separate study, not a reinterpretation of teacher correction rate.
 Rebuild economics for manual/no-model and proposed assistance: build + 24 months,
 expected volume, 3× volume and 2× external prices (H5). Include human work and upkeep.
 Unchanged piece-rate pay means saved time is capacity, not automatic payroll savings.
-No costs have been recomputed or approved at this stage.
+Economics are recomputed by `python -m learnloop economics`; approval and measured savings are not claimed.
 
 Packaging and HTTP test conventions use the official
 [Python packaging guide](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/)
@@ -237,3 +236,13 @@ L1/L2 v6 and pinned local 7B are active; the historical 1.5B weights/prompts and
 failed runs are retained. The bounded dev improvement protocol/report describes the
 selected variant, held-back development confirmation and remaining semantic errors.
 No autonomous agent or additional model download was introduced. See providers.md.
+
+
+## Local candidate v8 (7 December 2026)
+
+`local-ml-v8` combines trained per-criterion heads selected by grouped train CV: Ridge TF-IDF, count-based ExtraTrees and HGB. Counts/feature selection fit only permitted training rows; no runtime ID lookup or copied labels. Uses existing LocalBaseline, trusted registry/loading, safe GradingInput and canonical grade aggregation. Evidence unavailable in local_ml. Registered as an explicit local candidate; global default/historical test primary remain v3. Full reused dev76/114, criterion233/428; repeat training/API verified. See [quality report](quality_counts_followup.md). This metric does not describe LLM/hybrid or independent test quality.
+
+
+## Frozen v8 test follow-up
+
+Subsequent explicit authorization on7December2026: same v8 artifact evaluated once via the existing GradingService/evaluator; test75/107=70.1%, criterion225/423=53.2%, coverage107/107. Both historical and new registrations are now closed. No architecture/model/default changes; earlier statements of v8 test-unmeasured describe the development stage. See reports/evaluation/test-local-ml-v8/summary_ru.md.

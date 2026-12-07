@@ -107,7 +107,10 @@ def _local_model_spec(model_id: str) -> dict:
     return {'model_id': model_id, 'registry_sha256': _file_hash(DEFAULT_ROOT / 'registry.json'),
             'metadata_sha256': _file_hash(DEFAULT_ROOT / model_id / 'metadata.json'),
             'selected_sha256': metadata['model_sha256']['selected'], 'runtime_versions': metadata['runtime_versions'],
-            'selected_config': metadata.get('selected')}
+            'selected_config': metadata.get('selected'),
+            'dev_used_for_training': (metadata.get('config', {}).get('version') == 'baseline-policy-3'
+                                      or 'dev' in metadata.get('training_splits', [])),
+            'training_data_note': metadata.get('provenance', {}).get('note')}
 
 
 def _provider_spec(path: Path, allow_unavailable: bool, diagnose=None) -> dict:
@@ -173,6 +176,10 @@ def build_spec(c: Campaign, *, diagnose=None) -> dict:
             'provider': None, 'provider_server': None}
     if {'llm', 'hybrid'} & set(c.modes):
         spec['provider'], spec['provider_server'] = _provider_spec(c.provider_config, c.allow_unavailable_provider, diagnose)
+    if c.dataset == 'dev' and (spec['local_model'] or {}).get('dev_used_for_training'):
+        raise CampaignError('This local model was trained on dev. Dev cannot be scored as held-out quality '
+                            'for local_ml or hybrid with this artifact. Use an untrained-on-dev artifact '
+                            'or llm-only; synthetic fixtures remain available for software checks.')
     if spec['N'] == 0:
         raise CampaignError('No works selected.')
     if registration is not None:

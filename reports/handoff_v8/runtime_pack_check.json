@@ -1,0 +1,23 @@
+{
+  "fresh_artifact_directory": true,
+  "files_installed": 7,
+  "idempotent_install": true,
+  "trusted_model_loaded": true,
+  "authored_synthetic_prediction": {
+    "mode": "local_ml",
+    "status": "ok",
+    "scores": {
+      "position": 1,
+      "reasoning": 1,
+      "evidence": 2
+    },
+    "grade_band": "Not yet",
+    "unsupported_criteria": [],
+    "manual_review_required": true,
+    "evidence": [],
+    "evidence_status": "unavailable_in_local_ml"
+  },
+  "test_scoring": false,
+  "runtime_reused_existing_verified_venv": true,
+  "new_machine_install_tested": false
+}

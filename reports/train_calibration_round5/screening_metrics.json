@@ -1,0 +1,83 @@
+{
+  "scope": "previously_seen_dev",
+  "conditions": {
+    "D": {
+      "works": 12,
+      "valid_works": 12,
+      "band_matches": 8,
+      "band_accuracy_all": 0.6666666666666666,
+      "band_accuracy_valid": 0.6666666666666666,
+      "coverage": 1.0,
+      "failure_reasons": {},
+      "criterion_accuracy_all": 0.6170212765957447,
+      "criterion_opportunities": 47,
+      "criteria": {
+        "evidence": {
+          "opportunities": 12,
+          "valid_pairs": 12,
+          "matches": 7,
+          "absolute_error_sum": 6,
+          "accuracy_all": 0.5833333333333334,
+          "coverage": 1.0,
+          "mae_valid": 0.5
+        },
+        "independent_thinking": {
+          "opportunities": 2,
+          "valid_pairs": 2,
+          "matches": 0,
+          "absolute_error_sum": 3,
+          "accuracy_all": 0.0,
+          "coverage": 1.0,
+          "mae_valid": 1.5
+        },
+        "language": {
+          "opportunities": 3,
+          "valid_pairs": 3,
+          "matches": 3,
+          "absolute_error_sum": 0,
+          "accuracy_all": 1.0,
+          "coverage": 1.0,
+          "mae_valid": 0.0
+        },
+        "position": {
+          "opportunities": 12,
+          "valid_pairs": 12,
+          "matches": 8,
+          "absolute_error_sum": 5,
+          "accuracy_all": 0.6666666666666666,
+          "coverage": 1.0,
+          "mae_valid": 0.4166666666666667
+        },
+        "reasoning": {
+          "opportunities": 12,
+          "valid_pairs": 12,
+          "matches": 7,
+          "absolute_error_sum": 7,
+          "accuracy_all": 0.5833333333333334,
+          "coverage": 1.0,
+          "mae_valid": 0.5833333333333334
+        },
+        "structure": {
+          "opportunities": 6,
+          "valid_pairs": 6,
+          "matches": 4,
+          "absolute_error_sum": 2,
+          "accuracy_all": 0.6666666666666666,
+          "coverage": 1.0,
+          "mae_valid": 0.3333333333333333
+        }
+      },
+      "quote_errors": 0,
+      "stage_median_seconds": 30.272754645964596,
+      "pipeline_median_seconds": 30.272754645964596,
+      "error_codes": []
+    }
+  },
+  "selected": "D",
+  "target_hashes": {
+    "dev.json": "0bf4830e5f5d4025166ceca6499357f2c74614e926e48d06daae6be982205a08",
+    "dev.targets.jsonl": "6a888d1dfbddd7ce929c38b854d83cd1d75a13b014410c28545f0c0ca4000596"
+  },
+  "test_access": false,
+  "N": 12
+}

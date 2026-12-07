@@ -1,0 +1,90 @@
+{
+  "/health": {
+    "http_status": 200,
+    "response": {
+      "status": "ok",
+      "version": "0.1.0",
+      "stage": "grading_api",
+      "application_ready": false,
+      "model_ready": true,
+      "manual_review_ready": true,
+      "readiness": {
+        "storage": true,
+        "local_ml_model": true,
+        "local_ml_model_error": null,
+        "teacher_cabinet": true,
+        "director_view": true,
+        "llm_provider": "not_checked_by_health",
+        "final_evaluation": false
+      }
+    }
+  },
+  "/api/config": {
+    "http_status": 200,
+    "response": {
+      "contract_version": "1.2.0",
+      "deployment": "localhost_demo",
+      "role_switch_is_authorization": false,
+      "available_navigation": [
+        "Instructor",
+        "Director"
+      ],
+      "archive_reference_policy": "after_native_finalization_only"
+    }
+  },
+  "/v1/provider-status": {
+    "http_status": 200,
+    "response": {
+      "provider": "ollama",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "configured": true,
+      "runtime_readiness": "checked_per_request",
+      "no_automatic_downloads": true
+    }
+  },
+  "/api/submissions": {
+    "http_status": 200,
+    "response": {
+      "readable": true
+    }
+  },
+  "/api/analytics/summary": {
+    "http_status": 200,
+    "response": {
+      "readable": true
+    }
+  },
+  "/": {
+    "http_status": 200,
+    "bytes": 7116
+  },
+  "/director": {
+    "http_status": 200,
+    "bytes": 6294
+  },
+  "audit_probe_note": {
+    "unreferenced_path": "/static/app.mjs",
+    "status": 404,
+    "reason": "Audit guessed a nonexistent name; real project modules are checked below."
+  },
+  "/static/api.mjs": {
+    "http_status": 200,
+    "bytes": 4491
+  },
+  "/static/cabinet-core.mjs": {
+    "http_status": 200,
+    "bytes": 4544
+  },
+  "/static/cabinet.mjs": {
+    "http_status": 200,
+    "bytes": 27200
+  },
+  "/static/director-core.mjs": {
+    "http_status": 200,
+    "bytes": 4354
+  },
+  "/static/director.mjs": {
+    "http_status": 200,
+    "bytes": 5107
+  }
+}

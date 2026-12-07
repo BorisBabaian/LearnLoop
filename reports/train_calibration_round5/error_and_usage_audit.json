@@ -1,0 +1,216 @@
+{
+  "scope": "development_only",
+  "test_access": false,
+  "models": {
+    "S": {
+      "confusion": [
+        {
+          "reference": "Distinction",
+          "predicted": "Distinction",
+          "count": 1
+        },
+        {
+          "reference": "Merit",
+          "predicted": "Distinction",
+          "count": 2
+        },
+        {
+          "reference": "Merit",
+          "predicted": "Merit",
+          "count": 2
+        },
+        {
+          "reference": "Merit",
+          "predicted": "Pass",
+          "count": 2
+        },
+        {
+          "reference": "Not yet",
+          "predicted": "Not yet",
+          "count": 2
+        },
+        {
+          "reference": "Pass",
+          "predicted": "Merit",
+          "count": 2
+        },
+        {
+          "reference": "Pass",
+          "predicted": "Not yet",
+          "count": 2
+        },
+        {
+          "reference": "Pass",
+          "predicted": "Pass",
+          "count": 1
+        }
+      ],
+      "criterion_signed_errors": {
+        "evidence": {
+          "n": 14,
+          "mean_signed_error": 0.21428571428571427,
+          "overgraded": 4,
+          "undergraded": 2
+        },
+        "language": {
+          "n": 3,
+          "mean_signed_error": 0.3333333333333333,
+          "overgraded": 2,
+          "undergraded": 1
+        },
+        "position": {
+          "n": 12,
+          "mean_signed_error": -0.08333333333333333,
+          "overgraded": 3,
+          "undergraded": 4
+        },
+        "reasoning": {
+          "n": 14,
+          "mean_signed_error": 0.07142857142857142,
+          "overgraded": 6,
+          "undergraded": 5
+        },
+        "structure": {
+          "n": 5,
+          "mean_signed_error": -0.4,
+          "overgraded": 1,
+          "undergraded": 2
+        },
+        "independent_thinking": {
+          "n": 1,
+          "mean_signed_error": 2,
+          "overgraded": 1,
+          "undergraded": 0
+        }
+      }
+    },
+    "D": {
+      "confusion": [
+        {
+          "reference": "Distinction",
+          "predicted": "Distinction",
+          "count": 1
+        },
+        {
+          "reference": "Merit",
+          "predicted": "Distinction",
+          "count": 2
+        },
+        {
+          "reference": "Merit",
+          "predicted": "Merit",
+          "count": 4
+        },
+        {
+          "reference": "Not yet",
+          "predicted": "Not yet",
+          "count": 2
+        },
+        {
+          "reference": "Pass",
+          "predicted": "Distinction",
+          "count": 2
+        },
+        {
+          "reference": "Pass",
+          "predicted": "Merit",
+          "count": 1
+        },
+        {
+          "reference": "Pass",
+          "predicted": "Pass",
+          "count": 2
+        }
+      ],
+      "criterion_signed_errors": {
+        "evidence": {
+          "n": 14,
+          "mean_signed_error": 1,
+          "overgraded": 9,
+          "undergraded": 0
+        },
+        "language": {
+          "n": 3,
+          "mean_signed_error": 0.3333333333333333,
+          "overgraded": 1,
+          "undergraded": 0
+        },
+        "position": {
+          "n": 12,
+          "mean_signed_error": 0.08333333333333333,
+          "overgraded": 3,
+          "undergraded": 2
+        },
+        "reasoning": {
+          "n": 14,
+          "mean_signed_error": 0.5714285714285714,
+          "overgraded": 8,
+          "undergraded": 3
+        },
+        "structure": {
+          "n": 5,
+          "mean_signed_error": 0.2,
+          "overgraded": 1,
+          "undergraded": 0
+        },
+        "independent_thinking": {
+          "n": 1,
+          "mean_signed_error": 2,
+          "overgraded": 1,
+          "undergraded": 0
+        }
+      }
+    }
+  },
+  "attempt_usage": [
+    {
+      "condition": "D",
+      "scope": "confirmation",
+      "records": 14,
+      "generation_requests": 14,
+      "unknown_fees": 14,
+      "elapsed_seconds": 416.4973475827137,
+      "input_tokens_known_sum": 31841,
+      "input_tokens_unknown_count": 0,
+      "output_tokens_known_sum": 5172,
+      "output_tokens_unknown_count": 0
+    },
+    {
+      "condition": "D",
+      "scope": "controls",
+      "records": 3,
+      "generation_requests": 3,
+      "unknown_fees": 3,
+      "elapsed_seconds": 60.569702166016214,
+      "input_tokens_known_sum": 3732,
+      "input_tokens_unknown_count": 0,
+      "output_tokens_known_sum": 674,
+      "output_tokens_unknown_count": 0
+    },
+    {
+      "condition": "D",
+      "scope": "tuning",
+      "records": 12,
+      "generation_requests": 12,
+      "unknown_fees": 12,
+      "elapsed_seconds": 379.9853001658339,
+      "input_tokens_known_sum": 27812,
+      "input_tokens_unknown_count": 0,
+      "output_tokens_known_sum": 4922,
+      "output_tokens_unknown_count": 0
+    },
+    {
+      "condition": "S",
+      "scope": "confirmation",
+      "records": 14,
+      "generation_requests": 14,
+      "unknown_fees": 14,
+      "elapsed_seconds": 374.7054476678604,
+      "input_tokens_known_sum": 18150,
+      "input_tokens_unknown_count": 0,
+      "output_tokens_known_sum": 4866,
+      "output_tokens_unknown_count": 0
+    }
+  ],
+  "confirmation_sha256": "251d0b9aa3f05242aeebed760d590ff95bb66bb7e0bfa86e8da30ede536a8127"
+}

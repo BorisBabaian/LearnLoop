@@ -233,19 +233,24 @@ def test_campaign_name_and_modes_are_validated(tmp_path):
 REGISTRATION = Path(__file__).resolve().parents[1] / 'configs/test_campaign_v1.json'
 
 
-def test_test_door_requires_the_exact_preregistered_file(tmp_path):
+def test_test_door_requires_the_exact_preregistered_file(tmp_path, monkeypatch):
     with pytest.raises(sets.EvaluationSetError, match='closed'):
         sets.load_registration(None)
     tampered = tmp_path / 'reg.json'
     tampered.write_text(REGISTRATION.read_text().replace('"threshold": 0.66', '"threshold": 0.5'))
     with pytest.raises(sets.EvaluationSetError, match='not one of the authorized'):
         sets.load_registration(tampered)
+    with pytest.raises(sets.EvaluationSetError, match='completed and closed'):
+        sets.load_registration(REGISTRATION)
+    # Exercise historical registration validation with synthetic access only.
+    monkeypatch.setattr(sets, 'CLOSED_TEST_REGISTRATION_SHA256', frozenset())
     registration = sets.load_registration(REGISTRATION)
     assert registration['N'] == 107 and registration['required_matches'] == 71
     assert registration['campaigns']['test-local-ml-v3']['role'] == 'primary'
 
 
-def test_test_campaign_must_match_registration(tmp_path):
+def test_test_campaign_must_match_registration(tmp_path, monkeypatch):
+    monkeypatch.setattr(sets, 'CLOSED_TEST_REGISTRATION_SHA256', frozenset())
     base = dict(dataset='test', test_registration=REGISTRATION, work_dir=tmp_path / 'w', report_dir=tmp_path / 'r')
     for name, modes, model in (('other-name', ['local_ml'], 'local-ml-v3'), ('test-local-ml-v3', ['llm'], 'local-ml-v3'),
                                ('test-local-ml-v3', ['local_ml'], 'local-ml-v2')):
@@ -254,3 +259,35 @@ def test_test_campaign_must_match_registration(tmp_path):
     with pytest.raises(sets.EvaluationSetError, match='no subset'):
         run(Campaign(name='test-local-ml-v3', modes=['local_ml'], model_id='local-ml-v3', limit=5, **base), dry_run=True)
     assert not (tmp_path / 'w').exists()
+
+
+@pytest.mark.parametrize("registration_file,model_id,campaign_name", [
+    ("test_campaign_v1.json", "local-ml-v3", "test-local-ml-v3"),
+    ("test_campaign_v8.json", "local-ml-v8", "test-local-ml-v8"),
+])
+def test_completed_campaign_refuses_alternate_directories_before_dataset_read(
+        tmp_path, monkeypatch, registration_file, model_id, campaign_name):
+    def forbidden(*args, **kwargs):
+        pytest.fail('A closed test campaign must not inspect dataset membership or records')
+    monkeypatch.setattr(sets, 'describe', forbidden)
+    monkeypatch.setattr(sets, 'load_inputs', forbidden)
+    monkeypatch.setattr(sets, 'load_targets', forbidden)
+    campaign = Campaign(name=campaign_name, dataset='test', modes=['local_ml'],
+                        model_id=model_id, test_registration=REGISTRATION.parent / registration_file,
+                        work_dir=tmp_path/'fresh-work', report_dir=tmp_path/'fresh-report')
+    for dry_run in (True, False):
+        with pytest.raises(sets.EvaluationSetError, match='completed and closed'):
+            run(campaign, dry_run=dry_run)
+    assert not campaign.work_dir.exists() and not campaign.report_dir.exists()
+
+
+def test_refitted_model_cannot_report_dev_as_unseen_quality(tmp_path, monkeypatch):
+    import learnloop.evaluation as evaluation
+    monkeypatch.setattr(sets, 'describe', lambda *a, **k: {'dataset': 'dev', 'ids': ['synthetic-only']})
+    monkeypatch.setattr(evaluation, '_local_model_spec', lambda _: {'dev_used_for_training': True})
+    monkeypatch.setattr(sets, 'load_inputs', lambda *a, **k: pytest.fail('must refuse before inputs'))
+    monkeypatch.setattr(sets, 'load_targets', lambda *a, **k: pytest.fail('must refuse before targets'))
+    with pytest.raises(CampaignError, match='trained on dev'):
+        run(Campaign(name='bad-dev', dataset='dev', modes=['local_ml'],
+                     work_dir=tmp_path/'work', report_dir=tmp_path/'report'))
+    assert not (tmp_path/'work').exists()

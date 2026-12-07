@@ -1,0 +1,56 @@
+{
+  "version": "judge-dev-v1",
+  "ids": [
+    "S6693786",
+    "S2235612",
+    "S4796020",
+    "S2404571",
+    "S3438894",
+    "S7516803",
+    "S2563606",
+    "S4772048",
+    "S8772299",
+    "S3369954",
+    "S3595801",
+    "S5358899"
+  ],
+  "dataset": "already_seen_dev",
+  "no_test_access": true,
+  "max_generations_per_work": 2,
+  "input_hashes": {
+    "dev.json": "0bf4830e5f5d4025166ceca6499357f2c74614e926e48d06daae6be982205a08",
+    "demo.json": "c46ff81ffeae4d10a1e4b733e7cdca4aeabfda7751cb69af7532b42f20339ff1",
+    "dev.inputs.jsonl": "af2f90a0c876643d0a1104a4aad96fcff9d0a6050b580cc4f0d60613f1fd48a4"
+  },
+  "selection_manifest_sha256": "61f9b550bf4f98c7d860c5fd803272e7373f8a023585faec1269655196b09c80",
+  "config": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "timeout": 90.0,
+    "max_output_tokens": 1024,
+    "context_budget": 12288,
+    "temperature": 0.0,
+    "seed": 1729,
+    "pin_path": "artifacts/ollama/qwen2.5-7b-q4km.pin.json",
+    "l1_path": "prompts/llm/learnloop-rubric-v6/L1.txt",
+    "l2_path": "prompts/llm/learnloop-rubric-v6/L2.txt",
+    "prompt_version": "learnloop-rubric-v6",
+    "prompt_assembly": "system_instructions_v2",
+    "wire_schema_version": "source_observation_first_v4"
+  },
+  "prompt": {
+    "prompt_version": "learnloop-rubric-v6",
+    "l1_sha256": "2e4aefa30eef3eb7e0e518ef5f25e29e2f48f189e09ff3b22edd7d35c6744fda",
+    "l2_sha256": "c59be317847155b757a13a0602e34295dfe0a7124b1a264ac5db6b75dd886410",
+    "assembly_version": "system_instructions_v2"
+  },
+  "pin_sha256": "023d1cb74df9efc5626a7e03e95a8e7e97878d52dc8f0d263f3a34b5128ca2d1",
+  "source_hashes": {
+    "docs/judge_dev_protocol.md": "97b2f063d80f28927af9ca96e496c65ed444f2bc1da42578728b25491237e3f6",
+    "scripts/run_judge_dev.py": "b80d32c2bfafdb440c26297b8e0c0a5c682452f86753bf7e8df89ba509d6fdb1",
+    "src/learnloop/judge_experiment.py": "29a2d9ee1d0edfb2f94d91faec1ace8a987f2e30254d81ff769ba4ca55a68a2d",
+    "src/learnloop/domain/validation.py": "c3501edbd558dbf91084930685b1f526c96e19d01eeb9816f7252bd152d3efbc",
+    "src/learnloop/providers/ollama.py": "3b5b8317a5b21a41e4a8d5a176bff646a7790822ce782d4b4833992c279db4b2"
+  }
+}

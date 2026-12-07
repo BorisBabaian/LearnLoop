@@ -1,0 +1,15 @@
+# Exact trained component choices; selected using grouped train CV, never query targets.
+version = "criterion-specialists-v8"
+seed = 1729
+development_only = true
+dev_matches = 76
+dev_denominator = 114
+test_scoring_performed = false
+
+[heads]
+evidence = "v6_extra_an"
+independent_thinking = "v7_extra_aux"
+language = "v2_ridge_aux"
+position = "v6_extra_an"
+reasoning = "v7_hgb_aux"
+structure = "v7_extra_aux"

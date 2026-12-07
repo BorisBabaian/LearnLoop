@@ -44,3 +44,6 @@ dist/
 *.migration.lock
 backups/
 node_modules/
+
+# Temporary Word locks are local editor state
+~$*

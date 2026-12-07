@@ -1,0 +1,18 @@
+{
+  "closed_at": "2026-12-06T23:11:21.541741+00:00",
+  "registration_sha256": "8487ae68d845167d2a2edb5be03ed26e87a008cf38432b907efed03a2b473b43",
+  "registered_artifacts_unchanged": true,
+  "model_sources_unchanged": true,
+  "inference_campaign_invocations": 1,
+  "retraining": false,
+  "tuning_after_test": false,
+  "commits": false,
+  "push": false,
+  "source_change_after_scoring": "Only evaluation authorization closed; evaluated source preserved in data/local/evaluation/test-v8-frozen-source",
+  "report_sha256": {
+    "metrics.json": "a4cfa0a9936b463caa4bc8e1d07a5511c723b81aa15e010625b5978ef59c2672",
+    "report.md": "844933c12be4b2ef92e98745acddcc36745ca5941365f493362c89cf338c6200",
+    "campaign_spec.json": "477447a923c7c19c8d679e72ae2f6407a7b39f18425e9f1da19285f3e82b4b88",
+    "metrics.csv": "5389e08513e4bb4f6808e99927db399b86f5b9217f42a9a69fa57caaf9f02e5e"
+  }
+}

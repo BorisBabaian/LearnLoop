@@ -37,7 +37,9 @@ class DataPackError(ValueError):
     """Archive cannot be safely or unambiguously interpreted; no success outputs."""
 
 
-def load_archive(path: Path) -> tuple[dict, str, dict[str, list[dict[str, str]]]]:
+def load_archive(path: Path, *, only_tables: tuple[str, ...] | None = None) -> tuple[dict, str, dict[str, list[dict[str, str]]]]:
+    if only_tables is not None and (not only_tables or len(set(only_tables)) != len(only_tables) or set(only_tables) - FILES.keys()):
+        raise DataPackError("Select a nonempty set of known, unique tables.")
     with path.open("rb") as stream:
         blob = stream.read(MAX_ARCHIVE + 1)
     if len(blob) > MAX_ARCHIVE:
@@ -87,6 +89,8 @@ def load_archive(path: Path) -> tuple[dict, str, dict[str, list[dict[str, str]]]
             tables = {}
             schema_differences = {}
             for table, filename in FILES.items():
+                if only_tables is not None and table not in only_tables:
+                    continue
                 content = read(str(parent / filename), filename.endswith(".gz"))
                 reader = csv.DictReader(io.StringIO(content, newline=""), strict=True)
                 fields = reader.fieldnames or []
@@ -110,6 +114,9 @@ def load_archive(path: Path) -> tuple[dict, str, dict[str, list[dict[str, str]]]
                 "members": manifest, "schema_differences": schema_differences,
                 "extra_members": sorted(n for n in names - expected_members if not n.endswith("/")),
             }
+            if only_tables is not None:
+                metadata["selected_tables"] = list(tables)
+                metadata["selection_note"] = "Unselected CSV members were not decompressed or parsed."
             return metadata, readme, tables
     except (zipfile.BadZipFile, UnicodeError, csv.Error, EOFError, OSError) as exc:
         raise DataPackError(f"Cannot decode data pack ({type(exc).__name__}).") from exc

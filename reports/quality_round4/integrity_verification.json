@@ -1,0 +1,18 @@
+{
+  "round4": {
+    "frozen_sources_match": true,
+    "immutable_completed_outputs_verified": 84,
+    "manifest_sha256": "001c6f237beed590fdea244140c208b715f98bb9eaad5e78062dfb9661637200"
+  },
+  "round5": {
+    "frozen_sources_match": true,
+    "immutable_completed_outputs_verified": 43,
+    "manifest_sha256": "6da132ccba874df2bacd6c17efa86d8635488282e7262eff084d71e287b2ecdd"
+  },
+  "active_provider_config_unchanged": true,
+  "git_head": "19ca87b256575da0b4d8c02c73eaeefe76be1105",
+  "git_branch": "codex/audit-judge-dev",
+  "test_access": false,
+  "new_human_gold_reviewers": 0,
+  "commits_or_push": false
+}

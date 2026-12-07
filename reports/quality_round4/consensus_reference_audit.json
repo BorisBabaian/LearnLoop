@@ -1,0 +1,109 @@
+{
+  "source_sha256": "0b08f019e3c3a24efafd788e363a4dd86eac0f6bdfecdac7cf481378eebb4129",
+  "selected_tables": [
+    "assignments",
+    "rubrics",
+    "calibration",
+    "instructors"
+  ],
+  "submissions_csv_read": false,
+  "test_inputs_or_labels_read": false,
+  "courses": {
+    "AN": {
+      "raw": 50,
+      "valid": 50,
+      "same_band": 37,
+      "all_criterion_scores_equal": 16,
+      "same_band_but_different_criteria": 21,
+      "full_consensus_grade_distribution": {
+        "Pass": 4,
+        "Not yet": 5,
+        "Merit": 3,
+        "Distinction": 4
+      },
+      "exact_or_whitespace_text_overlap_train": 0,
+      "exact_or_whitespace_text_overlap_dev": 0
+    },
+    "FN": {
+      "raw": 51,
+      "valid": 50,
+      "same_band": 30,
+      "all_criterion_scores_equal": 9,
+      "same_band_but_different_criteria": 21,
+      "full_consensus_grade_distribution": {
+        "Merit": 5,
+        "Distinction": 2,
+        "Not yet": 1,
+        "Pass": 1
+      },
+      "exact_or_whitespace_text_overlap_train": 0,
+      "exact_or_whitespace_text_overlap_dev": 0
+    },
+    "MK": {
+      "raw": 50,
+      "valid": 50,
+      "same_band": 33,
+      "all_criterion_scores_equal": 8,
+      "same_band_but_different_criteria": 25,
+      "full_consensus_grade_distribution": {
+        "Merit": 3,
+        "Pass": 2,
+        "Distinction": 3
+      },
+      "exact_or_whitespace_text_overlap_train": 0,
+      "exact_or_whitespace_text_overlap_dev": 0
+    },
+    "PL": {
+      "raw": 50,
+      "valid": 50,
+      "same_band": 35,
+      "all_criterion_scores_equal": 11,
+      "same_band_but_different_criteria": 24,
+      "full_consensus_grade_distribution": {
+        "Distinction": 5,
+        "Not yet": 2,
+        "Merit": 3,
+        "Pass": 1
+      },
+      "exact_or_whitespace_text_overlap_train": 0,
+      "exact_or_whitespace_text_overlap_dev": 0
+    },
+    "PM": {
+      "raw": 51,
+      "valid": 50,
+      "same_band": 32,
+      "all_criterion_scores_equal": 7,
+      "same_band_but_different_criteria": 25,
+      "full_consensus_grade_distribution": {
+        "Merit": 3,
+        "Not yet": 2,
+        "Pass": 2
+      },
+      "exact_or_whitespace_text_overlap_train": 0,
+      "exact_or_whitespace_text_overlap_dev": 0
+    },
+    "UX": {
+      "raw": 50,
+      "valid": 50,
+      "same_band": 32,
+      "all_criterion_scores_equal": 12,
+      "same_band_but_different_criteria": 20,
+      "full_consensus_grade_distribution": {
+        "Not yet": 2,
+        "Distinction": 4,
+        "Merit": 5,
+        "Pass": 1
+      },
+      "exact_or_whitespace_text_overlap_train": 0,
+      "exact_or_whitespace_text_overlap_dev": 0
+    }
+  },
+  "new_human_reviewers": 0,
+  "limits": [
+    "borderline-enriched calibration set",
+    "student identities absent; cannot assert student-disjointness",
+    "exact-text overlap screened only against train/dev, not test",
+    "no samples added to frozen round4 or model training",
+    "same overall band is not full criterion agreement"
+  ]
+}

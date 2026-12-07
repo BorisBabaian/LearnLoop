@@ -1,0 +1,44 @@
+{
+  "version": "judge-context-v1",
+  "ids": [
+    "S6693786",
+    "S2235612",
+    "S4796020",
+    "S2404571",
+    "S3438894",
+    "S7516803",
+    "S2563606",
+    "S4772048",
+    "S8772299",
+    "S3369954",
+    "S3595801",
+    "S5358899"
+  ],
+  "config": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "timeout": 90.0,
+    "max_output_tokens": 1024,
+    "context_budget": 16384,
+    "temperature": 0.0,
+    "seed": 1729,
+    "pin_path": "artifacts/ollama/qwen2.5-7b-q4km.pin.json",
+    "l1_path": "prompts/llm/learnloop-rubric-v6/L1.txt",
+    "l2_path": "prompts/llm/learnloop-rubric-v6/L2.txt",
+    "prompt_version": "learnloop-rubric-v6",
+    "prompt_assembly": "system_instructions_v2",
+    "wire_schema_version": "source_observation_first_v4"
+  },
+  "base_manifest_sha256": "fd65c905bc238bd5d71199c29b1145ae9edcd927f71a586990f6b59b0d967a26",
+  "source_hashes": {
+    "docs/judge_context_extension.md": "df482f5435f926c8ee56fcfbcd9cb0ae6f68a53e8cef5609ff1a574ce753c5a0",
+    "scripts/run_judge_context_extension.py": "f83814fd780deabf31deb741964a7d283fe7b0995815c34869c39720ef100182",
+    "scripts/run_judge_dev.py": "b80d32c2bfafdb440c26297b8e0c0a5c682452f86753bf7e8df89ba509d6fdb1",
+    "src/learnloop/judge_experiment.py": "29a2d9ee1d0edfb2f94d91faec1ace8a987f2e30254d81ff769ba4ca55a68a2d",
+    "src/learnloop/providers/ollama.py": "3b5b8317a5b21a41e4a8d5a176bff646a7790822ce782d4b4833992c279db4b2",
+    "src/learnloop/domain/validation.py": "c3501edbd558dbf91084930685b1f526c96e19d01eeb9816f7252bd152d3efbc"
+  },
+  "no_test_access": true,
+  "max_additional_generations": 12
+}

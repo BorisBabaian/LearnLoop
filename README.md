@@ -1,13 +1,22 @@
 # LearnLoop — Case 13, Team 10
 
+**Передача участнику (7 декабря):** [начать здесь](docs/handoff/START_HERE.md). Код — main; обученный `LearnLoop-local-ml-v8.zip` и новый Word-отчёт Яна передаёт отдельно. Запуск новой модели: `python -m learnloop demo --model-id local-ml-v8 --runtime-pack ../LearnLoop-local-ml-v8.zip --open`. Пакет v8 готов и зарегистрирован; test70,1% относится только к local_ml.
+
+**Frozen v8 test follow-up (7 December): 75/107 = 70.1%, gate ≥66% met**, coverage107/107, exact criterion scores225/423=53.2%. One explicitly authorized evaluation; model/config frozen, no retraining or tuning, registration now closed. This reuses the historical split-v1 test and is not a new independent sample. [Full result and limitations](reports/evaluation/test-local-ml-v8/summary_ru.md). Default remains v3; a separate verified v8 runtime pack is now available. No commits/push.
+
+**Quality follow-up (7 December):** local candidate **local-ml-v8 reaches 76/114 = 66.7% on all reused dev works**, with 233/428 = 54.4% exact criterion scores and full coverage. Repeat training reproduced all predictions; 362 Python tests and live API/cabinet checks passed. [Results, reproduction and limitations](docs/quality_counts_followup.md). The historical v3 test remains60.7%; v8 was subsequently tested once (70.1%, see above). To use the locally installed candidate: `python -m learnloop demo --model-id local-ml-v8 --port 8013`. Default/model pack remain v3; the v8 distribution pack is now ready and transferred separately. No commits/push.
+
 **Team handoff (6 December 2026):** start with [the teammate checklist and DOCX
 reports](docs/handoff/START_HERE.md), then the one-command [local demo](#quick-start-local-demo-in-one-command).
 The tiny trusted ML runtime pack is transferred separately; a bare clone opens manual
-review but cannot produce ML scores without that pack. The final HW6 release package
-and frozen-test evaluation remain pending.
+review but cannot produce ML scores without that pack. The final HW6 release package remains pending. The historical v3 campaign is closed (60.7%); the separately registered v8 follow-up reached70.1% and is also closed. LLM/hybrid test quality is unmeasured.
 
-An instructor-controlled grading assistant for written assignments. The planned
-product suggests rubric scores; teachers decide final grades and write feedback.
+**Local audit (6 December):** see [verified functionality, remaining work and judge experiment](docs/audit_20261206.md). Audit changes are local and have not been pushed.
+
+**Further quality experiments:** [complete comparison, gold/silver limits and error audit](docs/quality_round4_status.md). Qwen3.5 direct reached 9/12 on reused screening but only 6/24 on separate dev confirmation, versus incumbent 10/24; it was not promoted. Structural-tree ML gave 66/114 = 57.9% dev. The separately registered calibrated candidate reached 9/14 = 64.3% on further dev groups versus incumbent 6/14; its predeclared 10/14 gate failed, so it was not promoted. These are development results; the frozen-test metric above remains unchanged.
+
+An instructor-controlled grading assistant for written assignments. The product
+suggests rubric scores; teachers decide final grades and write feedback.
 The teacher cabinet, persistent reviews and director analytics API are implemented.
 
 **Current status: local grading API plus installed Ollama; LLM grades require teacher review.** Working: package/doctor,
@@ -54,10 +63,10 @@ All unsuccessful variants and old model/prompt versions remain available.
 See [diagnosis and measured comparison](reports/llm_quality_v2/final_report.md).
 Fixture tests are not live quality measurements.
 
-Latest bounded dev experiment retained S: on the same 24 previously inspected works,
+Historical round 3 retained S: on the same 24 previously inspected works,
 S matches **15/24 (62.5%)**, while explicit paragraph layout/reordered criteria (T)
 regressed to **8/24 (33.3%)**. A longer v7 prompt (U) failed two controls and was rejected.
-Neither candidate was promoted; 24 newly reserved dev groups were not scored.
+Neither candidate was promoted; the 24 groups were still unscored at that stage.
 No 66% claim. See [round 3 results and remaining errors](reports/llm_quality_v3/final_report.md).
 
 ```sh

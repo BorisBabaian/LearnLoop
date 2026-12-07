@@ -1,0 +1,7 @@
+{
+  "condition": "B",
+  "manifest_sha256": "001c6f237beed590fdea244140c208b715f98bb9eaad5e78062dfb9661637200",
+  "selected_before_confirmation": true,
+  "promoted": false,
+  "source_metrics": "screening_metrics.json"
+}

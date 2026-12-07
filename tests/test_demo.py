@@ -162,5 +162,6 @@ def test_committed_manifest_accepts_team_packs_and_defaults_to_v3():
     from learnloop.models.artifacts import DEFAULT_MODEL_ID
     manifest = load_manifest()
     names = {p['filename']: p['models'] for p in manifest['packs']}
-    assert names == {'LearnLoop-local-ml-v1.zip': ['local-ml-v1'], 'LearnLoop-local-ml-v3.zip': ['local-ml-v3']}
+    assert names == {'LearnLoop-local-ml-v1.zip': ['local-ml-v1'], 'LearnLoop-local-ml-v3.zip': ['local-ml-v3'],
+                     'LearnLoop-local-ml-v8.zip': ['local-ml-v8']}
     assert manifest['default_model'] == DEFAULT_MODEL_ID == 'local-ml-v3'

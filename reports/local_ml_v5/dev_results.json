@@ -1,0 +1,95 @@
+{
+  "winner": "svd_structure_ordinal",
+  "dev_metrics": {
+    "works": 114,
+    "valid_works": 114,
+    "band_matches": 66,
+    "band_accuracy_all": 0.5789473684210527,
+    "band_accuracy_valid": 0.5789473684210527,
+    "coverage": 1.0,
+    "failure_reasons": {},
+    "criterion_accuracy_all": 0.5163551401869159,
+    "criterion_opportunities": 428,
+    "criteria": {
+      "evidence": {
+        "opportunities": 114,
+        "valid_pairs": 114,
+        "matches": 54,
+        "absolute_error_sum": 64,
+        "accuracy_all": 0.47368421052631576,
+        "coverage": 1.0,
+        "mae_valid": 0.5614035087719298
+      },
+      "independent_thinking": {
+        "opportunities": 21,
+        "valid_pairs": 21,
+        "matches": 9,
+        "absolute_error_sum": 13,
+        "accuracy_all": 0.42857142857142855,
+        "coverage": 1.0,
+        "mae_valid": 0.6190476190476191
+      },
+      "language": {
+        "opportunities": 31,
+        "valid_pairs": 31,
+        "matches": 13,
+        "absolute_error_sum": 21,
+        "accuracy_all": 0.41935483870967744,
+        "coverage": 1.0,
+        "mae_valid": 0.6774193548387096
+      },
+      "position": {
+        "opportunities": 98,
+        "valid_pairs": 98,
+        "matches": 55,
+        "absolute_error_sum": 47,
+        "accuracy_all": 0.5612244897959183,
+        "coverage": 1.0,
+        "mae_valid": 0.47959183673469385
+      },
+      "reasoning": {
+        "opportunities": 114,
+        "valid_pairs": 114,
+        "matches": 69,
+        "absolute_error_sum": 49,
+        "accuracy_all": 0.6052631578947368,
+        "coverage": 1.0,
+        "mae_valid": 0.4298245614035088
+      },
+      "structure": {
+        "opportunities": 50,
+        "valid_pairs": 50,
+        "matches": 21,
+        "absolute_error_sum": 31,
+        "accuracy_all": 0.42,
+        "coverage": 1.0,
+        "mae_valid": 0.62
+      }
+    }
+  },
+  "dev_reused_for_prior_development": true,
+  "test_access": false,
+  "training_examples": 318,
+  "input_hashes": {
+    "dev.json": "0bf4830e5f5d4025166ceca6499357f2c74614e926e48d06daae6be982205a08",
+    "demo.json": "c46ff81ffeae4d10a1e4b733e7cdca4aeabfda7751cb69af7532b42f20339ff1",
+    "dev.inputs.jsonl": "af2f90a0c876643d0a1104a4aad96fcff9d0a6050b580cc4f0d60613f1fd48a4"
+  },
+  "target_hashes": {
+    "dev.json": "0bf4830e5f5d4025166ceca6499357f2c74614e926e48d06daae6be982205a08",
+    "dev.targets.jsonl": "6a888d1dfbddd7ce929c38b854d83cd1d75a13b014410c28545f0c0ca4000596"
+  },
+  "dev_prediction_seconds": 0.13864725001621991,
+  "artifact_bytes": 10748665,
+  "artifact_sha256": "d788e28001d103c0aa487490d392f96dfeea7519560da273c92672a9e14bcec4",
+  "provisional_dev_signal": false,
+  "promoted": false,
+  "runtime": {
+    "python": "3.12.0",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "new_text_reload_inference_equal": true
+}

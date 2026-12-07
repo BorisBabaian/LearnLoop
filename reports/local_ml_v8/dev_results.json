@@ -1,0 +1,95 @@
+{
+  "dev_metrics": {
+    "works": 114,
+    "valid_works": 114,
+    "band_matches": 76,
+    "band_accuracy_all": 0.6666666666666666,
+    "band_accuracy_valid": 0.6666666666666666,
+    "coverage": 1.0,
+    "failure_reasons": {},
+    "criterion_accuracy_all": 0.544392523364486,
+    "criterion_opportunities": 428,
+    "criteria": {
+      "evidence": {
+        "opportunities": 114,
+        "valid_pairs": 114,
+        "matches": 53,
+        "absolute_error_sum": 63,
+        "accuracy_all": 0.4649122807017544,
+        "coverage": 1.0,
+        "mae_valid": 0.5526315789473685
+      },
+      "independent_thinking": {
+        "opportunities": 21,
+        "valid_pairs": 21,
+        "matches": 11,
+        "absolute_error_sum": 10,
+        "accuracy_all": 0.5238095238095238,
+        "coverage": 1.0,
+        "mae_valid": 0.47619047619047616
+      },
+      "language": {
+        "opportunities": 31,
+        "valid_pairs": 31,
+        "matches": 14,
+        "absolute_error_sum": 17,
+        "accuracy_all": 0.45161290322580644,
+        "coverage": 1.0,
+        "mae_valid": 0.5483870967741935
+      },
+      "position": {
+        "opportunities": 98,
+        "valid_pairs": 98,
+        "matches": 54,
+        "absolute_error_sum": 49,
+        "accuracy_all": 0.5510204081632653,
+        "coverage": 1.0,
+        "mae_valid": 0.5
+      },
+      "reasoning": {
+        "opportunities": 114,
+        "valid_pairs": 114,
+        "matches": 69,
+        "absolute_error_sum": 46,
+        "accuracy_all": 0.6052631578947368,
+        "coverage": 1.0,
+        "mae_valid": 0.40350877192982454
+      },
+      "structure": {
+        "opportunities": 50,
+        "valid_pairs": 50,
+        "matches": 32,
+        "absolute_error_sum": 18,
+        "accuracy_all": 0.64,
+        "coverage": 1.0,
+        "mae_valid": 0.36
+      }
+    }
+  },
+  "development_gate_met": true,
+  "dev_is_reused": true,
+  "promoted": false,
+  "choices": {
+    "evidence": "v6_extra_an",
+    "independent_thinking": "v7_extra_aux",
+    "language": "v2_ridge_aux",
+    "position": "v6_extra_an",
+    "reasoning": "v7_hgb_aux",
+    "structure": "v7_extra_aux"
+  },
+  "training_seconds": 80.99829775001854,
+  "prediction_seconds_114_batch": 1.1410786249907687,
+  "artifact_bytes": 25858174,
+  "artifact_sha256": "b098fd849536d6f31c4335479903d5b8db187bb9af55d00e1b4e5c7e19d4f546",
+  "input_hashes": {
+    "dev.json": "0bf4830e5f5d4025166ceca6499357f2c74614e926e48d06daae6be982205a08",
+    "demo.json": "c46ff81ffeae4d10a1e4b733e7cdca4aeabfda7751cb69af7532b42f20339ff1",
+    "dev.inputs.jsonl": "af2f90a0c876643d0a1104a4aad96fcff9d0a6050b580cc4f0d60613f1fd48a4"
+  },
+  "target_hashes": {
+    "dev.json": "0bf4830e5f5d4025166ceca6499357f2c74614e926e48d06daae6be982205a08",
+    "dev.targets.jsonl": "6a888d1dfbddd7ce929c38b854d83cd1d75a13b014410c28545f0c0ca4000596"
+  },
+  "test_exports_read": false,
+  "test_scoring": false
+}

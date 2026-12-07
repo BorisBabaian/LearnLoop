@@ -1,0 +1,11 @@
+# Conditional sum-preserving discretization v9
+
+Registered while v8 fitting is in progress. Run only if v8 fails76/114. Fixed model: v7 train-selected count HGB regressor with AN+screened auxiliary data, exactly the same features/parameters/folds. No new learned category lookup/classifier, altered grade thresholds, examples or labels.
+
+Question: independent rounding minimizes individual rounding error but can amplify the rounding error of the sum (e.g.2.4,2.4,3.4 becomes2,2,3). One predetermined alternative clips learned continuous scores to1–4, floors them, rounds their total, and adds the remaining integer units to the largest fractional remainders; criterion-name order breaks ties. The resulting integer vector preserves the nearest integer total. The EXISTING grade_band_from_scores computes the category afterwards. No archived target or predicted-category constraint is consulted during inference. Unknown criteria still require manual review; no evidence invented. This is a declared model-output discretization policy, not a change to the rubric aggregation rule.
+
+Rerun the same5-fold train CV, save both independent and balanced predictions/metrics. Reference must reproduce v7 HGB218/318; otherwise stop for investigation. Choose balanced only if its CV band matches are strictly higher AND aggregate criterion MAE is no more than0.05 worse. No other rounding variants, coefficients or seed search. Freeze selection before dev; if independent wins, reuse existing v7 result and stop without rescoring dev.
+
+If selected, fit the same HGB on full permitted training corpus and predict all114 reused dev inputs before reading targets. Need>=76/114 with complete coverage. Report score changes and criterion metrics so a gain in categories cannot hide worse rubric scores. Positive development evidence still needs repeat-fit/artifact/API checks and does not replace the closed test result. No test exports/scoring, commits or push. Same source-ledger screening boundary as v7. Retain all outcomes.
+
+Outcome: the condition was NOT triggered because v8 achieved76/114 on dev. No v9 model fitting, CV or evaluation ran. Unexecuted draft code is retained privately in data/local/unexecuted-rounding-prototype; production rounding/aggregation remains unchanged.

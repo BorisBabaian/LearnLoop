@@ -1,0 +1,117 @@
+{
+  "dataset": "12 already seen dev works; not test or independent confirmation",
+  "no_test_access": true,
+  "same_model_judge": true,
+  "context_budget": 16384,
+  "direct_context_budget": 12288,
+  "metrics": {
+    "works": 12,
+    "valid_works": 11,
+    "band_matches": 6,
+    "band_accuracy_all": 0.5,
+    "band_accuracy_valid": 0.5454545454545454,
+    "coverage": 0.9166666666666666,
+    "failure_reasons": {
+      "needs_manual_review": 1
+    },
+    "criterion_accuracy_all": 0.44680851063829785,
+    "criterion_opportunities": 47,
+    "criteria": {
+      "evidence": {
+        "opportunities": 12,
+        "valid_pairs": 11,
+        "matches": 6,
+        "absolute_error_sum": 8,
+        "accuracy_all": 0.5,
+        "coverage": 0.9166666666666666,
+        "mae_valid": 0.7272727272727273
+      },
+      "independent_thinking": {
+        "opportunities": 2,
+        "valid_pairs": 2,
+        "matches": 0,
+        "absolute_error_sum": 3,
+        "accuracy_all": 0.0,
+        "coverage": 1.0,
+        "mae_valid": 1.5
+      },
+      "language": {
+        "opportunities": 3,
+        "valid_pairs": 3,
+        "matches": 1,
+        "absolute_error_sum": 2,
+        "accuracy_all": 0.3333333333333333,
+        "coverage": 1.0,
+        "mae_valid": 0.6666666666666666
+      },
+      "position": {
+        "opportunities": 12,
+        "valid_pairs": 12,
+        "matches": 8,
+        "absolute_error_sum": 5,
+        "accuracy_all": 0.6666666666666666,
+        "coverage": 1.0,
+        "mae_valid": 0.4166666666666667
+      },
+      "reasoning": {
+        "opportunities": 12,
+        "valid_pairs": 12,
+        "matches": 4,
+        "absolute_error_sum": 8,
+        "accuracy_all": 0.3333333333333333,
+        "coverage": 1.0,
+        "mae_valid": 0.6666666666666666
+      },
+      "structure": {
+        "opportunities": 6,
+        "valid_pairs": 6,
+        "matches": 2,
+        "absolute_error_sum": 4,
+        "accuracy_all": 0.3333333333333333,
+        "coverage": 1.0,
+        "mae_valid": 0.6666666666666666
+      }
+    }
+  },
+  "paired_improvements": 0,
+  "paired_regressions": 1,
+  "raw_quote_errors": 0,
+  "generation_requests": 12,
+  "issue_codes": [],
+  "tokens": {
+    "input_tokens": 22913,
+    "output_tokens": 4748
+  },
+  "all_experiments_request_count": 29,
+  "all_experiments_elapsed_seconds": 990.7416590828216,
+  "known_tokens_all_experiments": {
+    "input_tokens": 48181,
+    "output_tokens": 10521
+  },
+  "attempts_with_unknown_tokens": 7,
+  "model_fee_usd": null,
+  "stage_median_seconds": 35.360320583567955,
+  "two_stage_median_seconds": 72.48930191656109,
+  "promising_signal_gate": false,
+  "promoted": false,
+  "target_hashes": {
+    "dev.json": "0bf4830e5f5d4025166ceca6499357f2c74614e926e48d06daae6be982205a08",
+    "dev.targets.jsonl": "6a888d1dfbddd7ce929c38b854d83cd1d75a13b014410c28545f0c0ca4000596"
+  },
+  "human_gold_reviewers": 0,
+  "manifest_sha256": "cb2b68388040d8e51798de7504b1969bd53cfecbbf99bba8f2f7cdaa540d0e6f",
+  "prediction_hashes": {
+    "S8772299.judge.json": "12dc01eb1953e82232a2606dafca6435547b53afac4f1adcc8eddc8f61dd9ff8",
+    "S4772048.judge.json": "0f77331be71a3b7fa9fe9e18b7fd6758e94216ac123f1749ca6e7d5c6d149a6e",
+    "S3369954.judge.json": "016af671381748d3666e83f6cb387c9232ff6fb4d6736dffceb51ed59641bdad",
+    "S5358899.judge.json": "c94ecc5c75d92e344e5de61e23bf6499968a9fe34747b52c5489221e3a424eee",
+    "S4796020.judge.json": "cff7f1ee1866d4115f68b18e80c30a17283b126f7cd19863f29e35932da680b7",
+    "S2235612.judge.json": "2af95638d6916b0da1d3bc604f0d9022b49ea35a10c31628a92685818c9804a6",
+    "S3595801.judge.json": "4b40582767435f1a0a3fc694dca13ac7e3577b7a7c326f8f71490723eb8d3a70",
+    "S7516803.judge.json": "b27a81564e573a54d7ebb971d926a191c918bfbb36df8419447b0da97f7b66f2",
+    "S2563606.judge.json": "03d879ffbf9e5a6374890b237935fdf2128566fabe5de53e1041b1bf2f1714dc",
+    "S6693786.judge.json": "bb73f8d9d1ae1c9c56106f6212b953165f892d7215743ab9b0b0dfe0d63226a1",
+    "S3438894.judge.json": "e2dd66c812df5e80c73e9ee708bfe2324497bc6f21c014ecf554ed50f286fcc3",
+    "S2404571.judge.json": "3069d3f513fff2cd946fda2fe414e3bcd85a7a2f0f3e8502300c6c27189b10d1"
+  }
+}

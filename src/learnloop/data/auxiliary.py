@@ -17,7 +17,7 @@ from learnloop.data.prepared import InputBuilder, build_target, load_prepared, s
 HELD_OUT_MANIFESTS = ('dev.json', 'test.json', 'challenge.json')
 
 
-def load_auxiliary(prepared_dir: Path, manifest_dir: Path, courses: list[str], *, primary_course: str = 'AN'):
+def load_auxiliary(prepared_dir: Path, manifest_dir: Path, courses: list[str], *, primary_course: str = 'AN', include_group_map: bool = False):
     """Return ([(GradingInput, GradingTarget, course)], provenance)."""
     lock = json.loads((manifest_dir / 'freeze.json').read_bytes())
     data = load_prepared(prepared_dir)
@@ -38,7 +38,7 @@ def load_auxiliary(prepared_dir: Path, manifest_dir: Path, courses: list[str], *
         raise ValueError('Grouping does not reproduce the frozen train group ids; stopping.')
     held_out = {e['group_id'] for name in HELD_OUT_MANIFESTS for e in manifests[name]}
     builder = InputBuilder(data)
-    rows, excluded = [], Counter()
+    rows, excluded, auxiliary_groups = [], Counter(), {}
     for ref in data.subsets['main_candidates']:
         row = by_ref[ref]
         course = row['normalized']['course']
@@ -51,10 +51,13 @@ def load_auxiliary(prepared_dir: Path, manifest_dir: Path, courses: list[str], *
         if set(target.rubric_scores) != {c.criterion for c in value.rubric}:
             raise ValueError('Auxiliary input/target criteria mismatch.')
         rows.append((value, target, course))
+        auxiliary_groups[target.submission_id] = group_map[ref]
     rows.sort(key=lambda r: r[1].submission_id)
     provenance = {'source_hash': data.source_hash, 'courses': courses,
                   'included_by_course': dict(sorted(Counter(c for _, _, c in rows).items())),
                   'excluded_linked_to_held_out_by_course': dict(sorted(excluded.items())),
                   'held_out_groups_screened': len(held_out), 'grouping_reproduced_train_group_ids': True,
                   'aux_ids_sha256': sha256('\n'.join(t.submission_id for _, t, _ in rows).encode())}
+    if include_group_map:
+        provenance['aux_group_by_submission'] = dict(sorted(auxiliary_groups.items()))
     return rows, provenance

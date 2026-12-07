@@ -1,0 +1,53 @@
+{
+  "registration": "test-campaign-v8",
+  "registered_at": "2026-12-06T23:10:37.216177+00:00",
+  "authorization": "User explicitly requested on 2026-12-07 Moscow: freeze new v8, evaluate test once, no tuning, no GitHub push.",
+  "dataset": "split-v1/test",
+  "test_manifest_sha256": "cebd9238cd62e284a65041cd5400712c0291db510542951a3b171e070cf3b725",
+  "N": 107,
+  "mode": "local_ml",
+  "campaigns": {
+    "test-local-ml-v8": {
+      "model_id": "local-ml-v8",
+      "metadata_sha256": "8836119055e08800280433cdc3e2d066136693554444d11631dc05061cf026d7",
+      "selected_sha256": "14dec1f29b84de48ebbd196a45bac68775099427965ef4b7fe75e406a47cc25f",
+      "recipe": "criterion-specialists-v8",
+      "role": "primary_followup"
+    }
+  },
+  "primary_metric": "C/N over all 107 frozen test works; all failures are nonmatches",
+  "threshold": 0.66,
+  "required_matches": 71,
+  "protocol_sha256": "cd83faf8a89570eba4a230e040f6868eba17e64603ca1a18bf83e03a8796a8d3",
+  "artifact_files_sha256": {
+    "artifacts/local_ml/local-ml-v8/config.toml": "c2acb5d333da3caf256bacd536e71992677c2e9b7ea725a8d3fdee964495e9cd",
+    "artifacts/local_ml/local-ml-v8/dummy.pkl": "5d45948afd4cbfa71f05c6f65ba2ea4d2e60d87d32d0b44ab69ad596e310655e",
+    "artifacts/local_ml/local-ml-v8/metadata.json": "8836119055e08800280433cdc3e2d066136693554444d11631dc05061cf026d7",
+    "artifacts/local_ml/local-ml-v8/selected.pkl": "14dec1f29b84de48ebbd196a45bac68775099427965ef4b7fe75e406a47cc25f",
+    "artifacts/local_ml/local-ml-v8/training_protocol.md": "f4587abe0cbe0438f19d71672ca250f8b23d2f0bd2d507d5bbcda25a04c9a447"
+  },
+  "frozen_model_source_hashes": {
+    "docs/training_protocol_v8.md": "f4587abe0cbe0438f19d71672ca250f8b23d2f0bd2d507d5bbcda25a04c9a447",
+    "scripts/train_specialists_v8.py": "7972a28c8156e5ac1369db15f61fcf4774fc522daa5fcaf33f5a6f08e6573825",
+    "src/learnloop/data/auxiliary.py": "0fd99a3d9ef87fc37423ddfc17970b2f259b34c131c5d1d82275bfe37ba5807d",
+    "src/learnloop/data/model_exports.py": "64f4b12b9c7624e3a1f3d0abfb236571f7c907ebc54155ec2e06dacda03fe3e8",
+    "src/learnloop/domain/grading.py": "6d2366fb8651153040b7071b036cbf6482b9b3e29f0a3bfa1bdaeccac4b956e3",
+    "src/learnloop/models/baseline.py": "d0dc384e26522ada38504139ad134688d1b0dc1ba436bf42e79e0b11a18addce",
+    "src/learnloop/models/counting.py": "4c1dbcaf0ba76cf206a3bb0f2dc89a254f4c8fc92e76fbd08557fafc2be1f707",
+    "src/learnloop/models/specialists.py": "a3bdafccded8ed65dc2224839dd078c3970f19a71940e341718d038942b8fab4",
+    "src/learnloop/models/structural.py": "09c6bf2a545b55fdf1540d9f8a01012aae3ca9173e45973be4098c9ef8c4f3b6"
+  },
+  "development_estimate": {
+    "matches": 76,
+    "N": 114,
+    "reused_dev": true
+  },
+  "test_history": "Same split-v1 test previously evaluated for v2/v3; historical aggregates known. Not a new untouched sample.",
+  "rules": [
+    "Exactly one evaluation of existing v8; no retraining or parameter/label/threshold changes.",
+    "Full107 only; predictions persist before target access; failures remain in denominator.",
+    "No automatic default replacement; no model selection on test.",
+    "Close authorization after scoring; no reruns under different output directories.",
+    "No commits or push."
+  ]
+}

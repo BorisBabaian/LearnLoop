@@ -1,3 +1,5 @@
+Current audit (2026-12-06): teacher and Director cabinets are implemented. Use `python -m learnloop demo` for the packaged local-ml-v3 demo and [storage_api.md](storage_api.md) for current frontend routes. v3 registered test: 65/107 (60.7%); final release remains pending. The legacy API notes below describe their original implementation, including its v1 default.
+
 # Frontend workflow update — 1.2.0
 
 The new `/api` catalog/review/finalize/history/summary routes and SQLite schema 6

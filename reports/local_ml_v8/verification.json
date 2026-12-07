@@ -1,0 +1,43 @@
+{
+  "date_moscow": "2026-12-07",
+  "model": "local-ml-v8",
+  "local_candidate_registered": true,
+  "release_default_changed": false,
+  "release_default_model": "local-ml-v3",
+  "new_runtime_pack_created": false,
+  "dev_reused": true,
+  "dev_band_matches": 76,
+  "dev_works": 114,
+  "dev_criterion_matches": 233,
+  "dev_criterion_opportunities": 428,
+  "python_tests": {
+    "passed": 362,
+    "warnings": 3,
+    "seconds": 19.7
+  },
+  "browser": {
+    "checked": true,
+    "port": 8013,
+    "observed": [
+      "ready suggestions",
+      "local_ml mode",
+      "criterion scores",
+      "evidence unavailable",
+      "teacher decision controls"
+    ],
+    "synthetic_qa_only": true
+  },
+  "test_exports_read": false,
+  "test_scoring": false,
+  "v8_test_quality": "unmeasured",
+  "source_ledger_boundary": "Canonical full prepared ledger read for integrity and auxiliary connected-group screening. Only permitted training/dev examples fitted/scored. No held-out exports opened or scored.",
+  "commits_created": false,
+  "push_performed": false,
+  "git_head": "19ca87b256575da0b4d8c02c73eaeefe76be1105",
+  "evidence_hashes": {
+    "dev_results.json": "0a84333e396ab1af4ed3700daa2b58306280e00085af1e44ede0998dbb4ae98d",
+    "selection.json": "17a680e5e4fa026a1c065aac02d8f75e84fb8f5dcba526f55f86cba0ca02938b",
+    "reproducibility.json": "6d03756a382db24b45d25b09146f2dba8b5080c57e3a5dbde45b3e2aa489dd30",
+    "api_smoke.json": "4add4e8258806eb4a9e0d95fe93de9b35fe4481854e8a61dec3789368c483458"
+  }
+}

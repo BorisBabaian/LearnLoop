@@ -1,3 +1,47 @@
+# Team handoff packaging — 7 December 2026
+
+User authorized current commit/push to main. New contextual DOCX delivered separately, not in Git. Built trusted LearnLoop-local-ml-v8.zip (5,660,364bytes); manifest updated, clean artifact-directory install/reinstall and synthetic inference passed. Default remainsv3; startup explicitly requires --model-id local-ml-v8. Source/aggregate reports are publishable; raw data/model weights/DBs/Word temporary locks excluded. See docs/handoff/START_HERE.md. Runtime reuse on this Mac is verified, a fresh teammate-machine install remains necessary. Both test registrations remain closed.
+
+---
+
+# Frozen v8 test follow-up complete — 75/107 = 70.1%
+
+7 December 2026 (Moscow). User explicitly authorized one new registered test evaluation of the existing v8 artifact. configs/test_campaign_v8.json and docs/test_v8_protocol.md frozen before scoring; all107 predictions persisted before targets. Result75/107, full coverage107/107, criterion225/423=53.2%, median52.3ms/p9570.2ms. Threshold71/107 passed. All artifact/model-source hashes unchanged. Registration closed after completion; rerun under alternate directories refused before dataset access. No retraining, tuning, commits or push. Historical v3/v2 campaigns unchanged. Same previously evaluated test, not a fresh independent sample. Default/runtime pack unchanged; explicit v8 cabinet remains8013. See reports/evaluation/test-local-ml-v8/summary_ru.md. Earlier sections are historical.
+
+---
+
+# Quality follow-up complete — local-ml-v8 reaches 66.7% reused dev
+
+7 December 2026 (Moscow). Full dev:76/114 bands,233/428 criterion scores,114/114 coverage. v6=69/114, v7=70/114; v8 chooses each criterion head using grouped AN-train CV only, fitted on AN318 plus screened auxiliary1827 where applicable. Protocol/choices frozen before v8 dev. Repeat-fit reproduces114 predictions;4 authored probes, trusted reload, live API/double-click/draft checks and browser passed.362 Python tests passed (3 warnings). No frontend changes.
+
+Registered local candidate `local-ml-v8`; isolated demo at127.0.0.1:8013 with synthetic QA DB. Default and old runtime pack remain v3; use explicit --model-id local-ml-v8. LLM/hybrid-primary unchanged. Test historical v3=65/107(60.7%) remains unchanged: no test exports/scoring. Raw prepared ledger read solely for shared auxiliary integrity/group screening, not held-out model training/scoring. Reused dev is not independent quality proof; human gold remains unavailable. Conditional v9 not run. No commits/push. See docs/quality_counts_followup.md and reports/local_ml_v8/verification.json.
+
+---
+
+# Quality investigation complete — no model promotion
+
+No test inputs/labels/scoring, commits or push. Round4 Qwen3.5 direct and cross-model judge each9/12 on reused screening; direct selected for latency. Separate24-work dev confirmation: old Qwen2.5 10/24, new Qwen3.5 6/24; both complete, zero nonverbatim quotes, candidate corrected0/spoiled4. Old train-calibration failed a synthetic control. Structural-v5 selected ordinal HGB by grouped train CV203/318; dev66/114=57.9%, below v2, not promoted.
+
+A separately registered single follow-up (train-calibration-round5) passed3 controls and screening8/12. On14 additionally reserved dev groups: calibrated Qwen3.5 9/14=64.3%, old Qwen2.5 6/14=42.9%, paired4 gains/1 loss, full coverage, zero quote errors. Gate required10/14: not met. Exact criterion accuracy21/49 vs18/49; evidence criterion regressed. No automatic promotion or further search. This remains development, not new held-out test evidence. Product config unchanged.
+
+Historical consensus audit:16/50 AN calibration pairs agree on every score, no student IDs,0 new human gold reviewers. No pseudo-label training.349 Python+18 Node tests passed; doctor/local-ML and live HTTP cabinet/Director/storage/static modules ready. All127 new LLM outputs and frozen sources verified by hash. Previous UI/restart audit remains applicable; frontend not changed in this cycle. See docs/quality_round4_status.md and reports/quality_round4/verification.json. Head19ca87b retained on codex/audit-judge-dev. Final HW6 presentation/video/package and human audits remain.
+
+---
+
+# Local update, full regression audit and dev self-judge — 2026-12-06
+
+Updated checkout to main `19ca87b`; local branch `codex/audit-judge-dev`. No commits/push. Installed the existing trusted v3 runtime pack, refreshed VS Code. Current isolated QA demo: 127.0.0.1:8012 (synthetic records).
+
+- 339 Python + 18 Node tests passed. Real browser: local ML, Qwen, quote highlighting, edit/draft/finalize/history/Director; 390/768 px checked. Separate real HTTP process-restart check preserved text/scores/feedback, rejected stale writes, deduplicated runs/finalization, and allowed manual completion after provider failure.
+- Fixed completed test registration reuse via new report directories, and refused dev evaluation with the v3 train+dev refit. Regression tests and actual v3 metadata check passed. No test inputs/labels read or scoring run in this audit; existing test report remains v3 65/107 (60.7%).
+- Gold/silver/self-judge trial on the same 12 already-seen dev works: direct 7/12; second pass context 12288 1/12 (7 context refusals); preregistered context 16384 extension 6/12. Extension corrected 0 categories and spoiled 1; full coverage 11/12; 0 nonverbatim quote errors. Not promoted. Two-stage median 72.5 seconds vs 37.0 direct. All failures and raw outputs retained privately; 29 generation requests in total.
+- Blank blind R1/R2 grading package created (0 human reviewers). No pseudo-label training, new weights or production prompt/model replacement. Economics and simulation reproduced byte-for-byte; no actual users or measured savings.
+- P11 slides/video/rehearsal and P12 final delivery remain, as do human semantic audit and real UX evidence. Updated stale README/handoff/requirements statuses; earlier DOCX handoff remains historical.
+
+Details and limitations: [audit_20261206.md](audit_20261206.md); machine-readable checks: `reports/audit_20261206/verification.json`; experimental results: `reports/judge_dev_v1/results.json`, `reports/judge_context_v1/results.json`.
+
+---
+
 # P9: simulated pilot, UX protocol and semantic-audit protocol — 2026-12-06
 
 The team chose simulation (no real instructors available). Registered before the first run:

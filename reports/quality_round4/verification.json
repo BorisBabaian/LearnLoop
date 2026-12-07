@@ -1,0 +1,29 @@
+{
+  "python_tests": {
+    "passed": 349,
+    "warnings": 3,
+    "seconds": 19.7
+  },
+  "frontend_tests": {
+    "passed": 18,
+    "failed": 0
+  },
+  "doctor": {
+    "status": "ok",
+    "python": "3.12.0",
+    "project_venv": true,
+    "trusted_local_ml": "local-ml-v3",
+    "ready": true
+  },
+  "live_readiness_report": "live_readiness.json",
+  "integrity_report": "integrity_verification.json",
+  "new_llm_generation_attempts": 127,
+  "human_gold_reviewers": 0,
+  "pseudo_label_training": false,
+  "benchmark_test_access": false,
+  "production_model_changed": false,
+  "commits": false,
+  "push": false,
+  "interactive_browser_rerun_this_cycle": false,
+  "prior_browser_audit": "reports/audit_20261206/verification.json"
+}

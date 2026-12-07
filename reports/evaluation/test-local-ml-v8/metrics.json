@@ -1,0 +1,133 @@
+{
+  "campaign": "test-local-ml-v8",
+  "spec_sha256": "9a69679cd69bdac282dd54581f0606fe6a2f1ea4f64f5f9761f7586337c3674f",
+  "dataset": "test",
+  "dataset_name": "split-v1/test",
+  "N": 107,
+  "test_data_used": true,
+  "test_registration": {
+    "sha256": "8487ae68d845167d2a2edb5be03ed26e87a008cf38432b907efed03a2b473b43",
+    "registration": "test-campaign-v8",
+    "role": "primary_followup",
+    "threshold": 0.66,
+    "required_matches": 71
+  },
+  "targets_read_after_all_predictions": true,
+  "target_hashes": {
+    "test.targets.jsonl": "4a5c3390d8d0c95d6922d9e2c76e724eaaf54050dc529c4533e721884b4c3ced",
+    "test.json": "cebd9238cd62e284a65041cd5400712c0291db510542951a3b171e070cf3b725"
+  },
+  "outcomes_sha256": "be4b010b381a8b7818279b8ee6557806c3b787e7ae73e662c57cfdf06724f7f9",
+  "scored_at": "2026-12-06T23:11:06.081826+00:00",
+  "modes": {
+    "local_ml": {
+      "mode": "local_ml",
+      "N": 107,
+      "V": 107,
+      "C": 75,
+      "primary_agreement_C_over_N": 0.7009345794392523,
+      "valid_only_agreement_C_over_V": 0.7009345794392523,
+      "coverage_V_over_N": 1.0,
+      "gate": {
+        "threshold": 0.66,
+        "required_matches": 71,
+        "achieved": true
+      },
+      "effective_modes": {
+        "local_ml": 107
+      },
+      "matches_by_effective_mode": {
+        "local_ml": 75
+      },
+      "states": {
+        "succeeded": 107
+      },
+      "failure_taxonomy": {},
+      "valid_parts_without_primary": 0,
+      "criteria": {
+        "evidence": {
+          "opportunities": 107,
+          "valid_pairs": 107,
+          "matches": 49,
+          "absolute_error_sum": 61,
+          "accuracy_all": 0.45794392523364486,
+          "coverage": 1.0,
+          "mae_valid": 0.5700934579439252
+        },
+        "independent_thinking": {
+          "opportunities": 38,
+          "valid_pairs": 38,
+          "matches": 17,
+          "absolute_error_sum": 23,
+          "accuracy_all": 0.4473684210526316,
+          "coverage": 1.0,
+          "mae_valid": 0.6052631578947368
+        },
+        "language": {
+          "opportunities": 28,
+          "valid_pairs": 28,
+          "matches": 11,
+          "absolute_error_sum": 20,
+          "accuracy_all": 0.39285714285714285,
+          "coverage": 1.0,
+          "mae_valid": 0.7142857142857143
+        },
+        "position": {
+          "opportunities": 97,
+          "valid_pairs": 97,
+          "matches": 50,
+          "absolute_error_sum": 48,
+          "accuracy_all": 0.5154639175257731,
+          "coverage": 1.0,
+          "mae_valid": 0.4948453608247423
+        },
+        "reasoning": {
+          "opportunities": 107,
+          "valid_pairs": 107,
+          "matches": 66,
+          "absolute_error_sum": 42,
+          "accuracy_all": 0.616822429906542,
+          "coverage": 1.0,
+          "mae_valid": 0.3925233644859813
+        },
+        "structure": {
+          "opportunities": 46,
+          "valid_pairs": 46,
+          "matches": 32,
+          "absolute_error_sum": 15,
+          "accuracy_all": 0.6956521739130435,
+          "coverage": 1.0,
+          "mae_valid": 0.32608695652173914
+        }
+      },
+      "criterion_accuracy_all": 0.5319148936170213,
+      "criterion_opportunities": 423,
+      "latency_ms_all_outcomes": {
+        "n": 107,
+        "median": 52.284,
+        "p95_nearest_rank": 70.20899999999999
+      },
+      "llm_attempts": {
+        "total": 0,
+        "retries": 0,
+        "without_accepted_result": 0,
+        "error_codes": {}
+      },
+      "tokens_sent_attempts": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "model_fee_usd": {
+        "applicable": false,
+        "attempts": 0,
+        "known_attempts": 0,
+        "unknown_attempts": 0,
+        "known_subtotal": null,
+        "total": null,
+        "per_work": null,
+        "note": "External model fee only, failed/retried attempts included; null = unknown or not applicable (no provider attempt), never zero. Local compute, hosting and teacher time are separate."
+      },
+      "evidence_audit": "not_applicable_local_ml"
+    }
+  }
+}

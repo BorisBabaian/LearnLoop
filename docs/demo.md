@@ -1,5 +1,7 @@
 # Local demo and runtime delivery
 
+**New v8 handoff:** use `python -m learnloop demo --model-id local-ml-v8 --runtime-pack ../LearnLoop-local-ml-v8.zip --open`. Separate pack5,660,364bytes, registered checksums, test75/107=70.1%, criterion225/423=53.2%. Default remainsv3; no implicit selection of v8. See docs/handoff/START_HERE.md.
+
 `python -m learnloop demo` is the single command that starts the teacher cabinet with
 the trusted local ML model on `http://127.0.0.1:8000/`. It never trains, downloads,
 contacts Ollama during startup, asks for keys or reads datasets.
@@ -58,7 +60,7 @@ server; the port check is skipped because nothing is bound).
   integrity` with the fix; the runtime check itself does not depend on the model.
 - `GET /health` keeps `application_ready: false` and adds per-component `readiness`:
   storage, local ML model (and load error type), cabinet, Director view; LLM provider
-  is `not_checked_by_health`; `final_evaluation` is false until the registered campaign.
+  is `not_checked_by_health`; `final_evaluation` is a legacy false readiness flag, not a live reader of evaluation reports. The registered local-ML campaign has completed below its target; final release and LLM/hybrid evaluation are not certified. Use the committed campaign report for the measured result.
 
 ## Verification
 

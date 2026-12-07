@@ -17,7 +17,13 @@ from learnloop.domain.contracts import GradingInput
 from learnloop.domain.inputs import GradingTarget, InferenceRecord
 
 DATASETS = ('dev', 'fixture')
-TEST_REGISTRATION_SHA256 = {'a5955196b8df84c6a5860a4f70ee76642dc401f67ac3a197a38f370994697b6a'}  # configs/test_campaign_v1.json
+TEST_REGISTRATION_SHA256 = {
+    'a5955196b8df84c6a5860a4f70ee76642dc401f67ac3a197a38f370994697b6a',  # historical v1
+    '8487ae68d845167d2a2edb5be03ed26e87a008cf38432b907efed03a2b473b43',  # explicitly authorized v8 follow-up
+}
+# Both authorized campaigns (historical v1 and v8 follow-up) are complete.
+# New output directories must not reopen either registration.
+CLOSED_TEST_REGISTRATION_SHA256 = frozenset(TEST_REGISTRATION_SHA256)
 ROOT = Path(__file__).resolve().parents[3]
 DEV_MANIFESTS = ROOT / 'data/manifests/split-v1'
 DEV_LOCAL = ROOT / 'data/local/evaluation/split-v1'
@@ -34,8 +40,13 @@ def load_registration(path: Path | None, manifest_dir: Path = DEV_MANIFESTS) -> 
         raise EvaluationSetError('The frozen test set is closed. A final campaign needs the accepted freeze (P7) '
                                  'and an explicit team authorization (P8); no test inputs or targets were opened.')
     blob = Path(path).read_bytes()
-    if sha256(blob) not in TEST_REGISTRATION_SHA256:
+    registration_hash = sha256(blob)
+    if registration_hash not in TEST_REGISTRATION_SHA256:
         raise EvaluationSetError('Test registration is not one of the authorized, pre-registered campaigns.')
+    if registration_hash in CLOSED_TEST_REGISTRATION_SHA256:
+        raise EvaluationSetError('This test campaign is completed and closed. Read its committed reports; '
+                                 'new output directories do not authorize a rerun. A new question needs '
+                                 'separate authorization and registration. No test inputs or targets were opened.')
     registration = json.loads(blob)
     lock = json.loads((manifest_dir / 'freeze.json').read_bytes())
     if registration['test_manifest_sha256'] != lock['test_manifest_sha256']:
