@@ -1,3 +1,65 @@
+# Demo Day implementation follow-up — 7 December 2026
+
+Added criterion-level warning in the teacher cabinet when two available run
+components supply different valid scores, plus the exact rubric descriptor
+for the suggested score. No evidence quote is invented for local ML, no
+automatic grade decision and no v9 production promotion. Existing v8/v9
+frozen comparison: 19/98 scores differ in the selected AN calibration works.
+Three synthetic fixed inputs were seeded; exact API run verified local ML
+success for typical/hard and manual handoff on missing LLM for failure.
+
+An anchor experiment using three nearest teacher-scored same-assignment AN
+train works produced only 172/428 exact criteria and 50/114 bands on repeatedly
+used dev, below v8 233/428 and 76/114. Rejected. Local LLM is unavailable;
+no LLM anchor experiment was run. No split-v1 test opened.
+
+Created an eight-slide English 16:9 PDF, timed English script and a local
+review archive containing source, frozen test inputs/targets and trusted v8
+pack. A clean extracted copy on the same Linux environment installed fresh
+dependencies and passed `bash scripts/demo_day.sh --check`. 363 Python and
+19 Node frontend tests passed. The review archive is not GitHub Download ZIP;
+no commit or push. Browser-recorded fallback video failed because this
+environment's Chromium wrapper points to a missing binary. No video is
+claimed. No real pilot users, user ratings, quotes or measured savings.
+
+---
+
+# Criterion accuracy follow-up and fresh blind review — 7 December 2026
+
+Experimental prompt/rubric-aware Ridge candidate failed on reused dev
+(210/428 exact criteria versus v8 233/428); rejected. Refitted the previously
+specified `selected_count_hgb` recipe as an unregistered criterion-focused
+candidate on 318 AN train plus 1,827 screened auxiliary works. Predictions
+were frozen before historical grades and independent Luna/Sol/Astra judgments
+were opened on the previously unused 26 AN calibration works (98 criteria).
+Against historical instructor A/B, v8 matched 50/98 and 54/98, candidate
+v9 matched 55/98 and 54/98. Human A/B matched 64/98. Luna/Sol agreed 58/98;
+Astra resolved 40 disputes, but the synthetic panel matched A/B on only
+50/98 and 41/98. No 70% criterion result, no human gold, no production
+promotion, no new split-v1 test reading or scoring. See
+docs/quality_round2_blind_an26.md; the private round archive contains all
+input/prediction/reviewer rows. 363 Python tests passed earlier in this stage.
+No commit or push.
+
+---
+
+# Demo Day quality and release audit — 7 December 2026
+
+On branch codex/demo-day-quality-audit, no commit or push. Checked the team
+handoff against the mandatory Demo Day blocks and repository requirements.
+Added docs/demo_day_quality_decision_20261207.md and clarified the README's
+current-v8 status. Fixed a clean-checkout health test that assumed the model
+registry always existed. Exact CPython 3.12.0 on Linux: 363 Python tests and
+18 Node tests pass; local-ml-v8 package starts with /health model_ready=true.
+No closed-test scoring, new model fitting, LLM generation or human audit occurred.
+Created a local review candidate containing source, trusted v8 pack, 107 frozen
+synthetic test inputs/targets and existing results. It is not the final required
+GitHub Download ZIP. Demo PDF/video, real pilot users/feedback, external rerun
+and human semantic adjudication remain open. Existing self-judge and cross-model
+experiments did not justify promoting an LLM judge or training on silver labels.
+
+---
+
 # Team handoff packaging — 7 December 2026
 
 User authorized current commit/push to main. New contextual DOCX delivered separately, not in Git. Built trusted LearnLoop-local-ml-v8.zip (5,660,364bytes); manifest updated, clean artifact-directory install/reinstall and synthetic inference passed. Default remainsv3; startup explicitly requires --model-id local-ml-v8. Source/aggregate reports are publishable; raw data/model weights/DBs/Word temporary locks excluded. See docs/handoff/START_HERE.md. Runtime reuse on this Mac is verified, a fresh teammate-machine install remains necessary. Both test registrations remain closed.

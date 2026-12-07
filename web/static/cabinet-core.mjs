@@ -38,6 +38,20 @@ export function suggestionGroups(run) {
   }
   return groups;
 }
+// A disagreement only prioritizes human attention; neither model is treated as a judge.
+export function criterionComparisons(run) {
+  const primary = primaryScores(run), flagged = {};
+  if (!run?.primary) return flagged;
+  for (const [mode, component] of Object.entries(run.components ?? {})) {
+    const accepted = component.outcome?.accepted_result;
+    if (accepted?.run_id === run.primary.run_id) continue;
+    for (const item of accepted?.criteria ?? component.valid_parts ?? []) {
+      if (item.score === null || !Number.isInteger(item.score) || !(item.criterion in primary)) continue;
+      if (item.score !== primary[item.criterion]) (flagged[item.criterion] ??= []).push({mode, score:item.score});
+    }
+  }
+  return flagged;
+}
 export function finalizationProblem(criteria, draft, run, confirmed) {
   if (criteria.some(c=>!Number.isInteger(draft.scores[c.criterion]) || draft.scores[c.criterion]<1 || draft.scores[c.criterion]>4)) return 'Выставьте баллы по каждому критерию.';
   if (!draft.feedback.trim()) return 'Напишите собственный feedback.';

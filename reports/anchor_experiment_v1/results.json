@@ -1,0 +1,47 @@
+{
+  "sample": "AN split-v1 reused dev",
+  "train_anchors": 318,
+  "dev_works": 114,
+  "criterion_correct": 172,
+  "criterion_total": 428,
+  "band_correct": 50,
+  "band_total": 114,
+  "by_criterion": {
+    "evidence": [
+      44,
+      114
+    ],
+    "independent_thinking": [
+      9,
+      21
+    ],
+    "language": [
+      12,
+      31
+    ],
+    "position": [
+      43,
+      98
+    ],
+    "reasoning": [
+      47,
+      114
+    ],
+    "structure": [
+      17,
+      50
+    ]
+  },
+  "v8_reused_dev_reference": {
+    "criteria": [
+      233,
+      428
+    ],
+    "bands": [
+      76,
+      114
+    ]
+  },
+  "held_out_test_read": false,
+  "status": "exploratory_not_for_promotion"
+}
