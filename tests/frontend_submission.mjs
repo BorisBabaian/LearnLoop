@@ -16,8 +16,8 @@ test('authoring rejects incomplete or duplicate rubric and blank essays',async()
 });
 
 test('all catalog tasks build inputs without asking for scores or copying labels',async()=>{
- const catalog=JSON.parse(readFileSync(new URL('../web/static/assignment-catalog.json',import.meta.url)));
- assert.equal(catalog.items.length,8);
+ const catalog=JSON.parse(readFileSync(new URL('../web/static/demo-assignment-catalog.json',import.meta.url)));
+ assert.equal(catalog.items.length,1);
  for(const a of catalog.items){
   const {input}=await buildSubmission({...a,submission_id:'Учебная работа',request_id:'catalog-test',text:'😀 Новый ответ\nБез архивных оценок.'});
   assert.equal(input.assignment_id,a.assignment_id);assert.equal(input.prompt,a.prompt);

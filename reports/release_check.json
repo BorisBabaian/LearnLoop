@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-08",
+  "scope": "Public source handoff, no push, no training or closed benchmark scoring",
+  "python_tests": {
+    "passed": 368,
+    "warnings": 3
+  },
+  "frontend_tests": {
+    "passed": 29
+  },
+  "http_scenarios": [
+    {
+      "case": "accept",
+      "model": "local-ml-v8",
+      "status": "passed",
+      "grade_band": "Not yet"
+    },
+    {
+      "case": "correct",
+      "model": "local-ml-v8",
+      "status": "passed",
+      "grade_band": "Not yet"
+    },
+    {
+      "case": "manual_failure",
+      "model": "deliberately-missing-model",
+      "status": "passed",
+      "grade_band": "Pass"
+    }
+  ],
+  "runtime_pack": {
+    "sha256": "22858b42390ceaa7d3824d4478447405cc84f467373074c15c7b09c265c45104",
+    "verified": true,
+    "weights_in_source_archive": false
+  },
+  "synthetic_pilot_v2": "Source hashes and aggregation reproduced in unpacked copy; not real pilot",
+  "copy_validation": {
+    "source": "Git staged tree archive",
+    "environment": "Reused CPython3.12.0 venv via symlink, PYTHONPATH set to extracted src; not clean-machine verification",
+    "private_course_catalog_present": false,
+    "model_transferred_separately": true,
+    "pip_check": "No broken requirements"
+  },
+  "security": {
+    "staged_pattern_findings": 0,
+    "history_blobs_scanned": 661,
+    "history_pattern_findings": 0,
+    "limits": "Pattern scan only. Course materials/per-work records persist in earlier commits; redistribution rights unresolved. No history rewrite."
+  },
+  "limitations": [
+    "Optional Ollama is not live-tested in this cleanup",
+    "Original course catalog and manifests require private authorized transfer; freeze hashes retained publicly",
+    "Historical v8 result reused earlier test split, not independent holdout",
+    "No full fresh installation or public hosting security audit"
+  ]
+}

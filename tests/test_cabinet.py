@@ -52,10 +52,10 @@ def test_catalog_assignments_are_valid_input_templates_only():
     from pathlib import Path
     from learnloop.domain.contracts import GradingInput, text_hash
     from learnloop.catalog_migration import canonical
-    catalog=json.loads(Path('web/static/assignment-catalog.json').read_text())
-    assert catalog['tables']==['assignments','rubrics']
+    catalog=json.loads(Path('web/static/demo-assignment-catalog.json').read_text())
+    assert catalog['provenance'].startswith('Authored demonstration')
     for a in catalog['items']:
         value={k:a[k] for k in ('assignment_id','prompt','rubric_version','criteria')}
         value.update(schema_version='1.0.0',request_id='catalog-check',submission_id='catalog-check',text='New essay',text_hash=text_hash('New essay'),rubric_hash=text_hash(canonical({'rubric_version':a['rubric_version'],'criteria':a['criteria']})))
-        assert GradingInput.model_validate(value).assignment_id.startswith('AN')
+        assert GradingInput.model_validate(value).assignment_id == a['assignment_id']
         assert not {'feedback','rubric_scores','grade_band','student_id'} & a.keys()

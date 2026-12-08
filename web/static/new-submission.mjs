@@ -25,7 +25,7 @@ export function mountSubmissionForm({api,onCreated,canOpen}){
  async function loadCatalog(){
   save.disabled=true;error.textContent='';form.querySelector('.author-retry').hidden=true;
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
-  try{const response=await fetch('/static/assignment-catalog.json',{signal:controller.signal});if(!response.ok)throw Error();const data=await response.json();if(!Array.isArray(data.items)||!data.items.length)throw Error();catalog=data.items;
+  try{let response=await fetch('/static/assignment-catalog.json',{signal:controller.signal});if(response.status===404)response=await fetch('/static/demo-assignment-catalog.json',{signal:controller.signal});if(!response.ok)throw Error();const data=await response.json();if(!Array.isArray(data.items)||!data.items.length)throw Error();catalog=data.items;form.querySelector('.assignment-scope').textContent=data.provenance??'Assignments from your separately supplied course catalog.';
    select.replaceChildren(new Option('Choose an assignment',''),...catalog.map(a=>new Option(a.assignment_id+' — '+a.title,a.assignment_id)));
    select.value=cached?.assignment_id??'';preview();
   }catch{error.textContent='Could not load assignments. Your text is retained. Try loading again.';form.querySelector('.author-retry').hidden=false;}
