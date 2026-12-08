@@ -1,17 +1,37 @@
 # LearnLoop — Case 13, Team 10
 
-**Demo Day review archive (Linux/macOS):** from the unpacked archive run
-`bash scripts/demo_day.sh`. This one command creates the pinned Python 3.12.0
-environment with `uv` if needed, installs requirements, verifies the bundled
-v8 runtime pack and starts the cabinet on `http://127.0.0.1:8000/`.
-`bash scripts/demo_day.sh --check` performs preflight without a server. An
-installed `uv` or an existing `.venv` with exactly Python 3.12.0 and the
-requirements is needed. To seed the three synthetic Demo Day works, run
-`.venv/bin/python scripts/seed_demo_scenarios.py` before the live run. See
-[the presentation script](docs/demo_day_script_en.md). The separate video
-requires a compatible browser recording environment and is not included in
-this source archive. The bundled frozen test inputs/targets document the
-completed registered campaign; rerunning or tuning on them is closed.
+## Current demo setup (8 December)
+
+The repository contains model code in `src/learnloop/models`, **not the trained
+weights**. Obtain `LearnLoop-local-ml-v8.zip` separately from the team and place it
+in the repository root (next to this README), or set `LEARNLOOP_RUNTIME_PACK`.
+The script also supports the team's `dist/` handoff folder when no explicit path is set.
+GitHub Download ZIP alone is not a complete ML runtime distribution.
+
+Expected size: **5,660,364 bytes**. Expected SHA-256:
+`22858b42390ceaa7d3824d4478447405cc84f467373074c15c7b09c265c45104`.
+The installer verifies the archive and every model file against
+`docs/handoff/runtime_model_manifest.json` before trusted loading. No public Release
+asset URL has been verified, so no download URL is claimed or invented.
+
+```bash
+shasum -a 256 LearnLoop-local-ml-v8.zip
+bash scripts/demo_day.sh --check
+bash scripts/demo_day.sh
+```
+
+The launcher uses CPython **3.12.0**, an existing `.venv` or `uv` to set it up,
+installs requirements if needed, and starts local ML on `http://127.0.0.1:8000/`.
+It fails explicitly when the pack is absent. Ollama and API keys are unnecessary.
+A preflight pass on this Mac is not verification on a second clean computer.
+
+Use `.venv/bin/python scripts/seed_demo_scenarios.py` for authored demo inputs.
+Never distribute local SQLite databases, secrets or raw student data as source.
+Closed test results are already recorded, do not rerun scoring for this handoff.
+The final HW6 PDF, matching fallback video and any separately required evaluation
+inputs must be checked as deliverables, not assumed to be bundled in GitHub ZIP.
+See [presentation script](docs/demo_day_script_en.md) and
+[remaining evidence gaps](docs/handoff/FINAL_RECONCILIATION_20261208.md).
 
 **Current decision (7 December):** local-ml-v8 passed the original 66% offline
 screening gate, but 66% is not a business-readiness threshold. Exact criterion

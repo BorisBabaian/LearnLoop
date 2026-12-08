@@ -1,0 +1,29 @@
+{
+  "$id": "urn:learnloop:contracts:1.3.0:AnalysisStart",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "idempotency_key": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "requested_mode": {
+      "default": "local_ml",
+      "enum": [
+        "local_ml",
+        "llm",
+        "hybrid"
+      ],
+      "title": "Requested Mode",
+      "type": "string"
+    }
+  },
+  "required": [
+    "idempotency_key"
+  ],
+  "title": "AnalysisStart",
+  "type": "object"
+}

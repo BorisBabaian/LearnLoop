@@ -22,8 +22,8 @@ test('frontend uses documented backend paths and preserves operation keys', asyn
     ['GET','/api/submissions/sub/history'],['GET','/api/analytics/summary'],['GET','/api/reviews/review/reference']
   ]);
   assert.equal(calls[3].body,calls[4].body);
-  assert.throws(()=>api.startRun('sub',{}),/ключ/);
-  assert.throws(()=>api.finalize('review',{}),/ключ/);
+  assert.throws(()=>api.startRun('sub',{}),/key/);
+  assert.throws(()=>api.finalize('review',{}),/key/);
 });
 
 test('client surfaces safe error and renders text without HTML execution', async () => {
@@ -39,7 +39,7 @@ test('a hung request hits the deadline; writes report an unknown outcome, reads 
     init.signal.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError'))));
   const api = new LearnLoopAPI(hang, {timeoutMs: 20});
   await assert.rejects(api.saveDraft('r', {expected_revision: 1}),
-    e => e.code === 'timeout' && e.uncertain === true && e.status === 0 && /Исход действия неизвестен/.test(e.message));
+    e => e.code === 'timeout' && e.uncertain === true && e.status === 0 && /outcome is unknown/.test(e.message));
   await assert.rejects(api.getRun('run'), e => e.code === 'timeout' && e.uncertain === false);
 });
 
@@ -53,6 +53,6 @@ test('the deadline also covers a response body that never finishes', async () =>
 test('a dropped connection is a network error with the same retry guidance', async () => {
   const api = new LearnLoopAPI(async () => { throw new TypeError('Failed to fetch'); });
   await assert.rejects(api.finalize('r', {idempotency_key: 'k', expected_revision: 2, human_feedback_confirmed: true}),
-    e => e.code === 'network' && e.uncertain === true && /тот же ключ/.test(e.message));
+    e => e.code === 'network' && e.uncertain === true && /same action/.test(e.message));
   await assert.rejects(api.listSubmissions(), e => e.code === 'network' && e.uncertain === false);
 });

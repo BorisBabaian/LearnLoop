@@ -1,90 +1,40 @@
-// Director view: renders GET /api/analytics/summary with text nodes only.
+import {reviewerName} from './reviewers.mjs';
 import {LearnLoopAPI} from './api.mjs';
-import {NO_DATA, ratio, median, sumCounts, runRows, criterionRows, sessionCounts, feeView} from './director-core.mjs';
-
-const api = new LearnLoopAPI();
-const $ = id => document.getElementById(id);
-let lastGenerated = null; // Time of the snapshot currently on screen.
-const text = (id, value) => { $(id).textContent = String(value ?? ''); };
-const cell = (value, className) => { const td = document.createElement('td'); td.textContent = String(value); if (className) td.className = className; return td; };
-
-function notice(message, error = false) {
-  $('notice').hidden = !message; $('notice').textContent = message ?? ''; $('notice').className = error ? 'error' : '';
+import {ratio,median,criterionRows} from './director-core.mjs';
+import {criterionLabel} from './labels.mjs';
+const api=new LearnLoopAPI(),$=id=>document.getElementById(id);
+const text=(id,value)=>{$(id).textContent=String(value);};
+const formatValue=value=>value;
+let loading=false;
+function render(s){
+ text('snapshot',`Updated: ${new Date(s.generated_at).toLocaleString('en-GB')}`);
+ const selected=$('reviewer-filter').value;
+ $('reviewer-filter').replaceChildren(new Option('All reviewers',''),...s.reviewers.map(r=>new Option(reviewerName(r),r)));
+ $('reviewer-filter').value=selected;
+ text('works',s.works);text('sessions',s.sessions);text('session-detail',`Drafts: ${s.drafts}, finalized: ${s.finalized}`);
+ const rate=ratio(s.corrected,s.comparable);text('rate',formatValue(rate.text));text('rate-detail',`${rate.fraction} comparable reviews corrected`);
+ const time=median(s.review_elapsed_seconds);text('elapsed',formatValue(time.text));text('elapsed-detail',`Finalized reviews: ${time.n}`);
+ text('manual-note',`Without a complete suggestion: ${s.manual}, excluded from the correction rate.`);
+ const body=$('criteria-body');body.replaceChildren();
+ for(const row of criterionRows(s.criteria)){
+  const tr=document.createElement('tr');
+  for(const [i,value] of [criterionLabel(row.name),row.fraction,formatValue(row.text)].entries()){
+   const td=document.createElement(i===0?'th':'td');if(i===0)td.scope='row';else td.className='num';td.textContent=value;tr.append(td);
+  }body.append(tr);
+ }
+ if(!body.childElementCount){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=3;td.textContent='No finalized reviews with a suggestion to compare yet.';tr.append(td);body.append(tr);}
 }
-
-function emptyRow(body, columns, message) {
-  const tr = document.createElement('tr'); const td = cell(message, 'empty-cell'); td.colSpan = columns;
-  tr.append(td); body.replaceChildren(tr);
+async function load(){
+ if(loading)return;
+ const from=$('date-from').value,to=$('date-to').value;
+ if(from&&to&&from>to){$('notice').hidden=false;text('notice','The start date must not be later than the end date.');return;}
+ loading=true;$('notice').hidden=true;
+ for(const input of $('filters').elements)input.disabled=true;
+ const query=new URLSearchParams();if(from)query.set('date_from',from);if(to)query.set('date_to',to);if($('reviewer-filter').value)query.set('reviewer',$('reviewer-filter').value);
+ try{render(await api.request('/analytics/reviews?'+query));}
+ catch(e){$('notice').hidden=false;text('notice','Could not refresh the summary. '+e.message);text('snapshot','Refresh failed. Displayed figures may belong to previous filters.');}
+ finally{loading=false;for(const input of $('filters').elements)input.disabled=false;}
 }
-
-function renderRuns(summary) {
-  const rows = runRows(summary.runs_by_mode_and_state);
-  const body = $('runs-body');
-  text('runs-total', `${sumCounts(summary.runs_by_mode_and_state)} runs`);
-  if (!rows.length) return emptyRow(body, 4, 'No analysis runs yet.');
-  body.replaceChildren(...rows.map(row => {
-    const tr = document.createElement('tr');
-    tr.append(cell(row.requested), cell(row.effective, row.changed ? 'changed' : ''), cell(row.state), cell(row.count, 'num'));
-    return tr;
-  }));
-}
-
-function renderCorrections(summary) {
-  text('f-finalized', summary.finalized_reviews);
-  text('f-comparable', summary.comparable_reviews);
-  text('f-noprimary', summary.finalized_without_primary ?? NO_DATA);
-  text('f-corrected', summary.corrected_reviews);
-  const legacy = summary.legacy_sessions_excluded_from_comparison;
-  const placeholders = summary.legacy_empty_placeholders ?? 0;
-  text('f-legacy', placeholders ? `${legacy} (plus ${placeholders} empty placeholder${placeholders === 1 ? '' : 's'}, not human work)` : legacy);
-  const rows = criterionRows(summary.criterion_corrections);
-  const body = $('criteria-body');
-  if (!rows.length) return emptyRow(body, 4, 'No comparable finalized reviews yet.');
-  body.replaceChildren(...rows.map(row => {
-    const tr = document.createElement('tr');
-    const th = document.createElement('th'); th.scope = 'row'; th.textContent = row.name;
-    const barCell = cell('', 'bar-col'); const track = document.createElement('div'); track.className = 'bar';
-    const fill = document.createElement('div'); fill.className = 'bar-fill';
-    fill.style.width = `${Math.round((row.share ?? 0) * 100)}%`; // CSSOM, not an inline style attribute.
-    track.setAttribute('aria-hidden', 'true'); track.append(fill); barCell.append(track);
-    tr.append(th, cell(row.fraction, 'num'), cell(row.text, 'num'), barCell);
-    return tr;
-  }));
-}
-
-function render(summary) {
-  const generated = summary.generated_at ? new Date(summary.generated_at).toLocaleString('en-GB') : 'unknown time';
-  text('snapshot', `Snapshot of the current database · generated ${generated}`);
-  lastGenerated = generated;
-  text('t-submissions', summary.submissions);
-  text('t-runs', sumCounts(summary.runs_by_mode_and_state));
-  const sessions = sessionCounts(summary);
-  text('t-sessions', sessions.draft + sessions.finalized + sessions.other.reduce((n, [, c]) => n + c, 0));
-  text('t-sessions-sub', `${sessions.draft} draft · ${sessions.finalized} finalized` +
-    sessions.other.map(([k, c]) => ` · ${c} ${k}`).join(''));
-  const rate = ratio(summary.corrected_reviews, summary.comparable_reviews);
-  text('t-rate', rate.text);
-  text('t-rate-sub', `${rate.fraction} comparable finalized reviews corrected`);
-  renderRuns(summary);
-  renderCorrections(summary);
-  const review = median(summary.review_elapsed_seconds), inference = median(summary.inference_elapsed_seconds);
-  text('time-review', `${review.text} (n = ${review.n} finalized reviews)`);
-  text('time-inference', `${inference.text} (n = ${inference.n} completed runs)`);
-  if (summary.review_elapsed_seconds?.definition) text('time-definition',
-    `Review elapsed: ${summary.review_elapsed_seconds.definition}. Inference time is measured separately per run; neither is evidence of time saved.`);
-  const fee = feeView(summary.provider_model_fee_usd);
-  text('fee-headline', fee.headline); text('fee-note', fee.note);
-  text('fee-attempts', fee.attempts); text('fee-known', `${fee.known} / ${fee.unknown}`);
-  text('fee-subtotal', fee.subtotal); text('fee-retries', fee.retries); text('fee-rejected', fee.rejected);
-  text('fee-codes', fee.codes.length ? fee.codes.join(', ') : 'None');
-}
-
-async function load() {
-  const button = $('refresh'); button.disabled = true; notice('');
-  try { render(await api.summary()); }
-  catch (error) { notice(`Could not load the summary: ${error.message}`, true); text('snapshot', lastGenerated ? `Refresh failed · still showing the snapshot generated ${lastGenerated}` : 'Summary unavailable.'); }
-  finally { button.disabled = false; }
-}
-
-$('refresh').addEventListener('click', load);
+$('filters').onsubmit=e=>{e.preventDefault();load();};
+$('reset-filters').onclick=()=>{$('filters').reset();load();};
 load();

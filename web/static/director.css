@@ -34,3 +34,7 @@ td.changed{color:#8a5a00;font-weight:600}
 @media(max-width:650px){.tiles{gap:10px}.tile{padding:14px}.tile-value{font-size:1.6rem}
  .director h1{font-size:1.4rem}.work-heading{flex-direction:row;align-items:start}.card-note,.facts,.table-wrap,.subhead,.fee-headline{padding-left:16px;padding-right:16px}
  .facts div{flex-direction:column;gap:2px}.facts dd{text-align:left}.bar-col{display:none}}
+.director-filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px}
+.director-filters label{margin:0;flex:1 1 160px}
+.director-filters input,.director-filters select{display:block;margin-top:6px}
+@media(max-width:650px){body>.topbar{height:auto;min-height:60px;flex-wrap:wrap;padding:10px 14px;gap:8px 12px}.director-filters input{min-width:0}.director-filters label{min-width:0}}

@@ -2,7 +2,7 @@ Current frontend: the connected teacher cabinet is implemented; see
 [teacher_cabinet.md](teacher_cabinet.md). The storage-stage notes below preserve the
 scope and checks at that stage; API paths/semantics remain unchanged.
 
-# Storage and frontend API — schema 6 / workflow contract 1.2.0
+# Storage and frontend API — schema 7 / workflow contract 1.3.0
 
 Implemented locally on 2026-12-06. Owner C maintains storage/API; owner D uses
 `web/static/api.mjs` for the forthcoming teacher/director UI. The client paths and
@@ -11,16 +11,16 @@ or a claim that other team members have approved a design.
 
 ## Migration and ownership
 
-`ReviewStore.initialize` upgrades schema 0–5 to 6. `PRAGMA user_version` and
+`ReviewStore.initialize` upgrades schema 0–6 to 7. `PRAGMA user_version` and
 `schema_migrations` record version, previous version, timestamp, DDL checksum and
 backup filename. A newer unknown version is rejected without downgrade.
 A process lock serializes migration; SQLite `BEGIN IMMEDIATE` covers DDL, backfill,
 integrity/foreign-key checks and version update. No `executescript` implicit commit
-is used. A failure rolls back the transaction; no tables/records are dropped.
+is used. A failure rolls back the transaction; all user records are retained. Version 7 transactionally rebuilds review_sessions to remove the mandatory-run constraint.
 
 Before upgrading an existing database, SQLite's backup API creates a consistent
 private copy in its sibling `backups/` directory (file mode 0600). Backup names are
-unique. Existing v6 startup verifies the DDL checksum and does not create another
+unique. Existing v7 startup verifies the DDL checksum and does not create another
 backup. Stop the old API before upgrading; this is a one-worker local application.
 The migration lock currently uses POSIX `fcntl`; Windows support is not verified.
 Backups contain private texts/audits, remain local and must not enter Git. This is
@@ -43,7 +43,7 @@ manual review as before; it never replays a provider call automatically.
 | validation_runs / provider_attempts | Private raw/wire response, accepted result separately, validation issues, model/prompt versions, provider metadata, usage/cost and each attempt's times |
 | criterion_suggestions | Immutable per-criterion projection with component/audit/run links and accepted-response flag; independently valid parts of rejected replies stay marked rejected |
 | evidence_spans | Exact quote plus every occurrence's Python-code-point start/end, quote/occurrence index |
-| review_sessions | Reviewer pseudonym, concrete run link for native sessions, immutable identity, draft/finalized state and revision head |
+| review_sessions | Reviewer pseudonym, concrete run link for assisted sessions, null for independent manual sessions, immutable identity, draft/finalized state and revision head |
 | review_revisions | Append-only scores, own feedback, correction reasons, time, final band and comparison snapshot |
 | events | Append-only submission, run lifecycle, review and reference-access events; no archive labels |
 | idempotency_receipts | Stable operation/body hash and committed resource/revision |
@@ -68,7 +68,7 @@ All paths below are relative to the local API. JSON Schema write contracts are i
 | GET /api/submissions/{submission_id} | Saved allowed input and provenance |
 | POST /api/submissions/{submission_id}/runs | `AnalysisStart`: idempotency_key, requested_mode → run (202 pending, 200 terminal) |
 | GET /api/runs/{run_id} | State, primary/comparison/valid parts, warnings, modes, hashes/versions, safe attempt metadata and usage |
-| POST /api/submissions/{submission_id}/reviews | `ReviewStart`: idempotency_key, reviewer_pseudonym, run_id → session revision 0 (201) |
+| POST /api/submissions/{submission_id}/reviews | `ReviewStart`: idempotency_key, reviewer_pseudonym, optional run_id (null/omitted = manual without inference) → session revision 0 (201) |
 | GET /api/reviews/{review_id} | Current draft/finalized session and revision |
 | PUT /api/reviews/{review_id}/draft | `ReviewDraft`: expected_revision, scores, feedback, correction_reasons → next draft revision |
 | POST /api/reviews/{review_id}/finalize | `ReviewFinalize`: expected_revision, idempotency_key, human_feedback_confirmed=true → final revision |
@@ -198,3 +198,11 @@ python -m uvicorn learnloop.api:create_app --factory --host 127.0.0.1 --port 800
 The live probe deliberately refuses to overwrite an existing report/database. Its
 saved synthetic records are isolated from the default application database. No
 commits, push, retraining, prompt changes or model downloads belong to this stage.
+
+## Independent manual review (2026-12-08)
+
+Workflow contract 1.3.0 adds nullable/optional `ReviewStart.run_id`; existing 1.2.0 schemas remain immutable. A missing run does not create inference records or call either model. A supplied unknown run is still rejected. Manual sessions use normal revision/idempotency/feedback validation. Their comparison snapshot has available=false and null model modes; they count as finalized reviews, never as AI comparisons. The browser does not attach an earlier model run when reopening a manual session.
+
+Catalog filtering: GET /api/submissions accepts optional status=pending|draft|finalized and search (literal, case-insensitive Unicode substring of source ID). Filters apply before pagination, total is filtered. review_status is the latest native review status by created_at/review_id, or pending without a native session. Inference alone does not finalize work.
+
+Director review aggregates: GET /api/analytics/reviews supports optional date_from/date_to (inclusive ISO dates in UTC, latest saved revision timestamp) and reviewer pseudonym. Invalid reversed range returns422. One latest revision per native review session, manual finalized reviews are outside correction denominator. Returns aggregate works/sessions/drafts/finalized/comparable/corrected/manual, review-duration median and criterion counts, plus reviewer options. No labels or feedback.

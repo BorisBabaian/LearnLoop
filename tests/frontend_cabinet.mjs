@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {evidenceSegments,displayEscaped,finalizationProblem,suggestionGroups,criterionComparisons} from '../web/static/cabinet-core.mjs';
+import {canAcceptAll,evidenceSegments,displayEscaped,finalizationProblem,suggestionGroups,criterionComparisons} from '../web/static/cabinet-core.mjs';
 
 test('Python offsets preserve emoji, Cyrillic, newlines and repeated quotes safely',()=>{
  const text='😀 «Довод»\n«Довод» <script>bad()</script>';
@@ -14,19 +14,19 @@ test('Python offsets preserve emoji, Cyrillic, newlines and repeated quotes safe
 test('Finalization guard requires complete human decision and correction reasons, manual mode works',()=>{
  const criteria=[{criterion:'a'},{criterion:'b'}],draft={scores:{a:2,b:3},feedback:'Human feedback',correction_reasons:{}};
  const run={primary:{criteria:[{criterion:'a',score:3},{criterion:'b',score:3}]}};
- assert.match(finalizationProblem(criteria,draft,run,true),/причины/);
+ assert.match(finalizationProblem(criteria,draft,run,true),/Explain/);
  assert.equal(finalizationProblem(criteria,{...draft,correction_reasons:{a:'My reason'}},run,true),null);
  assert.equal(finalizationProblem(criteria,draft,{primary:null},true),null);
- assert.match(finalizationProblem(criteria,{...draft,scores:{a:2}},null,true),/каждому/);
+ assert.match(finalizationProblem(criteria,{...draft,scores:{a:2}},null,true),/every criterion/);
  assert.match(finalizationProblem(criteria,{...draft,feedback:' '},null,true),/feedback/);
- assert.match(finalizationProblem(criteria,draft,null,false),/Подтвердите/);
- assert.match(finalizationProblem(criteria,{...draft,scores:{a:true,b:3}},null,true),/каждому/);
+ assert.match(finalizationProblem(criteria,draft,null,false),/Confirm/);
+ assert.match(finalizationProblem(criteria,{...draft,scores:{a:true,b:3}},null,true),/every criterion/);
 });
 test('Separate partial parts have no invented overall category and no duplicate primary',()=>{
  const primary={run_id:'r',criteria:[{criterion:'a',score:2}],grade_band:'Pass'};
  const groups=suggestionGroups({primary,components:{local_ml:{outcome:{accepted_result:primary}},llm:{outcome:{accepted_result:null},valid_parts:[{criterion:'b',score:3}]}}});
  assert.equal(groups.length,2);assert.equal(groups[0].grade,'Pass');assert.equal(groups[1].grade,null);
- assert.match(groups[1].title,/только проверенные части/);
+ assert.match(groups[1].title,/validated parts only/);
  const manual=suggestionGroups({primary:null,components:{llm:{outcome:{accepted_result:null},valid_parts:[{criterion:'b',score:3}]}}});
  assert.equal(manual.length,1);assert.equal(manual[0].grade,null);
 });
@@ -58,4 +58,13 @@ test('a lost save response is accepted only for the exact next revision and cont
 });
 test('status polling backs off after failures and never stops',()=>{
  assert.deepEqual([0,1,2,3,4,10].map(pollDelay),[1200,2000,4000,8000,15000,15000]);
+});
+
+test('accept all requires a successful complete set of valid scores',()=>{
+ const criteria=[{criterion:'a'},{criterion:'b'}];
+ const run={state:'succeeded',primary:{grade_band:'Pass',criteria:[{criterion:'a',score:2},{criterion:'b',score:3}]}};
+ assert.equal(canAcceptAll(run,criteria),true);
+ for(const scores of [[{criterion:'a',score:2}], [{criterion:'a',score:2},{criterion:'a',score:3}], [{criterion:'a',score:null},{criterion:'b',score:3}], [{criterion:'a',score:true},{criterion:'b',score:3}]])assert.equal(canAcceptAll({...run,primary:{...run.primary,criteria:scores}},criteria),false);
+ assert.equal(canAcceptAll({...run,state:'needs_manual_review'},criteria),false);
+ assert.equal(canAcceptAll(null,criteria),false);
 });

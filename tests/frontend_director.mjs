@@ -60,5 +60,5 @@ test('Director script renders text only and never requests labels, feedback or r
   const script = readFileSync(new URL('../web/static/director.mjs', import.meta.url), 'utf8');
   assert.equal(/innerHTML|insertAdjacentHTML|outerHTML/.test(script), false);
   assert.equal(/\.reference\(|reviewHistory|getReview|raw_response|feedback/.test(script), false);
-  assert.match(script, /api\.summary\(\)/);
+  assert.match(script, /analytics\/reviews/);
 });

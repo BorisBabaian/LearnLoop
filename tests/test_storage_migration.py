@@ -56,7 +56,7 @@ def test_v5_backup_backfill_and_restart_preserve_every_old_record(tmp_path):
     assert len(backup) == 1 and contents(backup[0]) == before
     assert backup[0].stat().st_mode & 0o777 == 0o600
     with store.connect() as db:
-        assert db.execute('PRAGMA user_version').fetchone()[0] == 6
+        assert db.execute('PRAGMA user_version').fetchone()[0] == 7
         assert db.execute('PRAGMA quick_check').fetchone()[0] == 'ok'
         assert not db.execute('PRAGMA foreign_key_check').fetchall()
         assert db.execute('SELECT COUNT(*) FROM submissions').fetchone()[0] == 1

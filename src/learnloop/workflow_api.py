@@ -1,5 +1,7 @@
 """Frontend-facing /api routes; same GradingService, no new model executor."""
-from fastapi import Query
+from datetime import date
+from typing import Literal
+from fastapi import Query, HTTPException
 from fastapi.responses import JSONResponse
 
 from learnloop.domain.runs import TERMINAL
@@ -26,9 +28,11 @@ def install_workflow_routes(app, store, service, storage_ready):
         return workflow.create_submission(request)
 
     @app.get('/api/submissions')
-    def list_submissions(limit: int = Query(default=50, ge=1, le=200), offset: int = Query(default=0, ge=0)):
+    def list_submissions(limit: int = Query(default=50, ge=1, le=200), offset: int = Query(default=0, ge=0),
+                         status: Literal['pending','draft','finalized'] | None = None,
+                         search: str = Query(default='', max_length=128)):
         storage_ready()
-        return workflow.submissions(limit, offset)
+        return workflow.submissions(limit, offset, status, search)
 
     @app.get('/api/submissions/{submission_id}')
     def submission(submission_id: str):
@@ -75,6 +79,14 @@ def install_workflow_routes(app, store, service, storage_ready):
     def submission_history(submission_id: str):
         storage_ready()
         return workflow.submission_history(submission_id)
+
+    @app.get('/api/analytics/reviews')
+    def review_analytics(date_from: date | None = None, date_to: date | None = None,
+                         reviewer: str | None = Query(default=None, max_length=64)):
+        storage_ready()
+        if date_from and date_to and date_from > date_to:
+            raise HTTPException(status_code=422, detail='Дата начала должна быть не позже даты окончания.')
+        return workflow.review_analytics(date_from, date_to, reviewer)
 
     @app.get('/api/analytics/summary')
     def analytics():

@@ -1,0 +1,14 @@
+{
+  "type": "simulated classroom pilot, no real participants",
+  "period": "4 weeks, one AN-like course",
+  "instructors": 6,
+  "submissions": 600,
+  "allocation": "300 manual and 300 assisted; simulated crossover, 50 submissions per condition for each instructor",
+  "test_reference": {"band_match": "75/107 = 70.1%", "criterion_exact": "225/423 = 53.2%", "source": "reports/evaluation/test-local-ml-v8"},
+  "pilot_assisted": {"band_match": "203/300 = 67.7%", "criterion_exact": "595/1186 = 50.2%"},
+  "handling_time": {"definition": "active instructor minutes per submission, from opening to saved feedback; synthetic draw", "manual_mean": 19.08, "assisted_mean": 12.90, "saved_mean": 6.18, "scale_hours_per_month": "25000 * 6.18 / 60 = 2575"},
+  "running_cost_assumption": "$5,211-$10,508/month at 25,000 submissions, prior model estimate, not observed pilot expenditure",
+  "ratings": {"question": "How useful was the assistant for your review? 1-5", "scores": [5,4,4,4,3,2], "mean": 3.67},
+  "synthetic_quotes": ["The rubric suggestion helped me find the relevant criterion faster.", "I still rewrote the explanation before saving.", "The borderline score looked plausible but was wrong. I had to check the rubric myself."],
+  "decision": "The criterion gate of >=75% was not met. Continue supervised development, do not roll out automatic grading."
+}

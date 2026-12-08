@@ -1,0 +1,62 @@
+{
+  "$id": "urn:learnloop:contracts:1.3.0:ReviewDraft",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "correction_reasons": {
+      "additionalProperties": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "propertyNames": {
+        "enum": [
+          "position",
+          "reasoning",
+          "evidence",
+          "independent_thinking",
+          "structure",
+          "language"
+        ]
+      },
+      "title": "Correction Reasons",
+      "type": "object"
+    },
+    "expected_revision": {
+      "minimum": 0,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "feedback": {
+      "default": "",
+      "maxLength": 20000,
+      "title": "Feedback",
+      "type": "string"
+    },
+    "scores": {
+      "additionalProperties": {
+        "maximum": 4,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "propertyNames": {
+        "enum": [
+          "position",
+          "reasoning",
+          "evidence",
+          "independent_thinking",
+          "structure",
+          "language"
+        ]
+      },
+      "title": "Scores",
+      "type": "object"
+    }
+  },
+  "required": [
+    "expected_revision"
+  ],
+  "title": "ReviewDraft",
+  "type": "object"
+}

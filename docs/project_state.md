@@ -1,3 +1,109 @@
+## Supplied synthetic pilot v2 verified (2026-12-08)
+
+Received source CSV/JSON, preserved byte-for-byte in reports/pilot_simulation_v2 with SHA-256. Added scripts/verify_pilot_v2.py checking unique IDs, modes, per-instructor allocation, positive finite time, score flag ranges and rating bounds. Aggregates confirm203/300 band,595/1186 criterion,6.18min difference,2575h conditional capacity,ratings22/6. Date period is assumption; source contains no label pairs or generator seed. No invented rows or real pilot claims. Historical v1 unchanged. Nine-slide script corrected for English buttons, local-ML failure, current-mode $5,100–10,300 and feedback authorship. PPTX/PDF correction prepared outside Git. No commits/push or test scoring.
+
+## Final handoff verification, pilot inputs missing (2026-12-08)
+
+Verified newly supplied v8 ZIP SHA-256 and size, copied to ignored root without publishing. README separates source/weights and local-ML/hybrid cost scope. Launcher explicitly rejects missing pack before setup and respects explicit paths. Preflight passed with a temporary DB. Live HTTP acceptance, score correction and unavailable-model manual finalization passed on synthetic inputs in temporary databases (reports/handoff_v8/final_workflow_check_20261208.json). Reproduce from repository root with `.venv/bin/python scripts/check_final_handoff.py`. This verifies workflow only, not model accuracy or second-machine installation.
+
+Nine-slide speaking script updated as DRAFT, old script retained. Source CSV/JSON for 203/300, 19.08/12.90 and six ratings remain absent. No fabricated rows, no v2 results claimed, historical v1 preserved. Supplied PPTX/PDF unchanged pending evidence. See docs/handoff/FINAL_RECONCILIATION_20261208.md. No closed-test scoring, commit, push or Release publication. Existing latest UI working tree preserved.
+
+## Accept-all easy review flow (2026-12-08)
+
+Added primary Accept all scores & add feedback action, secondary Adjust scores and subdued manual review link. Acceptance requires a succeeded run with a complete unique set of integer scores 1–4 and an overall grade. It creates a native review linked to the run, copies suggestions, saves a draft and focuses feedback. Human feedback and explicit confirmation still required for finalization, no student delivery. Existing correction flow preserved.
+
+29 frontend and 4 cabinet Python tests passed. Browser verified acceptance on Student b: 4/3/2/4 saved at revision1, feedback focused, confirmation unchecked and review left as draft for the user. No new model run, test-set access, commit or push.
+
+## English UI and named demo reviewers (2026-12-08)
+
+All application interface text is now English, including forms, history, Director analytics, availability notices and safe API error messages. Stored student responses, titles, rubric snapshots and human feedback remain unchanged. Browser-native date-picker language follows browser settings.
+
+New reviews offer Alex Morgan, Jamie Parker and Sam Taylor, explicitly fictional demo identities, not authentication or evidence of independent human reviewers. The selected ID is persisted in the review. Historical technical IDs receive readable display aliases without rewriting audit records. This supersedes the earlier hidden local_teacher default.
+
+Verification: 28 frontend tests and 4 cabinet Python tests passed. Browser verified English Instructor/Director pages, historical reviewer labels, selection of Jamie Parker on a synthetic QA work and persistence after reload. Isolated temporary database/server on8017 with absent model showed the English unavailable notice, disabled automatic grading and available manual review. Temporary server stopped, main8014 retained. No model scoring, test-set access, commit or push.
+
+## UI simplification — no pseudonym, centered work picker (2026-12-08)
+
+Removed reviewer input and synthetic-example button from teacher UI. New sessions use explicit local_teacher identity for the single-operator demo, not authentication or a claim of distinct human reviewers. Existing audit records unchanged. Teacher history hides technical reviewer identifiers, Director labels local_teacher as Преподаватель.
+
+Status selection now opens a large centered dialog with category buttons, search, paginated results and direct work opening. Existing draft protection applies. Browser verified empty draft filter, pending work selection, manual session creation without pseudonym, new draft in dialog and 390px no-overflow. 27 JS tests pass, syntax/diff checks pass. No scoring/test-set access or push.
+
+## Add-work correction — real assignment catalog (2026-12-08)
+
+Replaced rubric-authoring form with three inputs: choose assignment, work title, student text. Eight AN assignments exported using shared safe ZIP loader with only_tables=(assignments,rubrics), no submissions, scores or test exports read. Catalog preserves prompts/descriptors and archive hash, distributable with UI without private dataset. Rubric/input hashes still generated through existing builder and validated by server. Draft persistence and frozen uncertain-write retry retained in new form storage.
+
+Browser: created synthetic AN1 work without grades, then real local ML returned four applicable criteria using the dataset rubric. Four cabinet Python and three authoring JS tests passed (including all eight templates). Model quality not measured by this smoke test. No test-set scoring or push. Existing handoff archive refreshed with these files.
+
+## Handoff and error rehearsal (2026-12-08)
+
+Added current UI handoff/rehearsal instructions. Demo wrapper finds v8 pack in project root or dist, seed script accepts explicit --db. v8 runtime pack preflight passed. Live isolated server on8016 with deliberately absent ML: scoring disabled with readable notice → manual 2/2/2 → feedback → save → reload → finalize Pass. Separate temporary DB only, QA server stopped, main8014 retained. No test-set scoring or push. Fresh source-only handoff archive excludes data, artifacts, databases and secrets, model pack transferred separately. Second-machine installation and video remain unverified.
+
+## Director UI and regression verification (2026-12-08)
+
+Replaced technical Director screen with Russian review-focused dashboard. Added validated date range and reviewer filters through /api/analytics/reviews, inclusive UTC dates of last saved review version. Per-session denominators preserved, no source text or feedback returned. Existing technical summary endpoint retained. Fixed 390px navigation overflow.
+
+104 targeted Python and 26 Node tests passed. Browser: ML on synthetic example → draft → reload → finalize → filtered Director 0/1 corrected → return to same review, manual-filter empty denominator and invalid dates checked. No test-set scoring/training or push. Detailed checks and remaining delivery gaps: docs/ui_release_check_20261208.md. Economics/script exist, presentation artifact and fallback video not found in current tree. Updated stale demo instructions for ML-only interface.
+
+## UI step 9 — human review version differences (2026-12-08)
+
+History now shows newest revisions first, compares each with the preceding persisted revision of the same review, and displays before/after scores, correction reasons, feedback and status. First revision has no invented previous score. Full snapshots remain expandable. Last analysis only still applies. Source values unchanged, rendered through safe text nodes.
+
+26 Node tests passed including removed scores/reasons, cleared feedback, unchanged and finalization-only revisions. Browser verified revision1 score/reason/feedback additions and revision2 draft→finalized transition. No model run, test-set access, commit or push. Next UI step: Director analytics, translated and simplified with useful filters.
+
+## UI step 8 — catalog status and filters (2026-12-08)
+
+Added All/Pending/Draft/Finalized filter and per-work badges from latest native review. Server-side filters and Unicode casefold search run before pagination, filtered total displayed. Frontend debounces search and rejects stale overlapping responses. Filters do not replace the currently open review or unsaved input. 22 workflow Python and 24 Node tests pass. Browser verified finalized work, empty draft filter and uppercase Cyrillic search. Local server restarted with same DB on8014. No test-set scoring or push. Next: readable review change history.
+
+## UI step 6 — single-model readiness (2026-12-08)
+
+Teacher cabinet checks existing /health component fields before enabling analysis and before submitting it. Model availability and storage availability are distinct, legacy application_ready=false is not treated as failure. Missing model offers manual review, network/storage trouble warns to retain unsaved input, retry button rechecks availability. Requests time out after 5 seconds. Existing queued/running lifecycle remains visible, known timeout warnings receive readable guidance. No new model execution or backend routes.
+
+24 Node tests pass including unavailable model, storage failure, malformed health response and network timeout. Browser confirmed ready message, enabled analysis and hidden retry on real local server. No test-set scoring or push. Next UI step: catalog status/filter improvements (empty evidence UI already handled).
+
+## UI step 5 — Russian teacher labels (2026-12-08)
+
+Teacher navigation, feedback labels, grade categories and review history statuses now use Russian display labels. Revision wording simplified to version. API values unchanged, source rubric/task text not translated. Shared navigation renamed in Director too, Director analytics translation remains for its own step. 22 Node tests passed after updating expected translated validation text. Browser verified navigation, feedback label and finalized grade. No scoring or push. Next: adapt provider-availability step to the single-ML UI (model readiness/errors), then catalog/history and Director improvements.
+
+## Quote highlight interaction (2026-12-08)
+
+Removed clear-highlight button. Evidence quote/criterion controls toggle exact-source highlighting, repeat click clears it, another quote replaces it. Active controls expose aria-pressed. Empty evidence renders a non-clickable criterion name, hidden highlight hint. Source offset validation remains unchanged. 22 Node tests pass, syntax/diff checks pass. Browser confirmed removed button and hidden empty hint on current ML work. Live quote toggle not exercised with current ML, which provides no evidence. No generated quotes, scoring or push.
+
+## Display cleanup for existing works (2026-12-08)
+
+User requested removal of emoji and semicolons also in historical work display. Teacher text nodes now apply presentation-only cleanup (emoji removed, semicolons displayed as commas). Stored text/hashes and evidence matching remain on exact originals, segmentation occurs before display cleanup. Browser verified historical synthetic-example-001. Added passing source-offset/display regression. Displayed quotes therefore have normalized typography rather than byte-identical source rendering. No scoring or push.
+
+## Navigation fix — restore active teacher review (2026-12-08)
+
+Root navigation now restores the last successfully opened submission/review/run from tab-scoped sessionStorage. Explicit deep links take priority. Missing saved records clear the stale pointer with a readable notice. Existing unsaved-draft recovery remains in place. Browser round-trip Instructor → Director → Instructor returned the exact same review ID and saved decision. 21 Node checks passed. No dataset scoring or push.
+
+## UI simplification — single scoring action (2026-12-08)
+
+Teacher cabinet now requests only local_ml through «Получить оценку». Removed mode picker, technical mode/run IDs, run counts and diagnostics from teacher display. History lists only the latest analysis, retaining human decision history and full backend audit. UI punctuation uses commas. A new synthetic-example-002 removes the emoji and semicolon with a recomputed text hash, existing immutable works are not rewritten.
+
+Browser verified new ML request succeeds on a synthetic work and history shows just its latest analysis. 21 Node tests passed before fixture cleanup. No held-out scoring or push.
+
+## UI step 4 — criterion suggestions beside teacher scores (2026-12-08)
+
+Review cards now group each applicable criterion's model suggestions, comparison/partial components, verified quotes, rubric and human score/reason. Before starting a session, standalone suggestions remain available. Poll refresh updates only suggestion slots, preserving human input. Quote/criterion buttons explicitly use type=button and remain readable after finalization. Manual reviews retain empty-evidence messaging.
+
+Verified: 21 Node checks passed; JS syntax and diff whitespace checks passed. Browser synthetic case: existing ML run → new QA review → copy suggestions → change position 1 to 2 with reason → save feedback → reload → finalize. Original model score remained 1 beside human 2; saved revision advanced to 2. No new inference, test-dataset access, commits or push. Next UI step: consistent Russian interface wording.
+
+## UI step 3 — compact teacher header (2026-12-08)
+
+Scoped teacher layout: 60px top bar, tighter heading/status spacing, inline analysis label and selector, wrapping toolbar on small screens. Removed redundant eyebrow above work title. Existing actions, warnings and identifiers retained. Shared Director CSS behavior unchanged. Browser verified at normal 1067px and mobile 390px: no horizontal overflow; analysis/history controls visible. Syntax and whitespace checks passed. No data scoring, commits or push. Next UI step: combine model suggestion and teacher score per criterion.
+
+## UI step 2 — independent manual review (2026-12-08)
+
+Added «Проверить вручную» without any ML/LLM call or fabricated run. Manual review has null run_id; reload preserves that identity even if the work has earlier analyses. Draft/finalization/history use existing server validation and idempotency. Manual decisions do not enter AI-correction denominators. Workflow schemas exported as 1.3.0; earlier exports retained. SQLite v7 safely rebuilds the sessions table, retaining rows/index/triggers, with pre-upgrade backup and transaction/FK checks.
+
+Validation: 54 Python workflow/migration/contract tests and 21 Node tests passed. A v6 database with an existing run, draft and history survives migration. Independent manual draft survives application recreation; stale revisions and duplicate operations checked. Real browser on separate ui-audit-20261208 DB: synthetic example → manual 2/3/4 scores → own QA feedback → save → reload → finalize Merit → history. Run count unchanged. Local server port8014. No held-out dataset scoring, training, commits or push. Next UI step: compact workspace header.
+
+# UI step 1 — author new submissions, 8 December 2026
+
+Based on main2f6ec7d. Added accessible new-work dialog with task/text, rubric version and3–5 criteria with all four descriptors. Existing POST/api/submissions used; no model/grade changes. Preserves original text and canonical hashes; browser-tab draft and frozen payload on uncertain retry. Browser-created synthetic work persisted after reload. JS/server contract hashes matched. No test-dataset scoring, commits or push. Next UI step: independent manual-review entry.
+
+---
+
 # Demo Day implementation follow-up — 7 December 2026
 
 Added criterion-level warning in the teacher cabinet when two available run
@@ -1148,3 +1254,5 @@ fixtures were used in checks. Role slots A–D still need names assigned by the 
    implementation. Add meaningful loader/leakage checks before modeling or UI.
 
 Do not implement decorative pages or claim HW6 completion at this stage.
+
+Presentation delivery verification: corrected nine-slide PPTX passed package/layout/import validation with reference fonts. PDF exported through LibreOffice after native PDF export failed, all nine PDF pages visually checked. Deterministic pilot verification repeated with identical result bytes. Output files outside Git, original deck untouched.
