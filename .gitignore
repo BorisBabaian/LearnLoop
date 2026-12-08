@@ -47,3 +47,11 @@ node_modules/
 
 # Temporary Word locks are local editor state
 ~$*
+
+# Separately licensed course material stays local
+/web/static/assignment-catalog.json
+/data/manifests/split-v1/*
+!/data/manifests/split-v1/freeze.json
+*.log
+*.db
+*.db-*

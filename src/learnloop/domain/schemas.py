@@ -70,7 +70,7 @@ def export_run_schemas(root: Path):
 def export_workflow_schemas(root: Path):
     """Publish the frontend write contracts separately from immutable model contracts."""
     from learnloop.domain.workflow import SubmissionCreate, AnalysisStart, ReviewStart, ReviewDraft, ReviewFinalize
-    version = '1.2.0'
+    version = '1.3.0'
     files = {}
     for model in (SubmissionCreate, AnalysisStart, ReviewStart, ReviewDraft, ReviewFinalize):
         schema = model.model_json_schema(mode='validation')

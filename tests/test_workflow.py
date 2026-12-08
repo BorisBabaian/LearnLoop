@@ -212,3 +212,99 @@ def test_localhost_guard_and_navigation_is_not_auth(app_factory):
         assert client.get('/api/submissions', headers={'host':'evil.example'}).status_code == 403
     with TestClient(app_factory(), client=('198.51.100.10', 12345)) as remote:
         assert remote.get('/api/submissions').status_code == 403
+
+
+def test_manual_session_without_inference_survives_restart(app_factory, monkeypatch):
+    with TestClient(app_factory()) as client:
+        def forbidden(*args, **kwargs):
+            pytest.fail('Manual review must not start inference')
+        monkeypatch.setattr(client.app.state.grading_service, 'start', forbidden)
+        sid = client.post('/api/submissions', json={'input':request().model_dump(mode='json')}).json()['submission_id']
+        command = {'idempotency_key':'manual-session', 'reviewer_pseudonym':'manual_teacher', 'run_id':None}
+        opened = client.post(f'/api/submissions/{sid}/reviews', json=command)
+        assert opened.status_code == 201
+        session = opened.json(); rid = session['review_id']
+        assert session['run_id'] is None
+        assert client.post(f'/api/submissions/{sid}/reviews', json=command).json() == session
+        bad = client.post(f'/api/submissions/{sid}/reviews', json={**command, 'idempotency_key':'bad', 'run_id':'missing-run'})
+        assert bad.status_code == 404
+        saved = client.put(f'/api/reviews/{rid}/draft', json=draft()).json()
+    with TestClient(app_factory()) as client:
+        assert client.get(f'/api/reviews/{rid}').json() == saved
+        assert client.put(f'/api/reviews/{rid}/draft', json=draft()).status_code == 409
+        finished = client.post(f'/api/reviews/{rid}/finalize', json=final_body())
+        assert finished.status_code == 200
+        assert finished.json()['grade_band'] == 'Merit'
+        assert finished.json()['run_id'] is None
+        assert client.post(f'/api/reviews/{rid}/finalize', json=final_body()).json() == finished.json()
+        history = client.get(f'/api/submissions/{sid}/history').json()
+        assert history['runs'] == [] and len(history['reviews']) == 1
+        summary = client.get('/api/analytics/summary').json()
+        assert summary['finalized_reviews'] == 1 and summary['comparable_reviews'] == 0
+        assert summary['runs_by_mode_and_state'] == []
+
+
+def test_v6_migration_preserves_existing_review_and_history(app_factory, monkeypatch):
+    import learnloop.manual_migration as migration
+    real_migration = migration.migrate_manual
+    monkeypatch.setattr(migration, 'migrate_manual', lambda *args: None)
+    with TestClient(app_factory()) as client:
+        sid, run_id, rid = prepare(client)
+        client.put(f'/api/reviews/{rid}/draft', json=draft())
+        before = client.get(f'/api/reviews/{rid}').json()
+        history = client.get(f'/api/submissions/{sid}/history').json()
+        with client.app.state.store.connect() as db:
+            assert db.execute('PRAGMA user_version').fetchone()[0] == 6
+    monkeypatch.setattr(migration, 'migrate_manual', real_migration)
+    with TestClient(app_factory()) as client:
+        assert client.get(f'/api/reviews/{rid}').json() == before
+        assert client.get(f'/api/submissions/{sid}/history').json() == history
+        with client.app.state.store.connect() as db:
+            assert db.execute('PRAGMA user_version').fetchone()[0] == 7
+            assert db.execute('PRAGMA foreign_key_check').fetchall() == []
+            assert db.execute('PRAGMA foreign_keys').fetchone()[0] == 1
+            assert db.execute('SELECT backup_filename FROM schema_migrations WHERE version=7').fetchone()[0]
+        manual = client.post(f'/api/submissions/{sid}/reviews', json={
+            'idempotency_key':'manual-after-migration', 'reviewer_pseudonym':'teacher_manual'})
+        assert manual.status_code == 201 and manual.json()['run_id'] is None
+        assert client.post(f'/api/reviews/{rid}/finalize', json=final_body()).status_code == 200
+
+
+def test_catalog_status_filters_search_and_latest_review(app_factory):
+    with TestClient(app_factory()) as client:
+        value=request().model_dump(mode='json');value['submission_id']='ПРОВЕРКА-01'
+        sid=client.post('/api/submissions',json={'input':value}).json()['submission_id']
+        def listing(status):
+            return client.get('/api/submissions',params={'status':status,'search':'проверка','limit':1}).json()
+        assert listing('pending')['total']==1
+        session=client.post(f'/api/submissions/{sid}/reviews',json={'idempotency_key':'filter-review','reviewer_pseudonym':'filter_teacher'}).json()
+        rid=session['review_id']
+        assert listing('pending')['total']==0
+        assert listing('draft')['items'][0]['review_status']=='draft'
+        client.put(f'/api/reviews/{rid}/draft',json=draft())
+        assert client.post(f'/api/reviews/{rid}/finalize',json=final_body()).status_code==200
+        assert listing('finalized')['total']==1 and listing('draft')['total']==0
+        assert client.get('/api/submissions',params={'status':'finalized','offset':1}).json()['items']==[]
+        client.post(f'/api/submissions/{sid}/reviews',json={'idempotency_key':'new-filter-review','reviewer_pseudonym':'filter_teacher'})
+        assert listing('draft')['total']==1 and listing('finalized')['total']==0
+        assert client.get('/api/submissions?status=invalid').status_code==422
+
+
+def test_filtered_review_analytics_preserves_denominators_and_privacy(app_factory):
+    with TestClient(app_factory()) as client:
+        sid,_,rid=prepare(client,'local_ml')
+        client.put(f'/api/reviews/{rid}/draft',json=draft(correction_reasons={'position':'x','evidence':'y'}))
+        assert client.post(f'/api/reviews/{rid}/finalize',json=final_body()).status_code==200
+        manual=client.post(f'/api/submissions/{sid}/reviews',json={'idempotency_key':'analytics-manual','reviewer_pseudonym':'manual_teacher'}).json()['review_id']
+        client.put(f'/api/reviews/{manual}/draft',json=draft())
+        assert client.post(f'/api/reviews/{manual}/finalize',json=final_body()).status_code==200
+        result=client.get('/api/analytics/reviews').json()
+        assert (result['works'],result['sessions'],result['comparable'],result['corrected'],result['manual'])==(1,2,1,1,1)
+        assert result['review_elapsed_seconds']['n']==2
+        filtered=client.get('/api/analytics/reviews?reviewer=manual_teacher').json()
+        assert filtered['finalized']==1 and filtered['comparable']==0 and filtered['criteria']=={}
+        day=client.get(f'/api/reviews/{manual}').json()['updated_at'][:10]
+        assert client.get('/api/analytics/reviews',params={'date_from':day,'date_to':day}).json()['sessions']==2
+        assert client.get('/api/analytics/reviews?date_to=2000-01-01').json()['sessions']==0
+        assert client.get('/api/analytics/reviews?date_from=2026-02-01&date_to=2026-01-01').status_code==422
+        assert 'feedback' not in str(result) and 'rubric_scores' not in str(result)

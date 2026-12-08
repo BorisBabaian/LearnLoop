@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "request_id": "example-request-001",
-  "submission_id": "synthetic-example-001",
-  "text": "😀 «Довод»: сравним две случайные группы.\nВ первой вернулись 72 из 100, во второй — 61 из 100.\n«Довод» требует проверки неопределённости; слово \"точно\" здесь неуместно.",
-  "text_hash": "d9ddd0862d25edf4f4f5810ff8015dacf622412f6609639fbcaef8456abe34f3",
+  "request_id": "example-request-002",
+  "submission_id": "synthetic-example-002",
+  "text": "«Довод»: сравним две случайные группы.\nВ первой вернулись 72 из 100, во второй — 61 из 100.\n«Довод» требует проверки неопределённости, слово \"точно\" здесь неуместно.",
+  "text_hash": "b39354cbc7af43351d38ac5e255ada261001b2c86e6f91bd15e42f832d43660b",
   "assignment_id": "synthetic-AN-example",
   "prompt": "Explain a retention comparison and its limitations.",
   "rubric_version": "synthetic-rubric-v1",

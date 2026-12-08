@@ -1,4 +1,4 @@
-"""Frontend workflow request contracts 1.2.0; never contain archive labels/config paths."""
+"""Frontend workflow request contracts 1.3.0; never contain archive labels/config paths."""
 from typing import Annotated
 from pydantic import Field, StrictBool, StrictInt, StringConstraints, model_validator
 from learnloop.domain.contracts import GradingInput, Hash
@@ -24,7 +24,7 @@ class AnalysisStart(StrictRecord):
 class ReviewStart(StrictRecord):
     idempotency_key: Key
     reviewer_pseudonym: Pseudonym
-    run_id: Key
+    run_id: Key | None = None
 
 
 class ReviewDraft(StrictRecord):

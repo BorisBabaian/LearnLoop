@@ -227,7 +227,7 @@ def test_v1_database_migration_retains_original_rows(tmp_path):
     store.initialize()
     assert store.get('old')['input']['text'] == 'original work'
     with store.connect() as db:
-        assert db.execute('PRAGMA user_version').fetchone()[0] == 6
+        assert db.execute('PRAGMA user_version').fetchone()[0] == 7
 
 
 def test_runtime_does_not_echo_tracebacks_secrets_or_extra_field_names(tmp_path, monkeypatch):

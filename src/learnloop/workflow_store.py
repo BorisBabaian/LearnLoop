@@ -77,13 +77,21 @@ class WorkflowStore:
                 'data_version': row['data_version'], 'source_hash': row['source_hash'],
                 'input': json.loads(row['input_json'])}
 
-    def submissions(self, limit=50, offset=0):
+    def submissions(self, limit=50, offset=0, status=None, search=''):
+        # Latest native review determines current status, inference alone never finalizes work.
+        catalog = """WITH catalog AS (SELECT s.submission_id,s.source_submission_id,s.created_at,s.text_hash,s.data_version,
+            (SELECT COUNT(*) FROM inference_runs r WHERE r.catalog_submission_id=s.submission_id) AS run_count,
+            (SELECT COUNT(*) FROM review_sessions x WHERE x.submission_id=s.submission_id AND x.origin='native') AS review_count,
+            COALESCE((SELECT x.status FROM review_sessions x WHERE x.submission_id=s.submission_id AND x.origin='native'
+                ORDER BY x.created_at DESC,x.review_id DESC LIMIT 1),'pending') AS review_status
+            FROM submissions s) """
+        where = " WHERE (? IS NULL OR review_status=?) AND instr(casefold(source_submission_id),casefold(?))>0"
+        params = (status, status, search.strip())
         with self.reviews.connect() as db:
-            total = db.execute('SELECT COUNT(*) FROM submissions').fetchone()[0]
-            rows = db.execute('''SELECT s.submission_id,s.source_submission_id,s.created_at,s.text_hash,s.data_version,
-                (SELECT COUNT(*) FROM inference_runs r WHERE r.catalog_submission_id=s.submission_id) AS run_count,
-                (SELECT COUNT(*) FROM review_sessions x WHERE x.submission_id=s.submission_id AND x.origin='native') AS review_count
-                FROM submissions s ORDER BY s.created_at,s.submission_id LIMIT ? OFFSET ?''', (limit, offset)).fetchall()
+            db.create_function('casefold', 1, lambda value: value.casefold())
+            total = db.execute(catalog+'SELECT COUNT(*) FROM catalog'+where, params).fetchone()[0]
+            rows = db.execute(catalog+'SELECT * FROM catalog'+where+' ORDER BY created_at,submission_id LIMIT ? OFFSET ?',
+                              (*params, limit, offset)).fetchall()
         return {'items': [dict(r) for r in rows], 'total': total, 'limit': limit, 'offset': offset}
 
     def analysis_request(self, submission_id, request):
@@ -149,9 +157,10 @@ class WorkflowStore:
             if old:
                 review_id = old['resource_id']
             else:
-                run = db.execute('SELECT catalog_submission_id FROM inference_runs WHERE run_id=?', (request.run_id,)).fetchone()
-                if run is None: fail('run_not_found')
-                if run[0] != submission_id: fail('run_submission_mismatch')
+                if request.run_id is not None:
+                    run = db.execute('SELECT catalog_submission_id FROM inference_runs WHERE run_id=?', (request.run_id,)).fetchone()
+                    if run is None: fail('run_not_found')
+                    if run[0] != submission_id: fail('run_submission_mismatch')
                 review_id, created = str(uuid4()), timestamp()
                 db.execute('INSERT INTO review_sessions VALUES (?,?,?,?,?,?,?,?,?,?)',
                            (review_id, submission_id, request.run_id, request.reviewer_pseudonym, 'native', created, created, 0, 'draft', None))
@@ -201,15 +210,15 @@ class WorkflowStore:
             # Read under the same write transaction: an in-flight model cannot change
             # the comparison halfway through committing the human decision.
             run = db.execute('SELECT * FROM grading_runs WHERE run_id=?', (row['run_id'],)).fetchone()
-            result = json.loads(run['result_json']) if run['result_json'] else {}
+            result = json.loads(run['result_json']) if run is not None and run['result_json'] else {}
             primary = result.get('primary')
             baseline = {c['criterion']:c['score'] for c in primary['criteria']} if primary else {}
             changed = sorted(c for c in baseline if scores[c] != baseline[c])
             if any(not reasons.get(c, '').strip() for c in changed): fail('correction_reason_required')
             comparison = {'available':bool(primary), 'scores':baseline, 'changed_criteria':changed,
                           'component_run_id':primary['run_id'] if primary else None,
-                          'requested_mode':run['requested_mode'], 'effective_mode':run['effective_mode'],
-                          'run_state_at_finalization':run['state']}
+                          'requested_mode':run['requested_mode'] if run else None, 'effective_mode':run['effective_mode'] if run else None,
+                          'run_state_at_finalization':run['state'] if run else None}
             revision, saved = row['revision']+1, timestamp()
             grade = grade_band_from_scores(scores)
             db.execute('INSERT INTO review_revisions VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
@@ -220,8 +229,8 @@ class WorkflowStore:
             db.execute('INSERT INTO idempotency_receipts VALUES (?,?,?,?,?)',
                        (scope, request.idempotency_key, digest, review_id, revision))
             log_event(db, 'review_finalized', row['submission_id'], run_id=row['run_id'], review_id=review_id,
-                      reviewer=row['reviewer_pseudonym'], payload={'revision':revision, 'requested_mode':run['requested_mode'],
-                                                               'effective_mode':run['effective_mode']})
+                      reviewer=row['reviewer_pseudonym'], payload={'revision':revision, 'requested_mode':run['requested_mode'] if run else None,
+                                                               'effective_mode':run['effective_mode'] if run else None})
         return self.review(review_id)
 
     def _finalized_receipt(self, db, session, receipt_row):
@@ -248,6 +257,41 @@ class WorkflowStore:
             reviews = db.execute('''SELECT review_id,run_id,reviewer_pseudonym,origin,revision,status,created_at,updated_at
                                      FROM review_sessions WHERE submission_id=? ORDER BY created_at,review_id''', (submission_id,)).fetchall()
         return {'submission_id':submission_id, 'runs':[dict(r) for r in runs], 'reviews':[dict(r) for r in reviews]}
+
+    def review_analytics(self, date_from=None, date_to=None, reviewer=None):
+        """Human review metrics, one latest revision per native session, no student text."""
+        with self.reviews.connect() as db:
+            reviewers = [r[0] for r in db.execute("SELECT DISTINCT reviewer_pseudonym FROM review_sessions WHERE origin='native' ORDER BY reviewer_pseudonym")]
+            rows = db.execute("""SELECT s.submission_id,s.reviewer_pseudonym,s.created_at,s.updated_at,s.status,r.comparison_json
+                FROM review_sessions s JOIN review_revisions r ON r.review_id=s.review_id AND r.revision=s.revision
+                WHERE s.origin='native'""").fetchall()
+        selected = []
+        for row in rows:
+            day = datetime.fromisoformat(row['updated_at']).date()
+            if date_from and day < date_from: continue
+            if date_to and day > date_to: continue
+            if reviewer and row['reviewer_pseudonym'] != reviewer: continue
+            selected.append(row)
+        finalized = [r for r in selected if r['status']=='finalized']
+        comparable = corrected = 0
+        criteria = defaultdict(lambda: {'comparisons':0, 'corrections':0})
+        durations = []
+        for row in finalized:
+            durations.append(max(0,(datetime.fromisoformat(row['updated_at'])-datetime.fromisoformat(row['created_at'])).total_seconds()))
+            comparison = json.loads(row['comparison_json'])
+            if not comparison['available']: continue
+            comparable += 1
+            corrected += bool(comparison['changed_criteria'])
+            for criterion in comparison['scores']:
+                criteria[criterion]['comparisons'] += 1
+                criteria[criterion]['corrections'] += criterion in comparison['changed_criteria']
+        return {'generated_at':timestamp(), 'reviewers':reviewers,
+                'filters':{'date_from':str(date_from) if date_from else None,'date_to':str(date_to) if date_to else None,'reviewer':reviewer},
+                'works':len({r['submission_id'] for r in selected}), 'sessions':len(selected),
+                'drafts':len(selected)-len(finalized),'finalized':len(finalized),
+                'comparable':comparable,'corrected':corrected,'manual':len(finalized)-comparable,
+                'review_elapsed_seconds':{'n':len(durations),'median':statistics.median(durations) if durations else None},
+                'criteria':dict(criteria)}
 
     def summary(self):
         with self.reviews.connect() as db:

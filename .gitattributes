@@ -1,0 +1,3 @@
+
+# Preserve supplied synthetic evidence bytes and SHA-256 across checkouts.
+reports/pilot_simulation_v2/source.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

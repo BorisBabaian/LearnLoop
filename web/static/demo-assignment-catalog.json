@@ -1,0 +1,79 @@
+{
+  "provenance": "Authored demonstration, not the course dataset.",
+  "items": [
+    {
+      "assignment_id": "synthetic-AN-example",
+      "prompt": "Explain a retention comparison and its limitations.",
+      "rubric_version": "synthetic-rubric-v1",
+      "criteria": [
+        {
+          "criterion": "position",
+          "name": "Position",
+          "descriptors": [
+            {
+              "band": 1,
+              "descriptor": "No clear answer"
+            },
+            {
+              "band": 2,
+              "descriptor": "Partial answer"
+            },
+            {
+              "band": 3,
+              "descriptor": "Supported answer"
+            },
+            {
+              "band": 4,
+              "descriptor": "Supported answer with limitations"
+            }
+          ]
+        },
+        {
+          "criterion": "reasoning",
+          "name": "Reasoning",
+          "descriptors": [
+            {
+              "band": 1,
+              "descriptor": "No clear answer"
+            },
+            {
+              "band": 2,
+              "descriptor": "Partial answer"
+            },
+            {
+              "band": 3,
+              "descriptor": "Supported answer"
+            },
+            {
+              "band": 4,
+              "descriptor": "Supported answer with limitations"
+            }
+          ]
+        },
+        {
+          "criterion": "evidence",
+          "name": "Evidence",
+          "descriptors": [
+            {
+              "band": 1,
+              "descriptor": "No clear answer"
+            },
+            {
+              "band": 2,
+              "descriptor": "Partial answer"
+            },
+            {
+              "band": 3,
+              "descriptor": "Supported answer"
+            },
+            {
+              "band": 4,
+              "descriptor": "Supported answer with limitations"
+            }
+          ]
+        }
+      ],
+      "title": "Retention comparison, demonstration"
+    }
+  ]
+}

@@ -1,8 +1,12 @@
+# Current runtime: local-ml-v8
+
+See README for current release commands and historical-test limitations. Older implementation sections below describe the evolution of components.
+
 # Storage and review workflow update
 
-SQLite schema 6, transactional migration backups, catalog/snapshot/evidence entities,
+SQLite schema 7, transactional migration backups, catalog/snapshot/evidence entities,
 optimistic human revisions, idempotent finalization and separate archive references
-are implemented. `/api` and `web/static/api.mjs` share workflow contract 1.2.0.
+are implemented. `/api` and `web/static/api.mjs` share workflow contract 1.3.0.
 See [storage/API ownership, invariants and integration sequence](storage_api.md).
 Teacher pages are implemented; see [cabinet](teacher_cabinet.md). Native reviews link a concrete immutable run;
 legacy records retain explicit unknown provenance rather than invented attribution.
@@ -10,7 +14,7 @@ legacy records retain explicit unknown provenance rather than invented attributi
 # Current service integration
 
 GradingService coordinates all three modes via /v1/runs. Run contracts 1.1.0 wrap
-unchanged component contracts 1.0.0. SQLite v6 preserves immutable snapshots, drafts,
+unchanged component contracts 1.0.0. SQLite v7 preserves immutable snapshots, drafts,
 component audits, idempotency and mode-aware events. A real hybrid HTTP smoke passed;
 no test scoring, training or student delivery. See [service design](grading_service.md).
 
@@ -28,7 +32,7 @@ Optional /v1/grade/llm uses pinned Qwen2.5-7B Q4_K_M via native Ollama, v6 syste
 instructions and source_observation_first_v4. A deterministic source-only catalog
 constrains quotations before generation; the model emits brief rationale/evidence
 before its score. Public 1.0.0 schemas and the shared exact-text validator are unchanged.
-SQLite v6 retains raw/accepted results and every attempt separately. On 12 additional
+SQLite v7 retains raw/accepted results and every attempt separately. On 12 additional
 dev works after selection, archive-band matches improved 3/12 → 7/12, complete grades
 7/12 → 11/12, raw quote errors 27 → 0. Provenance is not semantic sufficiency; teacher
 review remains mandatory. No test access, reference changes or weight retraining.

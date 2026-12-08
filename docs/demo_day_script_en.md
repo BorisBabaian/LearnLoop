@@ -1,40 +1,56 @@
-# Demo Day run of show — Case 13, Team 10
+# LearnLoop Demo Day — Team 10
 
-**Presentation: 7:30 maximum.** Slides 1–8. This is an honest technical
-demonstration. The pilot figures are simulated and there were no real users.
+**Speaking script for the nine-slide PDF. Total: 7:30.** The spoken language is English. The pilot figures and instructor quotations are simulated for the assignment; the historical test results come from the repository. Keep the live demonstration on the prepared inputs and show the instructor's saved correction.
 
-| Slide | Time | Say and show |
-|---|---:|---|
-| 1 | 0:00–0:20 | “LearnLoop receives about 25,000 written submissions a month. Median feedback takes eight days, although a module lasts seven. Our assistant proposes rubric scores; an instructor still approves scores and writes feedback.” |
-| 2 | 0:20–0:55 | “About 60% of feedback arrives after the next task is due. Timeliness and consistency are the problem. The model provides a starting point, and the instructor can inspect the rubric before making the final decision.” |
-| 3 | 0:55–1:35 | “The product takes the essay, the assignment prompt and the applicable rubric. It stores an ML suggestion, flags disagreements between available model results, then records the teacher's edits and authored feedback. It never sends feedback to students.” |
-| 4 | 1:35–4:35 | On the laptop, run `bash scripts/demo_day.sh` from the prepared release folder. The seeded list has `demo-typical`, `demo-hard`, `demo-provider-failure`. Typical: open `demo-typical`, choose local ML, run, read one score with its rubric descriptor, start review, change a score with a reason, write own feedback and save. Hard: open `demo-hard`, run local ML, show the hedged text and compare 2/3 descriptors. Failure: open `demo-provider-failure`, choose LLM with the unavailable local provider, run, wait for explicit error/manual status, start human review and save a draft. These are synthetic inputs and outcomes from the actual program. Never imply that the optional v9 model is installed in the live cabinet. If a live step fails, switch immediately to the separately recorded same-run video, if available. |
-| 5 | 4:35–5:40 | “On the frozen test, v8 matched 75 of 107 overall grade bands, or 70.1%, above our original 66% screening threshold. It covered all 107. Exact criterion scores matched 225 of 423, or 53.2%. This historical split had informed earlier development and is not a fresh independent test. Neither LLM nor hybrid inherits these numbers.” |
-| 6 | 5:40–6:35 | “There has been no real pilot and no real teacher ratings or quotes. Our four-week, 600-work pilot is simulated from assumptions. At 25,000 works per month the cost model estimates $5,211–$10,508 monthly for a local LLM plus ML and human review. The original nine-minute target would imply 3,750 hours of monthly capacity if achieved, but time saved has not been measured and unchanged piece-rate pay means no automatic cash saving.” |
-| 7 | 6:35–7:10 | “Our next change prioritizes teacher review of criteria where two models disagree. The experimental v9 matched teacher A on 55/98 scores and B on 54/98 in 26 selected borderline works, so we did not replace v8. The rubric descriptor is shown beside the score; the teacher retains the decision.” |
-| 8 | 7:10–7:30 | “Next, verify deployment on another computer, adjudicate ordinary works in January, then measure actual teacher time in March. Ambiguous rubric labels and unmeasured review time are the key risks.” |
+## Slide 1 — Context in one sentence (0:00–0:20)
 
-## Setup and contingency
+LearnLoop handles around 25,000 written submissions every month. Feedback is often too late for students to use in their next assignment. Our product suggests rubric scores inside an instructor's review workflow. The instructor makes the final decision and writes the feedback.
 
-From the release folder, run `bash scripts/demo_day.sh --check`, then
-`bash scripts/demo_day.sh`; run `.venv/bin/python scripts/seed_demo_scenarios.py`
-once **before** starting the demo (the release may already contain a seeded
-demo database; check the catalog). The release package contains the trusted v8
-runtime pack. Ollama is intentionally absent for the failure scenario.
-Practice three exact inputs on the actual laptop. The PDF plays on the
-presentation computer. A separate video of this same end-to-end UI run has
-not yet been recorded. The course requires a separate submission for it.
+## Slide 2 — The problem in numbers (0:20–0:50)
 
-## Questions, first sentence direct
+The median feedback wait is eight days, while a module lasts seven days. About 60% of feedback arrives after the next assignment is due. This makes feedback less useful at the point when students need it. We focus on instructor handling time and safe review rather than automatic messages to students.
 
-- “Did the model meet the original 66% gate?” Yes, v8 matched 75/107 overall
-  grade bands on the frozen test. Its exact criterion agreement was 225/423.
-- “Did you reach 70% per criterion?” No. The closed v8 test is 53.2% and the
-  separate selected borderline set is 50/98 versus A, 54/98 versus B.
-- “Did six instructors use it?” No. The six instructors and 600 works belong
-  to a labelled simulation; real pilot participants: zero.
-- “How much money did you save?” Zero measured dollars. The cost model estimates
-  $5,211–$10,508 per month to run; 3,750 hours is conditional capacity at
-  the unmeasured nine-minute target.
-- “Are the grades sent automatically?” No. The teacher edits/approves scores,
-  authors feedback and the prototype has no student-send integration.
+## Slide 3 — The product in one picture (0:50–1:20)
+
+The instructor opens a student submission with its assignment and rubric. Our local ML model proposes a score for each criterion. The instructor checks the work, edits any wrong score, and writes the feedback. The prototype saves the suggestion and the instructor's decision. It never sends machine-written feedback directly to a student.
+
+## Slide 4 — Live demo (1:20–4:20)
+
+**Typical case, about 55 seconds.** Open the prepared typical submission. Show the student text, rubric and proposed scores. Click Accept all scores & add feedback, write your own feedback, confirm authorship and finalize the review. Point to the saved final decision.
+
+**Hard case, about 55 seconds.** Open the prepared borderline submission. Read the two adjacent rubric descriptors aloud. Explain why the answer is difficult to score, inspect the model suggestion and show the instructor's correction or confirmation. Save the reviewed result.
+
+**Failure and handoff, about 70 seconds.** Open the separate server configured with an unavailable local ML model. Show the explicit error and the manual review path. Complete and save the work as an instructor. A wrong suggested score in the earlier cases is corrected by the instructor, while this scenario demonstrates service failure. In both cases, the student never receives an unchecked result.
+
+## Slide 5 — Repository test (4:20–5:00)
+
+On the historical frozen test, the local ML model matched the archived instructor's overall grade band on 75 of 107 submissions, or 70.1%. It returned a usable result for all 107. Exact criterion scores matched on 225 of 423 opportunities, or 53.2%. The 66% band screening gate passed, but criterion accuracy remains below our proposed 75% pilot gate. Earlier development had already informed this split, so we do not present it as a fully independent final test.
+
+## Slide 6 — Simulated pilot (5:00–5:45)
+
+For the assignment, we modelled a four-week pilot in one AN-like course, with six instructors and 600 submissions. Three hundred submissions used manual review and three hundred used the assistant. The simulated assisted group matched the reference overall grade band on 203 of 300 submissions, or 67.7%. This uses the same definition as the 70.1% historical test result. Simulated mean active review time was 12.90 minutes with the assistant versus 19.08 minutes manually, a difference of 6.18 minutes. These are generated pilot values, not observations from real instructors, and the proposed 75% band gate was not met.
+
+## Slide 7 — Money (5:45–6:25)
+
+At LearnLoop's monthly volume, the simulated time difference would release 25,000 times 6.18 divided by 60, or about 2,575 instructor hours each month. Our modelled monthly operating cost is between 5,100 and 10,300 dollars for local ML, including hosting, maintenance and human quality checks. We have measured zero cash savings. Instructors are paid per graded submission, so fewer minutes per work do not automatically lower payments. The main business value to test is whether freed capacity shortens feedback turnaround without reducing quality.
+
+## Slide 8 — Users (6:25–7:00)
+
+The six synthetic ratings average 3.7 out of 5. One simulated instructor said the rubric suggestion helped them find the relevant criterion faster. In the current interface, instructors still write their own feedback before saving. The complaint was that a borderline score looked plausible but was wrong. This is why the instructor must inspect the work, correct scores and author feedback. These are simulated quotations, not interviews with LearnLoop staff.
+
+## Slide 9 — Roadmap and close (7:00–7:30)
+
+In December, we will rehearse all three demo cases on another machine and require all three to pass. By January, we need independently adjudicated new submissions and at least 75% exact criterion-score agreement. By March, we would repeat the instructor pilot and target a median of no more than ten active minutes per submission. Ambiguous rubric labels could increase corrections and erase the time benefit. Our decision today is to continue supervised development, not to release automatic grading.
+
+## Rehearsal notes
+
+- The slides run from the submitted PDF; the laptop is connected only during the live demo.
+- The chair stops at 7:30. Switch to slide 5 by 4:20 even if the demo runs long.
+- Keep the same definitions in questions: overall grade-band agreement is different from exact criterion-score agreement.
+- The assignment describes a separate demo video as fallback. This script assumes live demo only, as requested; absence of a video creates a presentation risk if the laptop or app fails.
+
+## Verified source notes, not spoken
+
+Reproduce the supplied synthetic pilot: `.venv/bin/python scripts/verify_pilot_v2.py`. Sources: reports/pilot_simulation_v2/source.csv and source_notes.json, preserved unchanged. Exact mean active minutes: manual19.079333, assisted12.899333, difference6.18. Synthetic criterion agreement595/1186=50.2%. Synthetic ratings22/6=3.6667. There are zero real participants. The four-week period is a scenario assumption, since rows have no dates. CSV match indicators do not include reference/predicted band pairs. Nominal metric matches offline band agreement, but the synthetic percentage is not measured model performance or evidence of real degradation. The previous synthetic quote about rewriting explanations is not used as a claim about this local-ML interface.
+
+Current-mode cost: $100–300 hosting + $2,400–4,800 maintenance + $2,600–5,200 human quality checks = $5,100–10,300 monthly. The optional hybrid costs $5,211–10,508, not the current demo mode. No measured cash savings.

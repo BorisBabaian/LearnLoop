@@ -1,0 +1,23 @@
+{
+  "scope": "Local HTTP smoke on synthetic fixture only, not pilot or model quality; not second-machine verification",
+  "checks": [
+    {
+      "case": "accept",
+      "model": "local-ml-v8",
+      "status": "passed",
+      "grade_band": "Not yet"
+    },
+    {
+      "case": "correct",
+      "model": "local-ml-v8",
+      "status": "passed",
+      "grade_band": "Not yet"
+    },
+    {
+      "case": "manual_failure",
+      "model": "deliberately-missing-model",
+      "status": "passed",
+      "grade_band": "Pass"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "provenance": "SUPPLIED SYNTHETIC CLASSROOM PILOT, no real participants, not v8 inference",
+  "source_sha256": {
+    "source.csv": "61611e258c85249ef185a27bfaab2506acc238ef47a823c10fe6bf15b9e34c38",
+    "source_notes.json": "8319b1022f390c5a6c69adbe2269e5f85a9145ea7852d75373f76072c5d50864"
+  },
+  "period_assumption": "4 weeks, one AN-like course",
+  "period_verified_from_rows": false,
+  "rows": 600,
+  "groups": {
+    "manual": 300,
+    "assisted": 300
+  },
+  "by_instructor": {
+    "T1": {
+      "manual": 50,
+      "assisted": 50
+    },
+    "T2": {
+      "manual": 50,
+      "assisted": 50
+    },
+    "T3": {
+      "manual": 50,
+      "assisted": 50
+    },
+    "T4": {
+      "manual": 50,
+      "assisted": 50
+    },
+    "T5": {
+      "manual": 50,
+      "assisted": 50
+    },
+    "T6": {
+      "manual": 50,
+      "assisted": 50
+    }
+  },
+  "means_minutes": {
+    "manual": "19.07933333333333333333333333",
+    "assisted": "12.89933333333333333333333333"
+  },
+  "saved_minutes": "6.18000000000000000000000000",
+  "capacity_hours_exact": "2575.0000000000000000000000",
+  "band": {
+    "matches": 203,
+    "denominator": 300
+  },
+  "criterion": {
+    "matches": 595,
+    "denominator": 1186
+  },
+  "ratings": {
+    "n": 6,
+    "mean": 3.6666666666666665
+  },
+  "limitations": [
+    "CSV contains precomputed match indicators, not reference/predicted band pairs. Agreement aggregation can be checked, underlying labels cannot.",
+    "No dates or original generator/seed supplied. Four weeks and crossover design are source assumptions.",
+    "Ratings have no instructor IDs, interpreted as six synthetic responses per supplied notes.",
+    "Source quote about rewriting an explanation does not describe the current local-ML interface. Do not present as observed UX."
+  ]
+}

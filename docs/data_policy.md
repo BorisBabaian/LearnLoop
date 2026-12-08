@@ -139,3 +139,5 @@ Preparation does not select a course, split, train or grade. Prompt 03 adds the
 separate `split` command on verified prepared artifacts: AN, seed 1729, immutable
 student/text components and input/target exports. See the
 [evaluation protocol](evaluation_protocol.md). No training or predictions have run.
+
+Current distribution policy: see [distribution.md](distribution.md). Course prompts and rubrics require separate permission and are not in the public source archive.

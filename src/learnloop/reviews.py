@@ -71,11 +71,14 @@ class ReviewStore:
         from learnloop.storage_sql import migration_lock, backup_before_migration, transactional_script
         with migration_lock(self.path), self.connect() as db:
             version = db.execute('PRAGMA user_version').fetchone()[0]
-            if version not in (0, 1, 2, 3, 4, 5, 6):
+            if version not in (0, 1, 2, 3, 4, 5, 6, 7):
                 raise ValueError('Unsupported review database schema')
             backup_path = None
-            if version < 6 and db.execute("SELECT 1 FROM sqlite_master WHERE type='table' LIMIT 1").fetchone():
+            if version < 7 and db.execute("SELECT 1 FROM sqlite_master WHERE type='table' LIMIT 1").fetchone():
                 backup_path = backup_before_migration(db, self.path, version)
+            # Table rebuild in v7 is transactional; validate all foreign keys before commit.
+            if version < 7:
+                db.execute('PRAGMA foreign_keys=OFF')
             db.execute('BEGIN IMMEDIATE')
             transactional_script(db, '''
                 CREATE TABLE IF NOT EXISTS reviews (
@@ -125,6 +128,8 @@ class ReviewStore:
             initialize_runs(db)
             from learnloop.catalog_migration import migrate_catalog
             migrate_catalog(db, version, backup_path)
+            from learnloop.manual_migration import migrate_manual
+            migrate_manual(db, version, backup_path)
             if db.execute('PRAGMA foreign_key_check').fetchone() is not None:
                 raise ValueError('Migration foreign-key check failed')
             if db.execute('PRAGMA quick_check').fetchone()[0] != 'ok':
